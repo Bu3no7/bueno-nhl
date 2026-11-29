@@ -1,0 +1,296 @@
+{
+ "generatedAt": "2026-11-29T05:08:20Z",
+ "sport": "ufc",
+ "source": "KO/submission/streak boards from ufc-fighters.json (active roster, records recomputed from ultimate_ufc.csv + tail_fights.csv; ties break on total wins). Fastest finishes from ultimate_ufc.csv total_fight_time_secs (finishes only); event names via greco_results.csv where uniquely matched.",
+ "note": "Display only. No odds, no model prices.",
+ "boards": [
+  {
+   "key": "ko-wins",
+   "title": "Most KO wins",
+   "scope": "Active roster",
+   "rows": [
+    {
+     "name": "Derrick Lewis",
+     "division": "Heavyweight",
+     "value": 15
+    },
+    {
+     "name": "Max Holloway",
+     "division": "Welterweight",
+     "value": 12
+    },
+    {
+     "name": "Dustin Poirier",
+     "division": "Lightweight",
+     "value": 11
+    },
+    {
+     "name": "Drew Dober",
+     "division": "Lightweight",
+     "value": 11
+    },
+    {
+     "name": "Edson Barboza",
+     "division": "Lightweight",
+     "value": 9
+    },
+    {
+     "name": "Stipe Miocic",
+     "division": "Heavyweight",
+     "value": 9
+    },
+    {
+     "name": "Cub Swanson",
+     "division": "Featherweight",
+     "value": 8
+    },
+    {
+     "name": "Marlon Vera",
+     "division": "Bantamweight",
+     "value": 8
+    },
+    {
+     "name": "Vicente Luque",
+     "division": "Middleweight",
+     "value": 8
+    },
+    {
+     "name": "Curtis Blaydes",
+     "division": "Heavyweight",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "key": "sub-wins",
+   "title": "Most submission wins",
+   "scope": "Active roster",
+   "rows": [
+    {
+     "name": "Charles Oliveira",
+     "division": "Lightweight",
+     "value": 17
+    },
+    {
+     "name": "Jim Miller",
+     "division": "Lightweight",
+     "value": 12
+    },
+    {
+     "name": "Gerald Meerschaert",
+     "division": "Light Heavyweight",
+     "value": 10
+    },
+    {
+     "name": "Michael Chiesa",
+     "division": "Welterweight",
+     "value": 9
+    },
+    {
+     "name": "Islam Makhachev",
+     "division": "Welterweight",
+     "value": 8
+    },
+    {
+     "name": "Brendan Allen",
+     "division": "Middleweight",
+     "value": 8
+    },
+    {
+     "name": "Gunnar Nelson",
+     "division": "Welterweight",
+     "value": 8
+    },
+    {
+     "name": "Gillian Robertson",
+     "division": "Women's Strawweight",
+     "value": 7
+    },
+    {
+     "name": "Rani Yahya",
+     "division": "Bantamweight",
+     "value": 7
+    },
+    {
+     "name": "Renato Moicano",
+     "division": "Lightweight",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "key": "win-streaks",
+   "title": "Longest active win streaks",
+   "scope": "Active roster",
+   "rows": [
+    {
+     "name": "Jon Jones",
+     "division": "Heavyweight",
+     "value": "W19"
+    },
+    {
+     "name": "Islam Makhachev",
+     "division": "Welterweight",
+     "value": "W17"
+    },
+    {
+     "name": "Carlos Ulberg",
+     "division": "Light Heavyweight",
+     "value": "W10"
+    },
+    {
+     "name": "Natalia Silva",
+     "division": "Women's Flyweight",
+     "value": "W9"
+    },
+    {
+     "name": "Joshua Van",
+     "division": "Flyweight",
+     "value": "W8"
+    },
+    {
+     "name": "Ailin Perez",
+     "division": "Women's Bantamweight",
+     "value": "W7"
+    },
+    {
+     "name": "Farid Basharat",
+     "division": "Bantamweight",
+     "value": "W7"
+    },
+    {
+     "name": "Michael Morales",
+     "division": "Welterweight",
+     "value": "W7"
+    },
+    {
+     "name": "Muhammad Mokaev",
+     "division": "Flyweight",
+     "value": "W7"
+    },
+    {
+     "name": "Navajo Stirling",
+     "division": "Light Heavyweight",
+     "value": "W7"
+    },
+    {
+     "name": "Shavkat Rakhmonov",
+     "division": "Welterweight",
+     "value": "W7"
+    },
+    {
+     "name": "Arman Tsarukyan",
+     "division": "Lightweight",
+     "value": "W6"
+    }
+   ]
+  },
+  {
+   "key": "fastest-finishes",
+   "title": "Fastest finishes",
+   "scope": "Results file (ultimate_ufc.csv) \u2014 tail fights carry no finish times",
+   "rows": [
+    {
+     "name": "Jorge Masvidal",
+     "opponent": "Ben Askren",
+     "event": "UFC 239: Jones vs. Santos",
+     "date": "2019-07-06",
+     "timeSecs": 5,
+     "method": "KO/TKO",
+     "finishDetails": "Flying Knee",
+     "round": 1
+    },
+    {
+     "name": "Chan Sung Jung",
+     "opponent": "Mark Hominick",
+     "event": "UFC 140: Jones vs Machida",
+     "date": "2011-12-10",
+     "timeSecs": 7,
+     "method": "KO/TKO",
+     "finishDetails": "Punch",
+     "round": 1
+    },
+    {
+     "name": "Ryan Jimmo",
+     "opponent": "Anthony Perosh",
+     "event": "UFC 149: Faber vs Barao",
+     "date": "2012-07-21",
+     "timeSecs": 7,
+     "method": "KO/TKO",
+     "finishDetails": "Punch",
+     "round": 1
+    },
+    {
+     "name": "Terrance McKinney",
+     "opponent": "Matt Frevola",
+     "event": "UFC 263: Adesanya vs. Vettori 2",
+     "date": "2021-06-12",
+     "timeSecs": 7,
+     "method": "KO/TKO",
+     "finishDetails": "Punch",
+     "round": 1
+    },
+    {
+     "name": "Makwan Amirkhani",
+     "opponent": "Andy Ogle",
+     "event": "UFC on FOX: Gustafsson vs Johnson",
+     "date": "2015-01-24",
+     "timeSecs": 8,
+     "method": "KO/TKO",
+     "finishDetails": "Punches",
+     "round": 1
+    },
+    {
+     "name": "Leon Edwards",
+     "opponent": "Seth Baczynski",
+     "event": "UFC Fight Night: Gonzaga vs Cro Cop 2",
+     "date": "2015-04-11",
+     "timeSecs": 8,
+     "method": "KO/TKO",
+     "finishDetails": "Punch",
+     "round": 1
+    },
+    {
+     "name": "Jairzinho Rozenstruik",
+     "opponent": "Allen Crowder",
+     "event": "UFC Fight Night: Moicano vs. The Korean Zombie",
+     "date": "2019-06-22",
+     "timeSecs": 9,
+     "method": "KO/TKO",
+     "finishDetails": "Punches",
+     "round": 1
+    },
+    {
+     "name": "Johny Hendricks",
+     "opponent": "Jon Fitch",
+     "event": "UFC 141: Lesnar vs Overeem",
+     "date": "2011-12-30",
+     "timeSecs": 12,
+     "method": "KO/TKO",
+     "finishDetails": "Punch",
+     "round": 1
+    },
+    {
+     "name": "Walt Harris",
+     "opponent": "Aleksei Oleinik",
+     "event": "UFC Fight Night: Dos Anjos vs. Edwards",
+     "date": "2019-07-20",
+     "timeSecs": 12,
+     "method": "KO/TKO",
+     "finishDetails": "Punch",
+     "round": 1
+    },
+    {
+     "name": "Carlos Ulberg",
+     "opponent": "Alonzo Menifield",
+     "event": "UFC Fight Night: Lewis vs. Nascimento",
+     "date": "2024-05-11",
+     "timeSecs": 12,
+     "method": "KO/TKO",
+     "finishDetails": "Punches",
+     "round": 1
+    }
+   ]
+  }
+ ]
+}

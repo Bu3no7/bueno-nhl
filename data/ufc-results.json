@@ -1,0 +1,1032 @@
+{
+ "generatedAt": "2026-11-29T03:50:28Z",
+ "sport": "ufc",
+ "source": "tail_fights.csv (Greco results). Weigh-in flags from weighin.csv (miss = weight > division limit + 1 lb, 0 lb for title bouts; 2 contracted-limit overrides from v4 run 2). Short-notice flags from short_notice.csv.",
+ "note": "Results only \u2014 winner, method, round. No odds, no model prices.",
+ "events": [
+  {
+   "date": "2026-10-31",
+   "event": "UFC Fight Night: Moicano vs. Nolan",
+   "bouts": [
+    {
+     "red": "Francis Marshall",
+     "blue": "Dakota Hope",
+     "winner": "Dakota Hope",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Featherweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 148.0,
+      "miss": true
+     },
+     "blueWeighIn": {
+      "lbs": 145.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jean-Paul Lebosnoyani",
+     "blue": "Farman Hasanov",
+     "winner": "Jean-Paul Lebosnoyani",
+     "method": "KO/TKO",
+     "round": 3,
+     "weightClass": "Welterweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 170.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 171.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Julian Erosa",
+     "blue": "JeongYeong Lee",
+     "winner": "Julian Erosa",
+     "method": "KO/TKO",
+     "round": 1,
+     "weightClass": "Featherweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 145.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 145.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Lucia Szabova",
+     "blue": "Tainara Lisboa",
+     "winner": "Lucia Szabova",
+     "method": "KO/TKO",
+     "round": 3,
+     "weightClass": "Women's Flyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 125.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 125.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Nick Klein",
+     "blue": "Joe Kropschot",
+     "winner": "Joe Kropschot",
+     "method": "SUB",
+     "round": 2,
+     "weightClass": "Middleweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 186.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 186.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Ode Osbourne",
+     "blue": "Cody Durden",
+     "winner": "Cody Durden",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Flyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 126.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 126.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Randy Brown",
+     "blue": "Jacobe Smith",
+     "winner": "Jacobe Smith",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Welterweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 170.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 170.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Renato Moicano",
+     "blue": "Tom Nolan",
+     "winner": "Tom Nolan",
+     "method": "KO/TKO",
+     "round": 3,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 5,
+     "redWeighIn": {
+      "lbs": 156.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 155.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Rodrigo Sezinando",
+     "blue": "Theodor Berggren",
+     "winner": "Rodrigo Sezinando",
+     "method": "KO/TKO",
+     "round": 2,
+     "weightClass": "Welterweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 170.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 171.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Talita Alencar",
+     "blue": "Piera Rodriguez",
+     "winner": "Piera Rodriguez",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Women's Strawweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 116.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 115.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Yana Santos",
+     "blue": "Luana Santos",
+     "winner": "Luana Santos",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Women's Bantamweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 135.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 136.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Zach Reese",
+     "blue": "Mickey Gall",
+     "winner": "Zach Reese",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Middleweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 185.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 185.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    }
+   ]
+  },
+  {
+   "date": "2026-11-07",
+   "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+   "bouts": [
+    {
+     "red": "Austin Bashi",
+     "blue": "Carlos Calderon",
+     "winner": "Austin Bashi",
+     "method": "SUB",
+     "round": 1,
+     "weightClass": "Featherweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 145.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 145.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Billy Elekana",
+     "blue": "Lucas Fernando",
+     "winner": "Lucas Fernando",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Light Heavyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 206.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 205.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Davey Grant",
+     "blue": "Elijah Smith",
+     "winner": "Elijah Smith",
+     "method": "KO/TKO",
+     "round": 1,
+     "weightClass": "Bantamweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 135.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 135.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Gabriel Lorenco",
+     "blue": "Thomas Petersen",
+     "winner": "Thomas Petersen",
+     "method": "KO/TKO",
+     "round": 3,
+     "weightClass": "Heavyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 234.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 253.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jonny Parsons",
+     "blue": "Jose Souza",
+     "winner": "Jose Souza",
+     "method": "KO/TKO",
+     "round": 1,
+     "weightClass": "Welterweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 169.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 171.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jose Delano",
+     "blue": "Murtazali Magomedov",
+     "winner": "Murtazali Magomedov",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Featherweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 145.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 146.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Karine Silva",
+     "blue": "Gabriella Fernandes",
+     "winner": "Karine Silva",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Women's Flyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 125.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 126.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Keiichiro Nakamura",
+     "blue": "Ollie Schmid",
+     "winner": "Ollie Schmid",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Featherweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 145.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 145.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Mantas Kondratavicius",
+     "blue": "Andre Petroski",
+     "winner": "Andre Petroski",
+     "method": "KO/TKO",
+     "round": 2,
+     "weightClass": "Middleweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 186.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 185.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": true
+    },
+    {
+     "red": "Mitch Raposo",
+     "blue": "Marcos Degli",
+     "winner": "Mitch Raposo",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Flyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 125.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 126.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Priscila Cachoeira",
+     "blue": "Nina Milosevic",
+     "winner": "Nina Milosevic",
+     "method": "KO/TKO",
+     "round": 2,
+     "weightClass": "Women's Bantamweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 136.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 136.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Seokhyeon Ko",
+     "blue": "Wellington Turman",
+     "winner": "Seokhyeon Ko",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Welterweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 171.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 171.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Tatiana Suarez",
+     "blue": "Virna Jandiroba",
+     "winner": "Tatiana Suarez",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Women's Strawweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 115.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 116.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Waldo Cortes Acosta",
+     "blue": "Johnny Walker",
+     "winner": "Johnny Walker",
+     "method": "KO/TKO",
+     "round": 3,
+     "weightClass": "Heavyweight",
+     "titleBout": false,
+     "rounds": 5,
+     "redWeighIn": {
+      "lbs": 262.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 239.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    }
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "event": "UFC 334: Gane vs. Hokit",
+   "bouts": [
+    {
+     "red": "Alatengheili",
+     "blue": "Juan Diaz",
+     "winner": "Juan Diaz",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Bantamweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 135.6,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 136.4,
+      "miss": true
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Bilal Hasan",
+     "blue": "Luis Gurule",
+     "winner": "Luis Gurule",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Flyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 125.4,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 125.2,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Caio Borralho",
+     "blue": "Yousri Belgaroui",
+     "winner": "Caio Borralho",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Middleweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 185.4,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 186.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Ciryl Gane",
+     "blue": "Josh Hokit",
+     "winner": "Ciryl Gane",
+     "method": "DEC",
+     "round": 5,
+     "weightClass": "Heavyweight",
+     "titleBout": true,
+     "rounds": 5,
+     "redWeighIn": {
+      "lbs": 242.6,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 231.4,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Donte Johnson",
+     "blue": "Cesar Almeida",
+     "winner": "Cesar Almeida",
+     "method": "KO/TKO",
+     "round": 1,
+     "weightClass": "Catch Weight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 189.0,
+      "miss": null
+     },
+     "blueWeighIn": {
+      "lbs": 189.6,
+      "miss": null
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Drew Dober",
+     "blue": "Chris Duncan",
+     "winner": "Chris Duncan",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 155.4,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 155.4,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Evan Elder",
+     "blue": "Samuel Sanches",
+     "winner": "Evan Elder",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 156.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 153.6,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jared Gordon",
+     "blue": "Melquizael Costa",
+     "winner": "Melquizael Costa",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 155.6,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 155.4,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jim Miller",
+     "blue": "Terrance McKinney",
+     "winner": "Terrance McKinney",
+     "method": "KO/TKO",
+     "round": 1,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 155.6,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 160.2,
+      "miss": true
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Kayla Harrison",
+     "blue": "Amanda Nunes",
+     "winner": "Kayla Harrison",
+     "method": "SUB",
+     "round": 4,
+     "weightClass": "Women's Bantamweight",
+     "titleBout": true,
+     "rounds": 5,
+     "redWeighIn": {
+      "lbs": 135.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 135.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Macy Chiasson",
+     "blue": "Bia Mesquita",
+     "winner": "Bia Mesquita",
+     "method": "SUB",
+     "round": 1,
+     "weightClass": "Women's Bantamweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 134.8,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 135.8,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Stephen Thompson",
+     "blue": "Charles Radtke",
+     "winner": "Stephen Thompson",
+     "method": "KO/TKO",
+     "round": 3,
+     "weightClass": "Welterweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 170.6,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 170.8,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    }
+   ]
+  },
+  {
+   "date": "2026-11-21",
+   "event": "UFC Fight Night: Prochazka vs. Stirling",
+   "bouts": [
+    {
+     "red": "Aleksandre Topuria",
+     "blue": "Santiago Luna",
+     "winner": "Santiago Luna",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Bantamweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 136.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 136.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Aljamain Sterling",
+     "blue": "Kevin Vallejos",
+     "winner": "Kevin Vallejos",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Featherweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 145.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 145.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Amir Albazi",
+     "blue": "Alessandro Costa",
+     "winner": "Amir Albazi",
+     "method": "SUB",
+     "round": 3,
+     "weightClass": "Flyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 126.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 126.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Dan Hooker",
+     "blue": "Brian Ortega",
+     "winner": "Dan Hooker",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 156.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 155.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Diyar Nurgozhay",
+     "blue": "Alik Lorenz",
+     "winner": "Diyar Nurgozhay",
+     "method": "KO/TKO",
+     "round": 2,
+     "weightClass": "Light Heavyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 205.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 205.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jake Matthews",
+     "blue": "Tahir Abdullayev",
+     "winner": "Tahir Abdullayev",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Welterweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 170.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 172.0,
+      "miss": true
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jared Cannonier",
+     "blue": "Ikram Aliskerov",
+     "winner": "Ikram Aliskerov",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Middleweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 185.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 185.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Jiri Prochazka",
+     "blue": "Navajo Stirling",
+     "winner": "Navajo Stirling",
+     "method": "KO/TKO",
+     "round": 2,
+     "weightClass": "Light Heavyweight",
+     "titleBout": false,
+     "rounds": 5,
+     "redWeighIn": {
+      "lbs": 205.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 205.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Kyoji Horiguchi",
+     "blue": "Asu Almabayev",
+     "winner": "Kyoji Horiguchi",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Flyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 126.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 125.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Nikolas Motta",
+     "blue": "Dom Mar Fan",
+     "winner": "Dom Mar Fan",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 155.5,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 156.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Shamil Gaziev",
+     "blue": "Tallison Teixeira",
+     "winner": "Tallison Teixeira",
+     "method": "DEC",
+     "round": 3,
+     "weightClass": "Heavyweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 262.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 253.0,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    },
+    {
+     "red": "Shoaib Yousaf",
+     "blue": "John Mitchell",
+     "winner": "John Mitchell",
+     "method": "KO/TKO",
+     "round": 1,
+     "weightClass": "Lightweight",
+     "titleBout": false,
+     "rounds": 3,
+     "redWeighIn": {
+      "lbs": 156.0,
+      "miss": false
+     },
+     "blueWeighIn": {
+      "lbs": 155.5,
+      "miss": false
+     },
+     "redShortNotice": false,
+     "blueShortNotice": false
+    }
+   ]
+  }
+ ]
+}

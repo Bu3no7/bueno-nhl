@@ -1,0 +1,398 @@
+{
+ "generatedAt": "2026-11-29T03:50:28Z",
+ "sport": "ufc",
+ "source": "FighterAPI get_schedule via local cache fighterapi_v5_schedule.json (pulled 2026-11-29); moneylines stripped \u2014 odds parked per Alex 2026-11-28",
+ "note": "No odds in this file. No model prices anywhere on the UFC page (model stays parked).",
+ "events": [
+  {
+   "eventId": "600062700",
+   "name": "UFC Fight Night: Adesanya vs Magomedov",
+   "date": "2026-12-05",
+   "startsAt": "2026-12-05T18:00:00.000Z",
+   "bouts": [
+    {
+     "boutId": "401933595",
+     "red": {
+      "name": "Israel Adesanya",
+      "fighterId": "4285679"
+     },
+     "blue": {
+      "name": "Shara Magomedov",
+      "fighterId": "4421784"
+     },
+     "weightClass": "Middleweight",
+     "cardSegment": "main",
+     "matchNumber": 1,
+     "titleFight": false,
+     "scheduledRounds": 5,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933596",
+     "red": {
+      "name": "Ian Machado Garry",
+      "fighterId": "4738092"
+     },
+     "blue": {
+      "name": "Yaroslav Amosov",
+      "fighterId": "4275020"
+     },
+     "weightClass": "Welterweight",
+     "cardSegment": "main",
+     "matchNumber": 2,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933597",
+     "red": {
+      "name": "Serghei Spivac",
+      "fighterId": "4421246"
+     },
+     "blue": {
+      "name": "Mario Pinto",
+      "fighterId": "5218817"
+     },
+     "weightClass": "Heavyweight",
+     "cardSegment": "main",
+     "matchNumber": 3,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933598",
+     "red": {
+      "name": "Levan Chokheli",
+      "fighterId": "4867651"
+     },
+     "blue": {
+      "name": "Islam Dulatov",
+      "fighterId": "5212748"
+     },
+     "weightClass": "Welterweight",
+     "cardSegment": "main",
+     "matchNumber": 4,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933599",
+     "red": {
+      "name": "Mairon Santos",
+      "fighterId": "4914573"
+     },
+     "blue": {
+      "name": "Akbar Abdullaev",
+      "fighterId": "5210077"
+     },
+     "weightClass": "Lightweight",
+     "cardSegment": "main",
+     "matchNumber": 5,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933600",
+     "red": {
+      "name": "Magomed Tuchalov",
+      "fighterId": "5360467"
+     },
+     "blue": {
+      "name": "Ion Cutelaba",
+      "fighterId": "3994033"
+     },
+     "weightClass": "Light Heavyweight",
+     "cardSegment": "main",
+     "matchNumber": 6,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933601",
+     "red": {
+      "name": "Bruno Silva",
+      "fighterId": "3895544"
+     },
+     "blue": {
+      "name": "Jafel Filho",
+      "fighterId": "3896934"
+     },
+     "weightClass": "Flyweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 7,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933602",
+     "red": {
+      "name": "Uran Satybaldiev",
+      "fighterId": "5206516"
+     },
+     "blue": {
+      "name": "Ivan Gnizditskiy",
+      "fighterId": "5292007"
+     },
+     "weightClass": "Light Heavyweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 8,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933603",
+     "red": {
+      "name": "Marco Tulio",
+      "fighterId": "5138111"
+     },
+     "blue": {
+      "name": "JunYong Park",
+      "fighterId": "4275043"
+     },
+     "weightClass": "Middleweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 9,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933604",
+     "red": {
+      "name": "Pavel Andrusca",
+      "fighterId": "5445620"
+     },
+     "blue": {
+      "name": "Mehemmedeli Osmanli",
+      "fighterId": "5345640"
+     },
+     "weightClass": "Bantamweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 10,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933605",
+     "red": {
+      "name": "Modestino Rodrigues",
+      "fighterId": "5364355"
+     },
+     "blue": {
+      "name": "Matthieu Letho Duclos",
+      "fighterId": "5013686"
+     },
+     "weightClass": "Middleweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 11,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401933606",
+     "red": {
+      "name": "Abdul Hussein",
+      "fighterId": "4905308"
+     },
+     "blue": {
+      "name": "Hecher Sosa",
+      "fighterId": "5236383"
+     },
+     "weightClass": "Bantamweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 12,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401936244",
+     "red": {
+      "name": "Luke Riley",
+      "fighterId": "5146696"
+     },
+     "blue": {
+      "name": "Gabriel Santos",
+      "fighterId": "5109762"
+     },
+     "weightClass": "Featherweight",
+     "cardSegment": "main",
+     "matchNumber": 13,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401936473",
+     "red": {
+      "name": "Mateusz R\u0119becki",
+      "fighterId": "4689965"
+     },
+     "blue": {
+      "name": "Elves Brener",
+      "fighterId": "5110006"
+     },
+     "weightClass": "Lightweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 14,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    }
+   ]
+  },
+  {
+   "eventId": "600061401",
+   "name": "UFC 335: Oliveira vs. Lopes",
+   "date": "2026-12-12",
+   "startsAt": "2026-12-13T02:00:00.000Z",
+   "bouts": [
+    {
+     "boutId": "401913649",
+     "red": {
+      "name": "Charles Oliveira",
+      "fighterId": "2504169"
+     },
+     "blue": {
+      "name": "Diego Lopes",
+      "fighterId": "4881999"
+     },
+     "weightClass": "Lightweight",
+     "cardSegment": "main",
+     "matchNumber": 1,
+     "titleFight": false,
+     "scheduledRounds": 5,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401928327",
+     "red": {
+      "name": "Alex Pereira",
+      "fighterId": "4705658"
+     },
+     "blue": {
+      "name": "Sergei Pavlovich",
+      "fighterId": "4217395"
+     },
+     "weightClass": "Heavyweight",
+     "cardSegment": "main",
+     "matchNumber": 2,
+     "titleFight": false,
+     "scheduledRounds": 5,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401913651",
+     "red": {
+      "name": "Brandon Moreno",
+      "fighterId": "3027545"
+     },
+     "blue": {
+      "name": "Charles Johnson",
+      "fighterId": "4375156"
+     },
+     "weightClass": "Flyweight",
+     "cardSegment": "main",
+     "matchNumber": 3,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401936139",
+     "red": {
+      "name": "Damian Pinas",
+      "fighterId": "5292022"
+     },
+     "blue": {
+      "name": "Baisangur Susurkaev",
+      "fighterId": "5296753"
+     },
+     "weightClass": "Middleweight",
+     "cardSegment": "main",
+     "matchNumber": 4,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401936138",
+     "red": {
+      "name": "Kyler Phillips",
+      "fighterId": "4237015"
+     },
+     "blue": {
+      "name": "Ethyn Ewing",
+      "fighterId": "4917037"
+     },
+     "weightClass": "Bantamweight",
+     "cardSegment": "main",
+     "matchNumber": 5,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401930356",
+     "red": {
+      "name": "Quentin Pasley",
+      "fighterId": "5307124"
+     },
+     "blue": {
+      "name": "Junior Tafa",
+      "fighterId": "5122234"
+     },
+     "weightClass": "Light Heavyweight",
+     "cardSegment": "prelims1",
+     "matchNumber": 6,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401936140",
+     "red": {
+      "name": "Roque Concei\u00e7\u00e3o",
+      "fighterId": "5310567"
+     },
+     "blue": {
+      "name": "Nilson Rojas",
+      "fighterId": "5399264"
+     },
+     "weightClass": "Flyweight",
+     "cardSegment": "prelims2",
+     "matchNumber": 7,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    },
+    {
+     "boutId": "401936998",
+     "red": {
+      "name": "Jacqueline Cavalcanti",
+      "fighterId": "4916251"
+     },
+     "blue": {
+      "name": "Michelle Montague",
+      "fighterId": "4916259"
+     },
+     "weightClass": "Women's Bantamweight",
+     "cardSegment": "prelims2",
+     "matchNumber": 8,
+     "titleFight": false,
+     "scheduledRounds": 3,
+     "status": "scheduled"
+    }
+   ]
+  }
+ ]
+}
