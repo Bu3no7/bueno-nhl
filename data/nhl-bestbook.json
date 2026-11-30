@@ -1,365 +1,1135 @@
 {
- "builtAt": "2026-11-29T17:53:59Z",
- "bundleDate": "2026-11-29",
+ "builtAt": "2026-11-30T17:54:14Z",
+ "bundleDate": "2026-11-30",
  "source": "Best anytime-goalscorer odds (bet365/BetMGM/DraftKings/Fanatics) via SmartPicks - display only",
- "gamesMatched": 2,
- "entries": 71,
- "joined": 71,
+ "gamesMatched": 6,
+ "entries": 225,
+ "joined": 225,
  "players": {
-  "8478864": {
-   "book": "BetMGM",
-   "odds": "+110",
-   "dec": 2.1
+  "8482116": {
+   "book": "polymarket",
+   "odds": "+203",
+   "dec": 3.03
   },
-  "8484390": {
-   "book": "BetMGM",
-   "odds": "+275",
-   "dec": 3.75
+  "8474564": {
+   "book": "polymarket",
+   "odds": "+213",
+   "dec": 3.13
   },
-  "8483493": {
-   "book": "BetMGM",
-   "odds": "+230",
-   "dec": 3.3
+  "8480208": {
+   "book": "polymarket",
+   "odds": "+203",
+   "dec": 3.03
   },
-  "8478493": {
+  "8481596": {
+   "book": "polymarket",
+   "odds": "+245",
+   "dec": 3.45
+  },
+  "8478020": {
+   "book": "polymarket",
+   "odds": "+456",
+   "dec": 5.56
+  },
+  "8476887": {
+   "book": "polymarket",
+   "odds": "+223",
+   "dec": 3.23
+  },
+  "8475158": {
+   "book": "polymarket",
+   "odds": "+300",
+   "dec": 4.0
+  },
+  "8479525": {
    "book": "DraftKings",
-   "odds": "+205",
-   "dec": 3.05
-  },
-  "8481557": {
-   "book": "caesars",
-   "odds": "+125",
-   "dec": 2.25
-  },
-  "8476399": {
-   "book": "bet365",
-   "odds": "+320",
-   "dec": 4.2
-  },
-  "8485702": {
-   "book": "Fanatics",
-   "odds": "+325",
-   "dec": 4.25
-  },
-  "8483525": {
-   "book": "bet365",
-   "odds": "+350",
-   "dec": 4.5
-  },
-  "8482122": {
-   "book": "BetMGM",
-   "odds": "+550",
-   "dec": 6.5
-  },
-  "8477446": {
-   "book": "BetMGM",
-   "odds": "+550",
-   "dec": 6.5
-  },
-  "8477987": {
-   "book": "bet365",
-   "odds": "+400",
-   "dec": 5.0
-  },
-  "8473422": {
-   "book": "bet365",
-   "odds": "+750",
-   "dec": 8.5
-  },
-  "8482062": {
-   "book": "bet365",
-   "odds": "+850",
-   "dec": 9.5
-  },
-  "8485391": {
-   "book": "BetMGM",
-   "odds": "+340",
-   "dec": 4.4
-  },
-  "8484197": {
-   "book": "BetMGM",
    "odds": "+600",
    "dec": 7.0
   },
-  "8481553": {
-   "book": "DraftKings",
-   "odds": "+500",
-   "dec": 6.0
+  "8473512": {
+   "book": "polymarket",
+   "odds": "+488",
+   "dec": 5.88
   },
-  "8474716": {
+  "8476539": {
+   "book": "polymarket",
+   "odds": "+400",
+   "dec": 5.0
+  },
+  "8481535": {
+   "book": "polymarket",
+   "odds": "+525",
+   "dec": 6.25
+  },
+  "8481726": {
+   "book": "Fanatics",
+   "odds": "+575",
+   "dec": 6.75
+  },
+  "8481528": {
+   "book": "polymarket",
+   "odds": "+300",
+   "dec": 4.0
+  },
+  "8483676": {
+   "book": "polymarket",
+   "odds": "+525",
+   "dec": 6.25
+  },
+  "8482092": {
+   "book": "bet365",
+   "odds": "+425",
+   "dec": 5.25
+  },
+  "8481593": {
+   "book": "Fanatics",
+   "odds": "+2500",
+   "dec": 26.0
+  },
+  "8483524": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8476393": {
+   "book": "bet365",
+   "odds": "+900",
+   "dec": 10.0
+  },
+  "8474600": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8477021": {
+   "book": "BetMGM",
+   "odds": "+650",
+   "dec": 7.5
+  },
+  "8480835": {
    "book": "DraftKings",
    "odds": "+850",
    "dec": 9.5
   },
-  "8482176": {
+  "8483513": {
+   "book": "DraftKings",
+   "odds": "+950",
+   "dec": 10.5
+  },
+  "8482145": {
+   "book": "polymarket",
+   "odds": "+426",
+   "dec": 5.26
+  },
+  "8478173": {
+   "book": "bet365",
+   "odds": "+1250",
+   "dec": 13.5
+  },
+  "8480246": {
+   "book": "Fanatics",
+   "odds": "+1800",
+   "dec": 19.0
+  },
+  "8478469": {
+   "book": "DraftKings",
+   "odds": "+850",
+   "dec": 9.5
+  },
+  "8486189": {
+   "book": "bet365",
+   "odds": "+950",
+   "dec": 10.5
+  },
+  "8480188": {
+   "book": "polymarket",
+   "odds": "+456",
+   "dec": 5.56
+  },
+  "8482095": {
+   "book": "Fanatics",
+   "odds": "+1900",
+   "dec": 20.0
+  },
+  "8479980": {
+   "book": "DraftKings",
+   "odds": "+2500",
+   "dec": 26.0
+  },
+  "8482245": {
+   "book": "DraftKings",
+   "odds": "+1800",
+   "dec": 19.0
+  },
+  "8482105": {
+   "book": "DraftKings",
+   "odds": "+600",
+   "dec": 7.0
+  },
+  "8481606": {
+   "book": "bet365",
+   "odds": "+1250",
+   "dec": 13.5
+  },
+  "8482482": {
+   "book": "bet365",
+   "odds": "+1800",
+   "dec": 19.0
+  },
+  "8476869": {
+   "book": "DraftKings",
+   "odds": "+1400",
+   "dec": 15.0
+  },
+  "8484321": {
+   "book": "DraftKings",
+   "odds": "+3000",
+   "dec": 31.0
+  },
+  "8477444": {
+   "book": "Fanatics",
+   "odds": "+500",
+   "dec": 6.0
+  },
+  "8478427": {
+   "book": "BetMGM",
+   "odds": "+165",
+   "dec": 2.65
+  },
+  "8482100": {
+   "book": "bet365",
+   "odds": "+625",
+   "dec": 7.25
+  },
+  "8476873": {
+   "book": "polymarket",
+   "odds": "+400",
+   "dec": 5.0
+  },
+  "8471215": {
+   "book": "DraftKings",
+   "odds": "+245",
+   "dec": 3.45
+  },
+  "8482660": {
+   "book": "polymarket",
+   "odds": "+245",
+   "dec": 3.45
+  },
+  "8482451": {
+   "book": "bet365",
+   "odds": "+850",
+   "dec": 9.5
+  },
+  "8476483": {
+   "book": "bet365",
+   "odds": "+185",
+   "dec": 2.85
+  },
+  "8480830": {
+   "book": "polymarket",
+   "odds": "+186",
+   "dec": 2.86
+  },
+  "8482809": {
+   "book": "polymarket",
+   "odds": "+233",
+   "dec": 3.33
+  },
+  "8482702": {
+   "book": "polymarket",
+   "odds": "+270",
+   "dec": 3.7
+  },
+  "8478438": {
+   "book": "polymarket",
+   "odds": "+270",
+   "dec": 3.7
+  },
+  "8484166": {
+   "book": "polymarket",
+   "odds": "+223",
+   "dec": 3.23
+  },
+  "8482109": {
+   "book": "polymarket",
+   "odds": "+257",
+   "dec": 3.57
+  },
+  "8476459": {
+   "book": "polymarket",
+   "odds": "+257",
+   "dec": 3.57
+  },
+  "8481789": {
+   "book": "polymarket",
+   "odds": "+400",
+   "dec": 5.0
+  },
+  "8485414": {
+   "book": "polymarket",
+   "odds": "+317",
+   "dec": 4.17
+  },
+  "8484136": {
+   "book": "polymarket",
+   "odds": "+733",
+   "dec": 8.33
+  },
+  "8482720": {
+   "book": "polymarket",
+   "odds": "+257",
+   "dec": 3.57
+  },
+  "8478460": {
+   "book": "polymarket",
+   "odds": "+335",
+   "dec": 4.35
+  },
+  "8482705": {
+   "book": "polymarket",
+   "odds": "+525",
+   "dec": 6.25
+  },
+  "8476468": {
+   "book": "polymarket",
+   "odds": "+317",
+   "dec": 4.17
+  },
+  "8482148": {
+   "book": "DraftKings",
+   "odds": "+600",
+   "dec": 7.0
+  },
+  "8475791": {
+   "book": "polymarket",
+   "odds": "+400",
+   "dec": 5.0
+  },
+  "8480762": {
+   "book": "DraftKings",
+   "odds": "+750",
+   "dec": 8.5
+  },
+  "8471675": {
+   "book": "polymarket",
+   "odds": "+233",
+   "dec": 3.33
+  },
+  "8482157": {
+   "book": "polymarket",
+   "odds": "+400",
+   "dec": 5.0
+  },
+  "8476921": {
+   "book": "bet365",
+   "odds": "+575",
+   "dec": 6.75
+  },
+  "8480009": {
+   "book": "polymarket",
+   "odds": "+669",
+   "dec": 7.69
+  },
+  "8480336": {
+   "book": "BetMGM",
+   "odds": "+750",
+   "dec": 8.5
+  },
+  "8478500": {
+   "book": "DraftKings",
+   "odds": "+900",
+   "dec": 10.0
+  },
+  "8475235": {
+   "book": "BetMGM",
+   "odds": "+1000",
+   "dec": 11.0
+  },
+  "8482758": {
+   "book": "Fanatics",
+   "odds": "+600",
+   "dec": 7.0
+  },
+  "8476923": {
+   "book": "BetMGM",
+   "odds": "+950",
+   "dec": 10.5
+  },
+  "8475745": {
+   "book": "BetMGM",
+   "odds": "+280",
+   "dec": 3.8
+  },
+  "8483398": {
+   "book": "BetMGM",
+   "odds": "+1200",
+   "dec": 13.0
+  },
+  "8479398": {
    "book": "Fanatics",
    "odds": "+1400",
    "dec": 15.0
   },
-  "8483450": {
+  "8482093": {
+   "book": "polymarket",
+   "odds": "+245",
+   "dec": 3.45
+  },
+  "8474578": {
+   "book": "polymarket",
+   "odds": "+525",
+   "dec": 6.25
+  },
+  "8476906": {
+   "book": "Fanatics",
+   "odds": "+575",
+   "dec": 6.75
+  },
+  "8471724": {
+   "book": "DraftKings",
+   "odds": "+1000",
+   "dec": 11.0
+  },
+  "8478970": {
+   "book": "bet365",
+   "odds": "+1100",
+   "dec": 12.0
+  },
+  "8482877": {
+   "book": "DraftKings",
+   "odds": "+1000",
+   "dec": 11.0
+  },
+  "8480434": {
+   "book": "BetMGM",
+   "odds": "+1100",
+   "dec": 12.0
+  },
+  "8479638": {
+   "book": "polymarket",
+   "odds": "+614",
+   "dec": 7.14
+  },
+  "8483487": {
+   "book": "polymarket",
+   "odds": "+669",
+   "dec": 7.69
+  },
+  "8481161": {
+   "book": "DraftKings",
+   "odds": "+2200",
+   "dec": 23.0
+  },
+  "8479323": {
    "book": "BetMGM",
    "odds": "+650",
    "dec": 7.5
+  },
+  "8480980": {
+   "book": "DraftKings",
+   "odds": "+650",
+   "dec": 7.5
+  },
+  "8478882": {
+   "book": "BetMGM",
+   "odds": "+1200",
+   "dec": 13.0
+  },
+  "8476958": {
+   "book": "bet365",
+   "odds": "+1400",
+   "dec": 15.0
+  },
+  "8477501": {
+   "book": "polymarket",
+   "odds": "+376",
+   "dec": 4.76
+  },
+  "8482666": {
+   "book": "BetMGM",
+   "odds": "+1800",
+   "dec": 19.0
+  },
+  "8481716": {
+   "book": "DraftKings",
+   "odds": "+500",
+   "dec": 6.0
+  },
+  "8483432": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8477497": {
+   "book": "bet365",
+   "odds": "+475",
+   "dec": 5.75
+  },
+  "8477478": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8481481": {
+   "book": "Fanatics",
+   "odds": "+800",
+   "dec": 9.0
+  },
+  "8483690": {
+   "book": "Fanatics",
+   "odds": "+900",
+   "dec": 10.0
+  },
+  "8480817": {
+   "book": "bet365",
+   "odds": "+1100",
+   "dec": 12.0
+  },
+  "8481527": {
+   "book": "bet365",
+   "odds": "+1800",
+   "dec": 19.0
+  },
+  "8477969": {
+   "book": "DraftKings",
+   "odds": "+2200",
+   "dec": 23.0
+  },
+  "8482073": {
+   "book": "DraftKings",
+   "odds": "+2200",
+   "dec": 23.0
+  },
+  "8479066": {
+   "book": "Fanatics",
+   "odds": "+1100",
+   "dec": 12.0
+  },
+  "8475790": {
+   "book": "DraftKings",
+   "odds": "+2500",
+   "dec": 26.0
+  },
+  "8479371": {
+   "book": "BetMGM",
+   "odds": "+1700",
+   "dec": 18.0
+  },
+  "8473533": {
+   "book": "bet365",
+   "odds": "+550",
+   "dec": 6.5
+  },
+  "8477845": {
+   "book": "DraftKings",
+   "odds": "+2500",
+   "dec": 26.0
+  },
+  "8485469": {
+   "book": "DraftKings",
+   "odds": "+800",
+   "dec": 9.0
+  },
+  "8479390": {
+   "book": "BetMGM",
+   "odds": "+850",
+   "dec": 9.5
+  },
+  "8482460": {
+   "book": "Fanatics",
+   "odds": "+1800",
+   "dec": 19.0
+  },
+  "8482993": {
+   "book": "polymarket",
+   "odds": "+355",
+   "dec": 4.55
+  },
+  "8480806": {
+   "book": "bet365",
+   "odds": "+850",
+   "dec": 9.5
+  },
+  "8483833": {
+   "book": "DraftKings",
+   "odds": "+850",
+   "dec": 9.5
+  },
+  "8478398": {
+   "book": "BetMGM",
+   "odds": "+105",
+   "dec": 2.05
+  },
+  "8479318": {
+   "book": "bet365",
+   "odds": "+145",
+   "dec": 2.45
+  },
+  "8484390": {
+   "book": "BetMGM",
+   "odds": "+260",
+   "dec": 3.6
+  },
+  "8483493": {
+   "book": "polymarket",
+   "odds": "+245",
+   "dec": 3.45
+  },
+  "8484387": {
+   "book": "Fanatics",
+   "odds": "+215",
+   "dec": 3.15
+  },
+  "8482149": {
+   "book": "polymarket",
+   "odds": "+223",
+   "dec": 3.23
+  },
+  "8484158": {
+   "book": "polymarket",
+   "odds": "+400",
+   "dec": 5.0
+  },
+  "8478458": {
+   "book": "BetMGM",
+   "odds": "+325",
+   "dec": 4.25
+  },
+  "8476460": {
+   "book": "polymarket",
+   "odds": "+170",
+   "dec": 2.7
+  },
+  "8477939": {
+   "book": "polymarket",
+   "odds": "+245",
+   "dec": 3.45
+  },
+  "8475166": {
+   "book": "polymarket",
+   "odds": "+270",
+   "dec": 3.7
+  },
+  "8478439": {
+   "book": "polymarket",
+   "odds": "+285",
+   "dec": 3.85
+  },
+  "8480893": {
+   "book": "polymarket",
+   "odds": "+245",
+   "dec": 3.45
+  },
+  "8483787": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8477499": {
+   "book": "DraftKings",
+   "odds": "+1300",
+   "dec": 14.0
+  },
+  "8482159": {
+   "book": "BetMGM",
+   "odds": "+250",
+   "dec": 3.5
+  },
+  "8486067": {
+   "book": "polymarket",
+   "odds": "+400",
+   "dec": 5.0
+  },
+  "8480289": {
+   "book": "bet365",
+   "odds": "+425",
+   "dec": 5.25
+  },
+  "8480015": {
+   "book": "DraftKings",
+   "odds": "+310",
+   "dec": 4.1
+  },
+  "8480014": {
+   "book": "polymarket",
+   "odds": "+203",
+   "dec": 3.03
+  },
+  "8478057": {
+   "book": "Fanatics",
+   "odds": "+700",
+   "dec": 8.0
+  },
+  "8481533": {
+   "book": "polymarket",
+   "odds": "+300",
+   "dec": 4.0
+  },
+  "8477989": {
+   "book": "DraftKings",
+   "odds": "+380",
+   "dec": 4.8
+  },
+  "8480220": {
+   "book": "DraftKings",
+   "odds": "+650",
+   "dec": 7.5
+  },
+  "8484142": {
+   "book": "polymarket",
+   "odds": "+488",
+   "dec": 5.88
+  },
+  "8477987": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8477504": {
+   "book": "Fanatics",
+   "odds": "+500",
+   "dec": 6.0
+  },
+  "8485406": {
+   "book": "polymarket",
+   "odds": "+376",
+   "dec": 4.76
+  },
+  "8477948": {
+   "book": "DraftKings",
+   "odds": "+900",
+   "dec": 10.0
+  },
+  "8480113": {
+   "book": "DraftKings",
+   "odds": "+500",
+   "dec": 6.0
+  },
+  "8476927": {
+   "book": "Fanatics",
+   "odds": "+800",
+   "dec": 9.0
+  },
+  "8481043": {
+   "book": "bet365",
+   "odds": "+650",
+   "dec": 7.5
+  },
+  "8476925": {
+   "book": "DraftKings",
+   "odds": "+650",
+   "dec": 7.5
+  },
+  "8482691": {
+   "book": "Fanatics",
+   "odds": "+700",
+   "dec": 8.0
+  },
+  "8482176": {
+   "book": "Fanatics",
+   "odds": "+1700",
+   "dec": 18.0
+  },
+  "8485391": {
+   "book": "polymarket",
+   "odds": "+355",
+   "dec": 4.55
+  },
+  "8484197": {
+   "book": "polymarket",
+   "odds": "+614",
+   "dec": 7.14
+  },
+  "8482110": {
+   "book": "polymarket",
+   "odds": "+317",
+   "dec": 4.17
+  },
+  "8476392": {
+   "book": "DraftKings",
+   "odds": "+550",
+   "dec": 6.5
+  },
+  "8480145": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8480049": {
+   "book": "BetMGM",
+   "odds": "+1200",
+   "dec": 13.0
+  },
+  "8482062": {
+   "book": "DraftKings",
+   "odds": "+900",
+   "dec": 10.0
+  },
+  "8478569": {
+   "book": "Fanatics",
+   "odds": "+700",
+   "dec": 8.0
+  },
+  "8482142": {
+   "book": "DraftKings",
+   "odds": "+750",
+   "dec": 8.5
+  },
+  "8481546": {
+   "book": "BetMGM",
+   "odds": "+1200",
+   "dec": 13.0
+  },
+  "8476882": {
+   "book": "BetMGM",
+   "odds": "+475",
+   "dec": 5.75
   },
   "8483506": {
    "book": "BetMGM",
    "odds": "+750",
    "dec": 8.5
   },
-  "8478233": {
-   "book": "bet365",
-   "odds": "+575",
-   "dec": 6.75
+  "8484242": {
+   "book": "polymarket",
+   "odds": "+614",
+   "dec": 7.14
   },
-  "8477451": {
-   "book": "Fanatics",
-   "odds": "+430",
-   "dec": 5.3
-  },
-  "8475220": {
-   "book": "bet365",
-   "odds": "+750",
-   "dec": 8.5
-  },
-  "8476882": {
-   "book": "Fanatics",
-   "odds": "+475",
-   "dec": 5.75
-  },
-  "8474567": {
+  "8476461": {
    "book": "DraftKings",
-   "odds": "+2500",
-   "dec": 26.0
+   "odds": "+600",
+   "dec": 7.0
   },
-  "8484783": {
+  "8486025": {
+   "book": "polymarket",
+   "odds": "+456",
+   "dec": 5.56
+  },
+  "8477426": {
    "book": "DraftKings",
+   "odds": "+500",
+   "dec": 6.0
+  },
+  "8478178": {
+   "book": "BetMGM",
+   "odds": "+550",
+   "dec": 6.5
+  },
+  "8479983": {
+   "book": "BetMGM",
    "odds": "+1500",
    "dec": 16.0
   },
-  "8476463": {
+  "8479442": {
+   "book": "Fanatics",
+   "odds": "+2200",
+   "dec": 23.0
+  },
+  "8483450": {
+   "book": "polymarket",
+   "odds": "+614",
+   "dec": 7.14
+  },
+  "8478047": {
+   "book": "Fanatics",
+   "odds": "+575",
+   "dec": 6.75
+  },
+  "8478233": {
+   "book": "polymarket",
+   "odds": "+614",
+   "dec": 7.14
+  },
+  "8481122": {
+   "book": "Fanatics",
+   "odds": "+3000",
+   "dec": 31.0
+  },
+  "8482459": {
+   "book": "DraftKings",
+   "odds": "+950",
+   "dec": 10.5
+  },
+  "8484148": {
+   "book": "BetMGM",
+   "odds": "+1300",
+   "dec": 14.0
+  },
+  "8479520": {
+   "book": "DraftKings",
+   "odds": "+1200",
+   "dec": 13.0
+  },
+  "8476931": {
    "book": "DraftKings",
    "odds": "+1800",
    "dec": 19.0
   },
-  "8478508": {
+  "8484783": {
+   "book": "BetMGM",
+   "odds": "+1300",
+   "dec": 14.0
+  },
+  "8476853": {
+   "book": "BetMGM",
+   "odds": "+950",
+   "dec": 10.5
+  },
+  "8476372": {
    "book": "DraftKings",
-   "odds": "+750",
-   "dec": 8.5
+   "odds": "+2200",
+   "dec": 23.0
+  },
+  "8475171": {
+   "book": "DraftKings",
+   "odds": "+1400",
+   "dec": 15.0
   },
   "8481568": {
-   "book": "DraftKings",
-   "odds": "+1600",
-   "dec": 17.0
+   "book": "BetMGM",
+   "odds": "+1500",
+   "dec": 16.0
   },
   "8474013": {
-   "book": "Fanatics",
-   "odds": "+2500",
-   "dec": 26.0
-  },
-  "8482641": {
    "book": "BetMGM",
    "odds": "+2200",
    "dec": 23.0
   },
   "8482807": {
-   "book": "bet365",
-   "odds": "+2000",
-   "dec": 21.0
-  },
-  "8483766": {
-   "book": "BetMGM",
-   "odds": "+1800",
-   "dec": 19.0
-  },
-  "8483466": {
-   "book": "bet365",
+   "book": "Fanatics",
    "odds": "+2200",
    "dec": 23.0
   },
-  "8485554": {
-   "book": "DraftKings",
-   "odds": "+1200",
-   "dec": 13.0
-  },
-  "8476822": {
+  "8477938": {
    "book": "Fanatics",
    "odds": "+1400",
    "dec": 15.0
   },
-  "8482172": {
+  "8475799": {
+   "book": "Fanatics",
+   "odds": "+525",
+   "dec": 6.25
+  },
+  "8483510": {
+   "book": "Fanatics",
+   "odds": "+850",
+   "dec": 9.5
+  },
+  "8477541": {
+   "book": "BetMGM",
+   "odds": "+2200",
+   "dec": 23.0
+  },
+  "8483466": {
    "book": "Fanatics",
    "odds": "+900",
    "dec": 10.0
   },
-  "8477496": {
+  "8485554": {
+   "book": "Fanatics",
+   "odds": "+1400",
+   "dec": 15.0
+  },
+  "8476822": {
+   "book": "Fanatics",
+   "odds": "+1700",
+   "dec": 18.0
+  },
+  "8481567": {
+   "book": "DraftKings",
+   "odds": "+2000",
+   "dec": 21.0
+  },
+  "8482172": {
+   "book": "DraftKings",
+   "odds": "+950",
+   "dec": 10.5
+  },
+  "8485594": {
+   "book": "BetMGM",
+   "odds": "+750",
+   "dec": 8.5
+  },
+  "8480018": {
+   "book": "BetMGM",
+   "odds": "+240",
+   "dec": 3.4
+  },
+  "8483431": {
    "book": "BetMGM",
    "odds": "+180",
    "dec": 2.8
   },
-  "8483489": {
-   "book": "BetMGM",
-   "odds": "+275",
-   "dec": 3.75
-  },
-  "8479999": {
-   "book": "BetMGM",
-   "odds": "+333",
-   "dec": 4.3333
-  },
-  "8478444": {
-   "book": "BetMGM",
-   "odds": "+275",
-   "dec": 3.75
-  },
-  "8478498": {
-   "book": "bet365",
-   "odds": "+230",
-   "dec": 3.3
-  },
-  "8479987": {
-   "book": "DraftKings",
-   "odds": "+160",
-   "dec": 2.6
-  },
-  "8482175": {
+  "8481540": {
    "book": "BetMGM",
    "odds": "+175",
    "dec": 2.75
   },
-  "8483499": {
-   "book": "BetMGM",
-   "odds": "+600",
-   "dec": 7.0
+  "8482699": {
+   "book": "polymarket",
+   "odds": "+203",
+   "dec": 3.03
   },
-  "8483476": {
+  "8479410": {
    "book": "BetMGM",
-   "odds": "+400",
-   "dec": 5.0
+   "odds": "+525",
+   "dec": 6.25
   },
-  "8478401": {
+  "8482737": {
    "book": "BetMGM",
-   "odds": "+200",
-   "dec": 3.0
+   "odds": "+340",
+   "dec": 4.4
   },
-  "8483505": {
+  "8476389": {
    "book": "BetMGM",
-   "odds": "+475",
-   "dec": 5.75
+   "odds": "+290",
+   "dec": 3.9
   },
-  "8480078": {
+  "8479343": {
+   "book": "polymarket",
+   "odds": "+213",
+   "dec": 3.13
+  },
+  "8481618": {
+   "book": "polymarket",
+   "odds": "+376",
+   "dec": 4.76
+  },
+  "8478474": {
+   "book": "polymarket",
+   "odds": "+426",
+   "dec": 5.26
+  },
+  "8484386": {
    "book": "BetMGM",
-   "odds": "+325",
-   "dec": 4.25
+   "odds": "+1200",
+   "dec": 13.0
   },
-  "8481024": {
+  "8479977": {
+   "book": "polymarket",
+   "odds": "+426",
+   "dec": 5.26
+  },
+  "8483457": {
    "book": "Fanatics",
-   "odds": "+410",
-   "dec": 5.1
+   "odds": "+575",
+   "dec": 6.75
   },
-  "8481032": {
-   "book": "bet365",
-   "odds": "+550",
-   "dec": 6.5
+  "8477946": {
+   "book": "polymarket",
+   "odds": "+223",
+   "dec": 3.23
   },
-  "8482511": {
-   "book": "DraftKings",
+  "8483424": {
+   "book": "BetMGM",
    "odds": "+1000",
    "dec": 11.0
   },
-  "8482079": {
-   "book": "BetMGM",
-   "odds": "+400",
-   "dec": 5.0
+  "8475314": {
+   "book": "polymarket",
+   "odds": "+355",
+   "dec": 4.55
   },
-  "8482177": {
-   "book": "BetMGM",
-   "odds": "+425",
-   "dec": 5.25
+  "8480849": {
+   "book": "polymarket",
+   "odds": "+456",
+   "dec": 5.56
   },
-  "8480355": {
+  "8480855": {
+   "book": "bet365",
+   "odds": "+800",
+   "dec": 9.0
+  },
+  "8479369": {
+   "book": "Fanatics",
+   "odds": "+1600",
+   "dec": 17.0
+  },
+  "8483515": {
+   "book": "bet365",
+   "odds": "+265",
+   "dec": 3.65
+  },
+  "8478133": {
+   "book": "polymarket",
+   "odds": "+614",
+   "dec": 7.14
+  },
+  "8476479": {
    "book": "bet365",
    "odds": "+700",
    "dec": 8.0
   },
-  "8482055": {
+  "8481708": {
    "book": "BetMGM",
+   "odds": "+1600",
+   "dec": 17.0
+  },
+  "8482775": {
+   "book": "bet365",
    "odds": "+550",
    "dec": 6.5
   },
-  "8483678": {
-   "book": "Fanatics",
-   "odds": "+1900",
-   "dec": 20.0
-  },
-  "8476467": {
-   "book": "bet365",
-   "odds": "+2000",
-   "dec": 21.0
-  },
-  "8479661": {
+  "8484388": {
    "book": "bet365",
    "odds": "+750",
    "dec": 8.5
   },
-  "8478840": {
-   "book": "Fanatics",
-   "odds": "+1200",
-   "dec": 13.0
-  },
-  "8479425": {
-   "book": "bet365",
-   "odds": "+900",
-   "dec": 10.0
-  },
-  "8484798": {
+  "8484403": {
    "book": "BetMGM",
-   "odds": "+1300",
-   "dec": 14.0
-  },
-  "8479325": {
-   "book": "bet365",
-   "odds": "+475",
-   "dec": 5.75
-  },
-  "8476854": {
-   "book": "DraftKings",
-   "odds": "+1400",
-   "dec": 15.0
-  },
-  "8484240": {
-   "book": "BetMGM",
-   "odds": "+1800",
-   "dec": 19.0
-  },
-  "8477507": {
-   "book": "Fanatics",
-   "odds": "+2200",
-   "dec": 23.0
-  },
-  "8474568": {
-   "book": "DraftKings",
-   "odds": "+4000",
-   "dec": 41.0
-  },
-  "8476374": {
-   "book": "bet365",
-   "odds": "+750",
-   "dec": 8.5
-  },
-  "8484901": {
-   "book": "DraftKings",
-   "odds": "+1000",
-   "dec": 11.0
-  },
-  "8481133": {
-   "book": "bet365",
    "odds": "+950",
    "dec": 10.5
   },
-  "8484406": {
+  "8477346": {
    "book": "BetMGM",
    "odds": "+750",
    "dec": 8.5
+  },
+  "8478831": {
+   "book": "bet365",
+   "odds": "+1100",
+   "dec": 12.0
+  },
+  "8480074": {
+   "book": "polymarket",
+   "odds": "+567",
+   "dec": 6.67
+  },
+  "8477070": {
+   "book": "Fanatics",
+   "odds": "+900",
+   "dec": 10.0
+  },
+  "8483686": {
+   "book": "Fanatics",
+   "odds": "+2500",
+   "dec": 26.0
+  },
+  "8478851": {
+   "book": "bet365",
+   "odds": "+1800",
+   "dec": 19.0
+  },
+  "8482964": {
+   "book": "BetMGM",
+   "odds": "+1900",
+   "dec": 20.0
+  },
+  "8480865": {
+   "book": "Fanatics",
+   "odds": "+800",
+   "dec": 9.0
+  },
+  "8484220": {
+   "book": "BetMGM",
+   "odds": "+1600",
+   "dec": 17.0
+  },
+  "8485010": {
+   "book": "Fanatics",
+   "odds": "+1600",
+   "dec": 17.0
   }
  }
 }
