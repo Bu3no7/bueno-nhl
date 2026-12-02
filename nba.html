@@ -108,8 +108,19 @@ img.hs { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; objec
 .fb-menu-chev { margin-left: auto; color: var(--muted); font-size: .85rem; }
 .fb-menu-body { display: none; }
 .fb-menu-body.open { display: block; }
-.fb-menu-item { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--border); color: var(--text); padding: .7rem .25rem; font-size: .98rem; font-weight: 600; cursor: pointer; font-family: inherit; }
-.fb-menu-item.on { color: #FF7A1A; box-shadow: inset 2px 0 0 #FF7A1A; padding-left: .6rem; }
+.fb-menu-row { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.fb-menu-row::-webkit-scrollbar { display: none; }
+.fb-menu-item { flex: 0 0 auto; background: none; border: none; border-bottom: 3px solid transparent; color: var(--text); padding: .7rem .65rem; font-size: .98rem; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.fb-menu-item.on { color: #FF7A1A; border-bottom-color: #FF7A1A; }
+.fb-menu-item .fb-sub-chev { font-size: .7rem; color: var(--muted); margin-left: .15rem; }
+.fb-menu-item.on .fb-sub-chev { color: #FF7A1A; }
+.fb-subpanel { border-top: 1px solid var(--border); }
+.fb-sub-item { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--border); color: var(--text); padding: .7rem .25rem; font-size: .98rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+.fb-sub-item.on { color: #FF7A1A; box-shadow: inset 2px 0 0 #FF7A1A; padding-left: .6rem; }
+.tp-filter-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: .55rem 0 .35rem; }
+.tp-filters .fb-mkt-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.tp-filters .fb-mkt-pills::-webkit-scrollbar { display: none; }
+.tp-filters .fb-mkt-pill { flex: 0 0 auto; }
 .fb-slim-head { display: flex; align-items: baseline; gap: .5rem; margin: .85rem 0 .55rem; }
 .fb-slim-head h2 { font-size: 1.05rem; font-weight: 800; margin: 0; }
 .fb-slim-head .right { margin-left: auto; color: var(--muted); font-size: .75rem; font-weight: 600; }
@@ -834,14 +845,19 @@ body.sport-glass .pc-overlay,body.sport-glass .gm-overlay{background:rgba(2,5,10
       <span>⚡ The Fast Break</span><span class="fb-menu-cur" id="fbMenuCur">Slate</span><span class="fb-menu-chev" id="fbMenuChev">▴</span>
     </button>
     <div class="fb-menu-body open" id="fbMenuBody">
-      <button class="fb-menu-item" data-fbview="standouts" type="button">Standouts</button>
-      <button class="fb-menu-item on" data-fbview="slate" type="button">Slate</button>
-      <button class="fb-menu-item" data-fbview="markets" type="button">Markets</button>
-      <button class="fb-menu-item" data-fbview="mvm" type="button">Model vs Market</button>
-      <button class="fb-menu-item" data-fbview="toppicks" type="button">Top Picks</button>
-      <button class="fb-menu-item" data-fbview="types" type="button">Player Types</button>
-      <button class="fb-menu-item" data-fbview="paint" type="button">In the Paint</button>
-      <button class="fb-menu-item" data-fbview="parlay" type="button">Parlay builder</button>
+      <div class="fb-menu-row" id="fbMenuRow">
+        <button class="fb-menu-item" data-fbview="standouts" type="button">Standouts</button>
+        <button class="fb-menu-item on" data-fbview="slate" type="button">Slate</button>
+        <button class="fb-menu-item" data-fbview="markets" type="button" id="fbMarketsBtn">Markets <span class="fb-sub-chev">▾</span></button>
+        <button class="fb-menu-item" data-fbview="toppicks" type="button">Top Picks</button>
+        <button class="fb-menu-item" data-fbview="types" type="button">Player Types</button>
+        <button class="fb-menu-item" data-fbview="paint" type="button">In the Paint</button>
+        <button class="fb-menu-item" data-fbview="parlay" type="button">Parlay builder</button>
+      </div>
+      <div class="fb-subpanel" id="fbSubPanel" hidden>
+        <button class="fb-sub-item on" data-fbsub="markets" type="button">Markets</button>
+        <button class="fb-sub-item" data-fbsub="mvm" type="button">Model vs Market</button>
+      </div>
     </div>
   </div>
 
@@ -906,6 +922,12 @@ body.sport-glass .pc-overlay,body.sport-glass .gm-overlay{background:rgba(2,5,10
       <option value="pra">PRA</option>
       <option value="ra">Reb + Ast</option>
     </select>
+    <div class="tp-filters" id="nbaTpFiltersLab">
+      <div class="tp-filter-label">Game</div>
+      <div class="fb-mkt-pills" id="nbaTpGamePills"></div>
+      <div class="tp-filter-label">Team</div>
+      <div class="fb-mkt-pills" id="nbaTpTeamPills"></div>
+    </div>
     <div class="tp-strip" id="nbaTpStripLab" style="margin-top:.6rem"><p class="muted">Pricing tonight's slate…</p></div>
   </section>
 
@@ -1219,6 +1241,24 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
 
   // ---- Top Picks (home): dropdown stat filter + horizontal face-card scroll ----
   let tpStat = 'points';
+  let tpGame = 'all', tpTeam = 'all';
+  function tpGameLabel(r) { return r.home ? (r.oppAbbr + ' @ ' + r.team) : (r.team + ' @ ' + r.oppAbbr); }
+  function renderTpFilters() {
+    const gp = $('nbaTpGamePills'), tp = $('nbaTpTeamPills');
+    if (!gp || !tp) return;
+    if (!mktRows || !mktRows.length) { gp.innerHTML = ''; tp.innerHTML = ''; return; }
+    const games = [];
+    mktRows.forEach((r) => { if (!games.some((g) => String(g.id) === String(r.gameId))) games.push({ id: r.gameId, label: tpGameLabel(r) }); });
+    const teams = [...new Set(mktRows.map((r) => r.team))].sort();
+    if (tpGame !== 'all' && !games.some((g) => String(g.id) === String(tpGame))) tpGame = 'all';
+    if (tpTeam !== 'all' && !teams.includes(tpTeam)) tpTeam = 'all';
+    gp.innerHTML = '<button class="fb-mkt-pill' + (tpGame === 'all' ? ' active' : '') + '" data-tpgame="all" type="button">All games</button>' +
+      games.map((g) => '<button class="fb-mkt-pill' + (String(tpGame) === String(g.id) ? ' active' : '') + '" data-tpgame="' + esc(g.id) + '" type="button">' + esc(g.label) + '</button>').join('');
+    tp.innerHTML = '<button class="fb-mkt-pill' + (tpTeam === 'all' ? ' active' : '') + '" data-tpteam="all" type="button">All teams</button>' +
+      teams.map((t) => '<button class="fb-mkt-pill' + (tpTeam === t ? ' active' : '') + '" data-tpteam="' + esc(t) + '" type="button">' + esc(t) + '</button>').join('');
+    gp.querySelectorAll('[data-tpgame]').forEach((b) => b.addEventListener('click', () => { tpGame = b.dataset.tpgame; renderTopPicks(); }));
+    tp.querySelectorAll('[data-tpteam]').forEach((b) => b.addEventListener('click', () => { tpTeam = b.dataset.tpteam; renderTopPicks(); }));
+  }
   function renderTopPicks() {
     const strips = [$('nbaTpStrip'), $('nbaTpStripLab')].filter(Boolean);
     if (!strips.length) return;
@@ -1228,9 +1268,11 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
     });
     if (!mktRows) { fill('<p class="muted">Pricing tonight\'s slate…</p>'); return; }
     if (!mktRows.length) { fill('<p class="muted">No projections tonight.</p>'); return; }
+    renderTpFilters();
     const top = [...mktRows].filter((r) => r.markets && r.markets[tpStat] && r.markets[tpStat].mean != null)
+      .filter((r) => (tpGame === 'all' || String(r.gameId) === String(tpGame)) && (tpTeam === 'all' || r.team === tpTeam))
       .sort((a, b) => b.markets[tpStat].mean - a.markets[tpStat].mean).slice(0, 5);
-    if (!top.length) { fill('<p class="muted">No projections for this stat.</p>'); return; }
+    if (!top.length) { fill('<p class="muted">' + ((tpGame !== 'all' || tpTeam !== 'all') ? 'No projections for this game / team.' : 'No projections for this stat.') + '</p>'); return; }
     fill(top.map((r) =>
       '<div class="tp-card" data-pid="' + r.id + '" role="button" tabindex="0">'
       + '<img class="tp-head" src="' + headshot(r.id) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
@@ -4071,7 +4113,9 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
     });
     const cur = $('fbMenuCur');
     if (cur) cur.textContent = FB_VIEW_NAMES[v];
-    document.querySelectorAll('.fb-menu-item').forEach((it) => it.classList.toggle('on', it.dataset.fbview === v));
+    document.querySelectorAll('.fb-menu-item').forEach((it) => it.classList.toggle('on', it.dataset.fbview === v || (it.dataset.fbview === 'markets' && v === 'mvm')));
+    document.querySelectorAll('.fb-sub-item').forEach((it) => it.classList.toggle('on', it.dataset.fbsub === v));
+    if (v !== 'markets' && v !== 'mvm') fbSubSet(false);
     if (v === 'markets') window.loadMarkets();
     if (v === 'mvm') { loadBestBook(); renderMvm(); }
     if (v === 'slate') { loadRatings().then(() => renderSlate()); window.loadMarkets(); }
@@ -4087,9 +4131,24 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
     if (fbMenuHead) fbMenuHead.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (fbMenuChev) fbMenuChev.textContent = open ? '▴' : '▾';
   }
+  let fbSubOpen = false;
+  function fbSubSet(open) {
+    fbSubOpen = open;
+    const sp = $('fbSubPanel');
+    if (sp) sp.hidden = !open;
+  }
   if (fbMenuHead) fbMenuHead.addEventListener('click', () => fbMenuSet(!(fbMenuBody && fbMenuBody.classList.contains('open'))));
   document.querySelectorAll('.fb-menu-item').forEach((it) =>
-    it.addEventListener('click', () => { setFbView(it.dataset.fbview); fbMenuSet(false); }));
+    it.addEventListener('click', () => {
+      const v = it.dataset.fbview;
+      if (v === 'markets') {
+        if (fbView === 'markets' || fbView === 'mvm') { fbSubSet(!fbSubOpen); return; }
+        setFbView('markets'); fbSubSet(true); return;
+      }
+      setFbView(v);
+    }));
+  document.querySelectorAll('.fb-sub-item').forEach((it) =>
+    it.addEventListener('click', () => setFbView(it.dataset.fbsub)));
   window.fbOnLabOpen = function() { setFbView(fbView); };
 
   // ---- Player Overview (bottom of Home) ----
