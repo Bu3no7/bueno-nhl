@@ -1393,9 +1393,13 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".pq-btn b{color:#3adbe3;font-weight:900}"
   + ".pq-btn.on{background:rgba(232,182,76,.18);border-color:rgba(232,182,76,.65);color:#ffe1a1}"
   + ".pq-btn.on b{color:#e8b64c}"
-  + ".tp-pills{display:flex;gap:6px;margin:2px 0 10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;-webkit-overflow-scrolling:touch}"
-  + ".tp-pills::-webkit-scrollbar{display:none}"
-  + ".tp-pills .pill{flex:0 0 auto}"
+  + ".tp-msel{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#8fd0ff;border:1px solid #8fd0ff;color:#0b1830;font-size:.92rem;font-weight:800;letter-spacing:.06em;padding:11px 16px;border-radius:999px;cursor:pointer;margin:2px 0 0}"
+  + ".tp-mpanel{margin:8px 0 0;background:rgba(6,12,26,.55);border:1px solid rgba(165,195,255,.28);border-radius:14px;padding:6px}"
+  + ".tp-mrow{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;color:#eef3f9;font-size:.82rem;font-weight:700;cursor:pointer}"
+  + ".tp-mrow + .tp-mrow{border-top:1px solid rgba(165,195,255,.14)}"
+  + ".tp-mrow.on{background:#8fd0ff;color:#0b1830}"
+  + ".tp-mrow .tp-ck{font-size:.82rem;font-weight:900;visibility:hidden}"
+  + ".tp-mrow.on .tp-ck{visibility:visible}"
   + ".tp-strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}"
   + ".tp-card{flex:0 0 104px;text-align:center;background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(165,195,255,.22);border-radius:14px;padding:10px 6px 9px;cursor:pointer}"
   + ".tp-card .face{margin:0 auto 6px}"
@@ -1717,6 +1721,7 @@ var TP_GAME = "";
 var TP_TEAM = "";
 var TP_TEAMS = [];
 var TP_TEAM_TAP = null;
+var TP_MENU_OPEN = false;
 /* Market value off the bundle's per-player fields. Pass TDs and kickers
    are NOT here — the bundle carries no per-player probability for them
    (players have td/rush/rec/recC/pass/scr only). */
@@ -1742,9 +1747,16 @@ function tpVal(pl, key){
 }
 function tpDay(iso){ try { return new Date(iso).toLocaleString("en-US",{weekday:"short",timeZone:"America/Phoenix"}).toUpperCase(); } catch(e){ return ""; } }
 function renderTopPicks(){
-  var strip = $("tpStrip"), pills = $("tpPills");
+  var strip = $("tpStrip");
   if(!strip || !B) return;
-  if(pills) pills.innerHTML = TP_MARKETS.map(function(m){ return '<div class="pill' + (TP_MKT === m[0] ? " on" : "") + '" data-tp="' + m[0] + '">' + m[1] + "</div>"; }).join("");
+  /* Bueno Reads menu (Dec 2, Alex): one button with the menu's name, no
+     arrow — tap it and the market list opens; tap a market and the board
+     swaps and the menu closes. */
+  var mp = $("tpMpanel");
+  if(mp){
+    mp.style.display = TP_MENU_OPEN ? "block" : "none";
+    mp.innerHTML = TP_MARKETS.map(function(m){ return '<div class="tp-mrow' + (TP_MKT === m[0] ? " on" : "") + '" data-tp="' + m[0] + '"><span>' + m[1] + '</span><span class="tp-ck">✓</span></div>'; }).join("");
+  }
   /* Game carousel: built once (a rebuild would reset its scroll spot);
      only the .on class moves after that. */
   var gc = $("tpGameCar");
@@ -2262,7 +2274,7 @@ function renderTree(){
     boardSec.appendChild(pp);
     var tps = document.createElement("div");
     tps.id = "pbTopPicks"; tps.style.display = "none";
-    tps.innerHTML = '<h2 class="sec">TOP PICKS <span>this week\'s likeliest names · tap for the card</span></h2><div class="tp-pills" id="tpPills"></div><div class="tp-fl">Filter by game</div><div class="tp-game-car" id="tpGameCar"></div><div class="tp-fl">Filter by team — one at a time</div><div class="tp-team-vcar" id="tpTeamCar"></div><div class="tp-showing" id="tpShowing"></div><div class="tp-board" id="tpStrip"></div>';
+    tps.innerHTML = '<h2 class="sec">TOP PICKS <span>this week\'s likeliest names · tap for the card</span></h2><button class="tp-msel" id="tpMsel" type="button" data-tpmsel="1">BUENO READS</button><div class="tp-mpanel" id="tpMpanel" style="display:none"></div><div class="tp-fl">Filter by game</div><div class="tp-game-car" id="tpGameCar"></div><div class="tp-fl">Filter by team — one at a time</div><div class="tp-team-vcar" id="tpTeamCar"></div><div class="tp-showing" id="tpShowing"></div><div class="tp-board" id="tpStrip"></div>';
     boardSec.appendChild(tps);
     var psl = document.createElement("div");
     psl.id = "pbSlate"; psl.style.display = "none";
@@ -2481,12 +2493,14 @@ document.addEventListener("click", function(e){
   var rm = e.target.closest("[data-rmleg]");
   if(rm){ e.preventDefault(); e.stopPropagation(); toggleLeg(rm.getAttribute("data-rmleg")); return; }
   if(e.target.closest("[data-clearleg]")){ e.preventDefault(); e.stopPropagation(); PARLAY = {}; refreshParlayUI(); return; }
+  var tpm = e.target.closest("[data-tpmsel]");
+  if(tpm){ e.preventDefault(); e.stopPropagation(); TP_MENU_OPEN = !TP_MENU_OPEN; renderTopPicks(); return; }
   var tp = e.target.closest("[data-tp]");
-  if(tp){ e.preventDefault(); e.stopPropagation(); TP_MKT = tp.getAttribute("data-tp"); renderTopPicks(); return; }
+  if(tp){ e.preventDefault(); e.stopPropagation(); TP_MKT = tp.getAttribute("data-tp"); TP_MENU_OPEN = false; renderTopPicks(); return; }
   var tpg = e.target.closest("[data-tpg]");
-  if(tpg){ e.preventDefault(); e.stopPropagation(); TP_GAME = tpg.getAttribute("data-tpg") || ""; renderTopPicks(); return; }
+  if(tpg){ e.preventDefault(); e.stopPropagation(); TP_GAME = tpg.getAttribute("data-tpg") || ""; TP_MENU_OPEN = false; renderTopPicks(); return; }
   var tpt = e.target.closest("[data-tpt]");
-  if(tpt){ e.preventDefault(); e.stopPropagation(); TP_TEAM = tpt.getAttribute("data-tpt") || ""; var tc2 = $("tpTeamCar"); if(tc2){ TP_TEAM_TAP = tpt.offsetTop; tc2.scrollTo({top: tpt.offsetTop, behavior: "smooth"}); setTimeout(function(){ TP_TEAM_TAP = null; }, 900); } renderTopPicks(); return; }
+  if(tpt){ e.preventDefault(); e.stopPropagation(); TP_TEAM = tpt.getAttribute("data-tpt") || ""; TP_MENU_OPEN = false; var tc2 = $("tpTeamCar"); if(tc2){ TP_TEAM_TAP = tpt.offsetTop; tc2.scrollTo({top: tpt.offsetTop, behavior: "smooth"}); setTimeout(function(){ TP_TEAM_TAP = null; }, 900); } renderTopPicks(); return; }
   if(e.target.closest("[data-closeteam]")){ e.preventDefault(); e.stopPropagation(); closeTeamSheet(); return; }
   var tr = e.target.closest("[data-teamrow]");
   if(tr){ openTeamSheet(tr.getAttribute("data-teamrow")); return; }
