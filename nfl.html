@@ -1393,7 +1393,9 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".pq-btn b{color:#3adbe3;font-weight:900}"
   + ".pq-btn.on{background:rgba(232,182,76,.18);border-color:rgba(232,182,76,.65);color:#ffe1a1}"
   + ".pq-btn.on b{color:#e8b64c}"
-  + ".tp-pills{display:flex;gap:6px;margin:2px 0 10px}"
+  + ".tp-pills{display:flex;gap:6px;margin:2px 0 10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;-webkit-overflow-scrolling:touch}"
+  + ".tp-pills::-webkit-scrollbar{display:none}"
+  + ".tp-pills .pill{flex:0 0 auto}"
   + ".tp-strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}"
   + ".tp-card{flex:0 0 104px;text-align:center;background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(165,195,255,.22);border-radius:14px;padding:10px 6px 9px;cursor:pointer}"
   + ".tp-card .face{margin:0 auto 6px}"
@@ -1413,9 +1415,9 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".tp-glogos em{font-style:normal;font-size:.6rem;color:#8b96ab;font-weight:700}"
   + ".tp-gall{display:block;font-size:1.05rem;margin-top:4px}"
   + ".tp-gcard i{display:block;font-style:normal;font-size:.62rem;color:#c8d6ef;font-weight:600;margin-top:4px}"
-  + ".tp-team-vcar{display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y mandatory;max-height:196px;padding:2px 2px 8px}"
+  + ".tp-team-vcar{position:relative;display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y mandatory;max-height:52px;padding:2px 2px 8px}"
   + ".tp-team-vcar::-webkit-scrollbar{display:none}"
-  + ".tp-trow{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:12px;background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(165,195,255,.22);border-radius:10px;padding:9px 12px;cursor:pointer}"
+  + ".tp-trow{flex:0 0 52px;height:52px;box-sizing:border-box;scroll-snap-align:start;display:flex;align-items:center;gap:12px;background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(165,195,255,.22);border-radius:10px;padding:9px 12px;cursor:pointer}"
   + ".tp-trow.on{border-color:rgba(232,182,76,.65);background:linear-gradient(155deg, rgba(232,182,76,.16), rgba(6,12,26,.55))}"
   + ".tp-tlogo{width:32px;height:32px;object-fit:contain;flex:0 0 auto}"
   + ".tp-allball{font-size:1.4rem;line-height:32px;width:32px;text-align:center;flex:0 0 auto}"
@@ -1424,6 +1426,15 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".tp-ck{margin-left:auto;font-size:.85rem;color:#e8b64c;visibility:hidden}"
   + ".tp-trow.on .tp-ck{visibility:visible}"
   + ".tp-showing{font-size:.72rem;color:#8b96ab;padding:4px 2px 2px}"
+  + ".tp-board{margin-top:6px}"
+  + ".tp-brow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(165,195,255,.10);cursor:pointer}"
+  + ".tp-brow .tp-rk{flex:0 0 20px;text-align:center;font-size:.78rem;font-weight:800;color:#8b96ab}"
+  + ".tp-brow .tp-who{flex:1;min-width:0}"
+  + ".tp-brow .tp-who b{display:block;font-size:.88rem;font-weight:700;color:#eef3f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+  + ".tp-brow .tp-who span{display:block;font-size:.64rem;font-weight:700;letter-spacing:.06em;color:#8b96ab;margin-top:2px}"
+  + ".tp-brow .tp-num{text-align:right;flex:0 0 auto}"
+  + ".tp-brow .tp-num b{display:block;font-size:1.05rem;font-weight:900;color:#e8b64c;line-height:1}"
+  + ".tp-brow .tp-num span{display:block;font-size:.66rem;color:#3adbe3;font-weight:800;margin-top:2px}"
   + ".zn-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:8px 0 4px}"
   + ".zn-cell{border-radius:9px;padding:7px 4px;text-align:center;border:1px solid rgba(165,195,255,.16)}"
   + ".zn-cell b{display:block;font-size:.86rem;color:#fff}"
@@ -1696,47 +1707,111 @@ function setPlaybookMode(mode){
   syncPbMenu();
 }
 
-/* ---------- top picks (Playbook section, Dec 2): moved off the home
-   strip into the Playbook, with a game carousel (day + both logos)
-   and a vertical team carousel (logo + full name). ---------- */
-var TP_MARKETS = [["any", "ANYTIME TD"], ["first", "FIRST TD"], ["two", "2+ TDS"]];
+/* ---------- top picks (Playbook section, Dec 2): every market the page
+   prices, a game carousel (day + both logos), a one-team-at-a-time
+   vertical team carousel (scroll up/down, snaps to one team), and the
+   FULL board as ranked rows — not hero cards. The home strip (ATD
+   hero cards, quick glance) is renderTopPicksHome below. ---------- */
+var TP_MARKETS = [["any", "ANYTIME TD"], ["first", "FIRST TD"], ["two", "2+ TDS"], ["r75", "RUSH 75+"], ["r100", "RUSH 100+"], ["c75", "REC 75+"], ["c100", "REC 100+"], ["rc2", "REC 2+"], ["rc3", "REC 3+"], ["rc4", "REC 4+"], ["p300", "PASS 300+"], ["p400", "PASS 400+"], ["s100", "SCR 100+"], ["s125", "SCR 125+"]];
 var TP_GAME = "";
 var TP_TEAM = "";
+var TP_TEAMS = [];
+var TP_TEAM_TAP = null;
+/* Market value off the bundle's per-player fields. Pass TDs and kickers
+   are NOT here — the bundle carries no per-player probability for them
+   (players have td/rush/rec/recC/pass/scr only). */
+function tpVal(pl, key){
+  if(!pl) return null;
+  switch(key){
+    case "any": return pl.td && pl.td.any;
+    case "first": return pl.td && pl.td.first;
+    case "two": return pl.td && pl.td.two;
+    case "r75": return pl.rush && pl.rush.p75;
+    case "r100": return pl.rush && pl.rush.p100;
+    case "c75": return pl.rec && pl.rec.p75;
+    case "c100": return pl.rec && pl.rec.p100;
+    case "rc2": return pl.recC && pl.recC.p && pl.recC.p["2"];
+    case "rc3": return pl.recC && pl.recC.p && pl.recC.p["3"];
+    case "rc4": return pl.recC && pl.recC.p && pl.recC.p["4"];
+    case "p300": return pl.pass && pl.pass.p300;
+    case "p400": return pl.pass && pl.pass.p400;
+    case "s100": return pl.scr && pl.scr.p100;
+    case "s125": return pl.scr && pl.scr.p125;
+    default: return null;
+  }
+}
 function tpDay(iso){ try { return new Date(iso).toLocaleString("en-US",{weekday:"short",timeZone:"America/Phoenix"}).toUpperCase(); } catch(e){ return ""; } }
 function renderTopPicks(){
   var strip = $("tpStrip"), pills = $("tpPills");
   if(!strip || !B) return;
   if(pills) pills.innerHTML = TP_MARKETS.map(function(m){ return '<div class="pill' + (TP_MKT === m[0] ? " on" : "") + '" data-tp="' + m[0] + '">' + m[1] + "</div>"; }).join("");
+  /* Game carousel: built once (a rebuild would reset its scroll spot);
+     only the .on class moves after that. */
   var gc = $("tpGameCar");
-  if(gc){
-    var ghtml = '<div class="tp-gcard' + (!TP_GAME ? " on" : "") + '" data-tpg=""><b>ALL</b><span class="tp-gall">🏈</span><i>Every game</i></div>';
+  if(gc && !gc.dataset.built){
+    gc.dataset.built = "1";
+    var ghtml = '<div class="tp-gcard" data-tpg=""><b>ALL</b><span class="tp-gall">🏈</span><i>Every game</i></div>';
     B.games.forEach(function(g){
-      ghtml += '<div class="tp-gcard' + (TP_GAME === g.key ? " on" : "") + '" data-tpg="' + g.key + '"><b>' + tpDay(g.kickoff) + '</b><span class="tp-glogos">' + logoImg(g.away, "tp-glogo") + "<em>@</em>" + logoImg(g.home, "tp-glogo") + "</span><i>" + g.away + " @ " + g.home + "</i></div>";
+      ghtml += '<div class="tp-gcard" data-tpg="' + g.key + '"><b>' + tpDay(g.kickoff) + '</b><span class="tp-glogos">' + logoImg(g.away, "tp-glogo") + "<em>@</em>" + logoImg(g.home, "tp-glogo") + "</span><i>" + g.away + " @ " + g.home + "</i></div>";
     });
     gc.innerHTML = ghtml;
   }
+  if(gc) gc.querySelectorAll(".tp-gcard").forEach(function(c){ c.classList.toggle("on", (c.getAttribute("data-tpg") || "") === TP_GAME); });
+  /* Team carousel: built once, one team per viewport (max-height:52px,
+     scroll-snap). Scrolling it picks the team nearest the top and
+     re-renders the board; tapping a row smooth-scrolls it into view
+     (the [data-tpt] click handler below does the scroll). */
   var tc = $("tpTeamCar");
-  if(tc){
-    var teams = [];
-    B.games.forEach(function(g){ if(teams.indexOf(g.away) < 0) teams.push(g.away); if(teams.indexOf(g.home) < 0) teams.push(g.home); });
-    var thtml = '<div class="tp-trow' + (!TP_TEAM ? " on" : "") + '" data-tpt=""><span class="tp-allball">🏈</span><b>All teams</b><span class="tp-ck">✓</span></div>';
-    teams.forEach(function(ab){
-      thtml += '<div class="tp-trow' + (TP_TEAM === ab ? " on" : "") + '" data-tpt="' + ab + '">' + logoImg(ab, "tp-tlogo") + "<b>" + (TEAMNAME[ab] || ab) + '</b><span class="tp-ck">✓</span></div>';
+  if(tc && !tc.dataset.built){
+    tc.dataset.built = "1";
+    TP_TEAMS = [];
+    B.games.forEach(function(g){ if(TP_TEAMS.indexOf(g.away) < 0) TP_TEAMS.push(g.away); if(TP_TEAMS.indexOf(g.home) < 0) TP_TEAMS.push(g.home); });
+    var thtml = '<div class="tp-trow" data-tpt=""><span class="tp-allball">🏈</span><b>All teams</b><span class="tp-ck">✓</span></div>';
+    TP_TEAMS.forEach(function(ab){
+      thtml += '<div class="tp-trow" data-tpt="' + ab + '">' + logoImg(ab, "tp-tlogo") + "<b>" + (TEAMNAME[ab] || ab) + '</b><span class="tp-ck">✓</span></div>';
     });
     tc.innerHTML = thtml;
+    tc.addEventListener("scroll", function(){
+      clearTimeout(tc._st);
+      tc._st = setTimeout(function(){
+        var rows = tc.querySelectorAll(".tp-trow"); var best = 0, bd = 1e9;
+        rows.forEach(function(r, i){ var dd = Math.abs(r.offsetTop - tc.scrollTop); if(dd < bd){ bd = dd; best = i; } });
+        var ab = best === 0 ? "" : TP_TEAMS[best - 1];
+        if(TP_TEAM_TAP !== null){ if(ab === TP_TEAM) TP_TEAM_TAP = null; else return; }
+        if(ab !== TP_TEAM){ TP_TEAM = ab; renderTopPicks(); }
+      }, 160);
+    });
   }
+  if(tc) tc.querySelectorAll(".tp-trow").forEach(function(r){ r.classList.toggle("on", (r.getAttribute("data-tpt") || "") === TP_TEAM); });
+  var mk = null;
+  TP_MARKETS.forEach(function(m){ if(m[0] === TP_MKT) mk = m[1]; });
   var sh = $("tpShowing");
-  if(sh) sh.textContent = "Showing Top Picks for: " + (TP_GAME || "All games") + " · " + (TP_TEAM ? (TEAMNAME[TP_TEAM] || TP_TEAM) : "All teams");
+  if(sh) sh.textContent = "Showing " + (mk || "TOP PICKS") + " for: " + (TP_GAME || "All games") + " · " + (TP_TEAM ? (TEAMNAME[TP_TEAM] || TP_TEAM) : "All teams");
   var rows = B.players.filter(function(pl){
-    if(!pl.td || pl.td[TP_MKT] == null) return false;
+    var v = tpVal(pl, TP_MKT);
+    if(v == null || v < 0.02) return false;
     if(TP_GAME && pl.game !== TP_GAME) return false;
     if(TP_TEAM && pl.team !== TP_TEAM) return false;
     return true;
-  }).sort(function(a, b){ return b.td[TP_MKT] - a.td[TP_MKT]; }).slice(0, 8);
+  }).sort(function(a, b){ return tpVal(b, TP_MKT) - tpVal(a, TP_MKT); });
   strip.innerHTML = rows.length ? rows.map(function(pl, i){
-    var tb = typeBadge(pl.key);
-    return '<div class="tp-card" data-p="' + pl.key + '">' + faceHtml(pl.key, pl.name, i < 3 ? 1 : 0) + "<b>" + pl.name + "</b>" + (tb ? '<div class="tp-type">' + tb + "</div>" : "") + "<span>" + pl.pos + " · " + pl.team + '</span><div class="tp-num">' + pct(pl.td[TP_MKT]) + '</div><div class="tp-odds">' + fmtOdds(pl.td[TP_MKT]) + "</div></div>";
+    var v = tpVal(pl, TP_MKT);
+    return '<div class="tp-brow" data-p="' + pl.key + '"><span class="tp-rk">' + (i + 1) + '</span><div class="tp-who"><b>' + pl.name + '</b><span>' + pl.pos + " · " + pl.team + " · " + pl.game + '</span></div><div class="tp-num"><b>' + pct(v) + '</b><span>' + fmtOdds(v) + "</span></div></div>";
   }).join("") : '<div class="pl-empty">No picks for this filter</div>';
+}
+
+/* ---------- home Top Picks strip (Dec 2, Alex): ATD only, top 8 hero
+   cards — the quick glance on the Football home page. The in-depth
+   view (every market, full board) lives in the Playbook section. ---------- */
+function renderTopPicksHome(){
+  var strip = $("tpStripHome");
+  if(!strip || !B) return;
+  var rows = B.players.filter(function(pl){ return pl.td && pl.td.any != null; })
+    .sort(function(a, b){ return b.td.any - a.td.any; }).slice(0, 8);
+  strip.innerHTML = rows.map(function(pl, i){
+    var tb = typeBadge(pl.key);
+    return '<div class="tp-card" data-p="' + pl.key + '">' + faceHtml(pl.key, pl.name, i < 3 ? 1 : 0) + "<b>" + pl.name + "</b>" + (tb ? '<div class="tp-type">' + tb + "</div>" : "") + "<span>" + pl.pos + " · " + pl.team + '</span><div class="tp-num">' + pct(pl.td.any) + '</div><div class="tp-odds">' + fmtOdds(pl.td.any) + "</div></div>";
+  }).join("");
 }
 
 /* ---------- zones sidecar section on the player card ---------- */
@@ -2187,7 +2262,7 @@ function renderTree(){
     boardSec.appendChild(pp);
     var tps = document.createElement("div");
     tps.id = "pbTopPicks"; tps.style.display = "none";
-    tps.innerHTML = '<h2 class="sec">TOP PICKS <span>this week\'s likeliest names · tap for the card</span></h2><div class="tp-pills" id="tpPills"></div><div class="tp-fl">Filter by game</div><div class="tp-game-car" id="tpGameCar"></div><div class="tp-fl">Filter by team</div><div class="tp-team-vcar" id="tpTeamCar"></div><div class="tp-showing" id="tpShowing"></div><div class="tp-strip" id="tpStrip"></div>';
+    tps.innerHTML = '<h2 class="sec">TOP PICKS <span>this week\'s likeliest names · tap for the card</span></h2><div class="tp-pills" id="tpPills"></div><div class="tp-fl">Filter by game</div><div class="tp-game-car" id="tpGameCar"></div><div class="tp-fl">Filter by team — one at a time</div><div class="tp-team-vcar" id="tpTeamCar"></div><div class="tp-showing" id="tpShowing"></div><div class="tp-board" id="tpStrip"></div>';
     boardSec.appendChild(tps);
     var psl = document.createElement("div");
     psl.id = "pbSlate"; psl.style.display = "none";
@@ -2195,6 +2270,18 @@ function renderTree(){
     pst.id = "pbStandings"; pst.style.display = "none";
     boardSec.appendChild(psl); boardSec.appendChild(pst);
   }
+  /* Home Top Picks strip (Dec 2, Alex): back on the Football home page,
+     ATD only — the quick glance. The full board with every market lives
+     in the Playbook section above. */
+  var homeEl = $("view-football"), heroEl = $("heroBand");
+  if(homeEl && heroEl){
+    var tw = document.createElement("div");
+    tw.innerHTML = '<h2 class="sec">TOP PICKS <span>this week\'s likeliest names · tap for the card</span></h2><div class="tp-strip" id="tpStripHome"></div>';
+    homeEl.insertBefore(tw, heroEl.nextSibling ? heroEl.nextSibling.nextSibling : null);
+  }
+  /* renderHome only rewrites the hero/looks/bye blocks, so the strip
+     survives it — re-fill it on every renderHome so it stays current. */
+  renderHome = (function(orig){ return function(){ orig(); renderTopPicksHome(); }; })(renderHome);
   /* Bottom nav = exactly two buttons (Football / Playbook — Soccer's
      Hub + Leaders pattern): drop the Slate anchor. The slate and
      standings sections move into the Playbook sub-pages below. */
@@ -2247,7 +2334,7 @@ function renderTree(){
   dataFetch("data/nfl-playoff.json").then(function(r){ return r.json(); }).then(function(j){ PLAYOFF = j; renderTree(); }).catch(function(){});
   dataFetch("data/nfl-types.json").then(function(r){ return r.json(); }).then(function(j){
     TYPES = j;
-    if(B){ renderTopPicks(); if(PB_TAB === "markets" && PB_MODE !== "parlay") setPlaybookMode(PB_MODE); }
+    if(B){ renderTopPicks(); renderTopPicksHome(); if(PB_TAB === "markets" && PB_MODE !== "parlay") setPlaybookMode(PB_MODE); }
   }).catch(function(){});
   dataFetch("data/nfl-bestbook.json").then(function(r){ return r.json(); }).then(function(j){
     BESTBOOK = j;
@@ -2399,7 +2486,7 @@ document.addEventListener("click", function(e){
   var tpg = e.target.closest("[data-tpg]");
   if(tpg){ e.preventDefault(); e.stopPropagation(); TP_GAME = tpg.getAttribute("data-tpg") || ""; renderTopPicks(); return; }
   var tpt = e.target.closest("[data-tpt]");
-  if(tpt){ e.preventDefault(); e.stopPropagation(); TP_TEAM = tpt.getAttribute("data-tpt") || ""; renderTopPicks(); return; }
+  if(tpt){ e.preventDefault(); e.stopPropagation(); TP_TEAM = tpt.getAttribute("data-tpt") || ""; var tc2 = $("tpTeamCar"); if(tc2){ TP_TEAM_TAP = tpt.offsetTop; tc2.scrollTo({top: tpt.offsetTop, behavior: "smooth"}); setTimeout(function(){ TP_TEAM_TAP = null; }, 900); } renderTopPicks(); return; }
   if(e.target.closest("[data-closeteam]")){ e.preventDefault(); e.stopPropagation(); closeTeamSheet(); return; }
   var tr = e.target.closest("[data-teamrow]");
   if(tr){ openTeamSheet(tr.getAttribute("data-teamrow")); return; }
