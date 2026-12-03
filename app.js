@@ -5181,6 +5181,7 @@ function startAutoRefresh() {
 /* ---------------- boot ---------------- */
 document.querySelectorAll('.tab').forEach((t) =>
   t.addEventListener('click', () => {
+    if (!t.dataset.view) return; // link-style tab (e.g. Market Odds) navigates instead
     setView(t.dataset.view);
     // Picking a section collapses the stack and ends the first-visit state.
     shelfNavFirstVisit = false;

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png.PNG">
+<meta name="theme-color" content="#04070c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bueno">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bueno Sports · Market Odds</title>
+<meta name="description" content="Bueno Sports: every book's price for tonight's priced players, next to the model — NHL, NBA and NFL.">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Market Odds page styles (from the approved mock; scoped under .mo-wrap
+     so they never leak into the other pages' shared styles). */
+  .mo-wrap{
+    --mo-bg:#0a1120; --mo-panel:#111c33; --mo-panel2:#0f1930;
+    --mo-line:rgba(165,195,255,.18); --mo-text:#e8ecf4; --mo-muted:#9aa7c2;
+    --mo-gold:#e8b64c; --mo-gold-dim:rgba(232,182,76,.28); --mo-gold-line:rgba(232,182,76,.55);
+    --mo-teal:#7fd4c1;
+    max-width:1440px;margin:0 auto;padding:22px 18px 60px;color:var(--mo-text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  .mo-wrap a{color:inherit}
+  .mo-wrap h1{font-size:30px;margin:6px 0 4px;letter-spacing:.01em}
+  .mo-wrap h1 .gold{color:var(--mo-gold)}
+  .mo-sub{color:var(--mo-muted);margin:0 0 18px;max-width:900px}
+  .mo-wrap h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mo-gold);margin:26px 0 10px}
+  .mo-card{background:linear-gradient(155deg,rgba(130,170,255,.10),rgba(6,12,26,.5));
+    border:1px solid var(--mo-line);border-radius:14px;padding:16px 18px}
+  .mo-card p{margin:.35em 0}
+  .mo-rule{border-left:3px solid var(--mo-gold);padding:2px 0 2px 12px;margin:10px 0}
+  .mo-sport-tabs{display:flex;gap:8px;margin:4px 0 14px}
+  .mo-sport-tab{flex:1;max-width:170px;padding:11px 0;font:inherit;font-weight:800;letter-spacing:.06em;cursor:pointer;
+    color:var(--mo-muted);background:var(--mo-panel2);border:1px solid var(--mo-line);border-radius:10px}
+  .mo-sport-tab.on{color:#1a1405;background:var(--mo-gold);border-color:var(--mo-gold)}
+  .mo-filters{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+  .mo-filters label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mo-muted);margin-bottom:5px}
+  .mo-mkt-row{display:flex;gap:6px;flex-wrap:wrap}
+  .mo-mkt-btn{font:inherit;font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer;color:var(--mo-text);
+    background:var(--mo-panel2);border:1px solid var(--mo-line);border-radius:9px}
+  .mo-mkt-btn.on{color:#1a1405;background:var(--mo-gold);border-color:var(--mo-gold)}
+  .mo-wrap select{font:inherit;font-size:14px;color:var(--mo-text);background:var(--mo-panel2);
+    border:1px solid var(--mo-line);border-radius:9px;padding:8px 10px;min-width:210px}
+  .mo-meta-line{color:var(--mo-muted);font-size:13px;margin:0 0 10px}
+  .mo-meta-line b{color:var(--mo-text)}
+  .mo-table-scroll{overflow:auto;border:1px solid var(--mo-line);border-radius:14px;max-height:78vh;
+    background:var(--mo-panel2)}
+  .mo-table-scroll table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:13px}
+  .mo-table-scroll thead th{position:sticky;top:0;z-index:5;background:#131f3a;color:var(--mo-muted);font-size:11px;
+    letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:9px 10px;
+    border-bottom:1px solid var(--mo-line);white-space:nowrap}
+  .mo-table-scroll thead th.book{max-width:86px;overflow:hidden;text-overflow:ellipsis}
+  .mo-table-scroll tbody td{padding:7px 10px;border-bottom:1px solid rgba(165,195,255,.07);white-space:nowrap}
+  .mo-table-scroll tbody tr:hover td{background:rgba(255,255,255,.03)}
+  .mo-table-scroll td.sticky, .mo-table-scroll th.sticky{position:sticky;left:0;z-index:4;background:#101a30}
+  .mo-table-scroll thead th.sticky{z-index:6;background:#131f3a}
+  .mo-table-scroll tbody tr:hover td.sticky{background:#14213d}
+  .mo-table-scroll td.num, .mo-table-scroll th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .mo-table-scroll td a.odds{color:var(--mo-text);text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums}
+  .mo-table-scroll td a.odds:hover{color:var(--mo-gold);text-decoration:underline}
+  .mo-table-scroll td.value{background:var(--mo-gold-dim)}
+  .mo-table-scroll td.value a.odds{color:#ffe9ad;font-weight:800}
+  .mo-table-scroll td.best{font-weight:700}
+  .mo-table-scroll td.best small{display:block;color:var(--mo-muted);font-weight:600;font-size:11px}
+  .mo-table-scroll td.best.value small{color:#ffe9ad}
+  .mo-pname{font-weight:700}
+  .mo-pteam{color:var(--mo-muted);font-size:11px;margin-left:6px}
+  .mo-pline{color:var(--mo-teal);font-size:11px;font-weight:700;margin-left:6px}
+  .mo-glabel{color:var(--mo-muted);font-size:11px}
+  .mo-empty-note{color:var(--mo-muted);font-size:13px}
+  .mo-notes{font-size:14px}
+  .mo-notes li{margin:.5em 0}
+  .mo-notes b{color:var(--mo-gold)}
+  .mo-wrap footer{color:var(--mo-muted);font-size:12px;margin-top:30px;border-top:1px solid var(--mo-line);padding-top:14px}
+  .mo-error{display:none;background:rgba(224,90,78,.12);border:1px solid rgba(224,90,78,.45);
+    border-radius:12px;padding:14px 16px;margin:18px 0;color:#f3c1bd}
+</style>
+</head>
+<body class="sport-glass">
+<div class="page-topbar">
+  <button class="top-btn" type="button" data-sports-menu>☰ <span>Sports</span></button>
+  <span class="topbar-label">Market Odds</span>
+</div>
+
+<div class="mo-wrap" id="market-odds">
+  <h1>Market <span class="gold">Odds</span></h1>
+  <p class="mo-sub" id="moSub">Every book&rsquo;s price for tonight&rsquo;s priced players, next to the model &mdash; so you can see at a
+  glance where the market is longer than our fair price. All odds are American.
+  Every price links out to that book&rsquo;s official site.</p>
+  <div class="mo-error" id="moError" role="alert">Tonight&rsquo;s market odds haven&rsquo;t loaded yet — the board refreshes
+  each morning. Try reloading in a bit.</div>
+
+  <h2>How to read it</h2>
+  <div class="mo-card">
+    <p class="mo-rule"><b>Gold highlight = value.</b> A book&rsquo;s price is highlighted gold when it <b>beats our price</b> &mdash;
+    the book&rsquo;s American odds are longer than the model&rsquo;s fair odds, i.e. the book implies a lower probability
+    than the model. Example: model fair +111 (47.4%) vs a book at +185 &mdash; the book is longer, so it lights up.</p>
+    <p><b>Blank cell</b> = that book doesn&rsquo;t price this player/market. No dashes, no guessed prices.</p>
+    <p><b>Best Book</b> = the longest price across all 27 books for that row, with the book named.</p>
+    <p><b>NHL First Goal / Shots on Goal / Points / Assists:</b> the model prices anytime goals only, so these rows
+    have <b>empty Model % and Fair cells and no highlights</b> &mdash; nothing is computed for them. Book prices are real.</p>
+    <p><b>Moneyline rows</b> are per team, not per player. The same highlight rule applies against the model win% fair
+    where a model win% exists.</p>
+  </div>
+
+  <h2 id="boardHead">The board</h2>
+  <div class="mo-sport-tabs" role="tablist" aria-label="Sport">
+    <button class="mo-sport-tab on" type="button" data-sport="nhl" role="tab">NHL</button>
+    <button class="mo-sport-tab" type="button" data-sport="nba" role="tab">NBA</button>
+    <button class="mo-sport-tab" type="button" data-sport="nfl" role="tab">NFL</button>
+  </div>
+
+  <div class="mo-filters">
+    <div>
+      <label id="mktLabel">Market</label>
+      <div class="mo-mkt-row" id="mktRow" aria-labelledby="mktLabel"></div>
+    </div>
+    <div>
+      <label for="gameFilter">Game</label>
+      <select id="gameFilter"></select>
+    </div>
+  </div>
+  <p class="mo-meta-line" id="metaLine"></p>
+
+  <div class="mo-table-scroll">
+    <table id="oddsTable">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="mo-empty-note" id="emptyMsg" hidden>No rows for this game/market combination.</p>
+
+  <h2>Notes &amp; caveats</h2>
+  <div class="mo-card mo-notes">
+    <ul id="moNotes"></ul>
+  </div>
+
+  <footer>Book prices via BestBook (27 books) + bet365 via SmartPicks, display only — not a price input.
+  Tapping a price opens that book&rsquo;s official site/app.</footer>
+</div>
+
+<script src="data-cdn.js"></script>
+<script src="market-odds.js"></script>
+<script src="sports-menu.js"></script>
+<script src="assets/thanksgiving.js"></script>
+</body>
+</html>
