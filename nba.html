@@ -114,8 +114,6 @@ img.hs { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; objec
 .fb-menu-item.on { color: #FF7A1A; border-bottom-color: #FF7A1A; }
 .fb-menu-item .fb-sub-chev { font-size: .7rem; color: var(--muted); margin-left: .15rem; }
 .fb-menu-item.on .fb-sub-chev { color: #FF7A1A; }
-a.fb-menu-item { text-decoration: none; }
-.mo-new { font-size: 10px; font-weight: 800; letter-spacing: .08em; background: #e8b64c; color: #1a1405; border-radius: 4px; padding: 2px 5px; margin-left: 6px; }
 .fb-subpanel { border-top: 1px solid var(--border); }
 .fb-sub-item { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--border); color: var(--text); padding: .7rem .25rem; font-size: .98rem; font-weight: 600; cursor: pointer; font-family: inherit; }
 .fb-sub-item.on { color: #FF7A1A; box-shadow: inset 2px 0 0 #FF7A1A; padding-left: .6rem; }
@@ -872,7 +870,6 @@ body.sport-glass .pc-overlay,body.sport-glass .gm-overlay{background:rgba(2,5,10
         <button class="fb-menu-item" data-fbview="types" type="button">Player Types</button>
         <button class="fb-menu-item" data-fbview="paint" type="button">In the Paint</button>
         <button class="fb-menu-item" data-fbview="parlay" type="button">Parlay builder</button>
-        <a class="fb-menu-item" href="market-odds.html?sport=nba">Market Odds <span class="mo-new">NEW</span></a>
       </div>
       <div class="fb-subpanel" id="fbSubPanel" hidden>
         <button class="fb-sub-item on" data-fbsub="markets" type="button">Markets</button>
@@ -4224,7 +4221,6 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
   document.querySelectorAll('.fb-menu-item').forEach((it) =>
     it.addEventListener('click', () => {
       const v = it.dataset.fbview;
-      if (!v) return; // link-style item (e.g. Market Odds) navigates instead
       if (v === 'markets') {
         if (fbView === 'markets' || fbView === 'mvm') { fbSubSet(!fbSubOpen); return; }
         setFbView('markets'); fbSubSet(true); return;

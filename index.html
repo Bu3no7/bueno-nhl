@@ -57,6 +57,178 @@
       <p>The house rule is simple: <strong>backtest first, keep what wins.</strong> Every model is graded against real results, every night. Ideas that don't beat the version already live get dropped, however good they sound — and when the model is wrong, the miss stays on the record.</p>
       <p class="muted small">Bueno Sports is a probabilities project, not betting advice. A fair price tells you what a prop is worth, not what will happen.</p>
     </div>
+<style id="mo-home-css">
+/* Market Odds embed on Home — the .mo-* rules below are copied verbatim
+   from market-odds.html (same file's <style> block). Keep in sync if
+   that page's styles change. Scoped under .mo-wrap / .mo-* so they
+   never leak into the rest of Home. */
+  /* Market Odds page styles (from the approved mock; scoped under .mo-wrap
+     so they never leak into the other pages' shared styles). */
+  /* Site backdrop + topbar glass (same recipe as nhl.html / nba.html
+     <style id="sport-glass-css">): deep navy gradient, frosted topbar. */
+  body.sport-glass{background-color:#060d1f;
+    background-image:linear-gradient(180deg,#070D1B 0%,#0a1a38 55%,#10203A 100%);background-attachment:fixed}
+  body.sport-glass .page-topbar{background:linear-gradient(165deg,rgba(20,36,70,.62),rgba(7,11,18,.66));
+    backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);
+    border-bottom:1px solid rgba(165,195,255,.18)}
+  .mo-wrap{
+    --mo-bg:#0a1120; --mo-panel:#111c33; --mo-panel2:#0f1930;
+    --mo-line:rgba(165,195,255,.18); --mo-text:#e8ecf4; --mo-muted:#9aa7c2;
+    --mo-gold:#f5b942; --mo-gold-dim:rgba(245,185,66,.28); --mo-gold-line:rgba(245,185,66,.55);
+    --mo-teal:#3adbe3;
+    max-width:1440px;margin:0 auto;padding:18px 18px 60px;color:var(--mo-text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  .mo-wrap a{color:inherit}
+  .mo-wrap h1{font-size:30px;margin:6px 0 4px;letter-spacing:.01em}
+  .mo-wrap h1 .gold{color:var(--mo-gold)}
+  .mo-sub{color:var(--mo-muted);margin:0 0 12px;max-width:900px;font-size:.92rem}
+  .mo-wrap h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mo-gold);margin:26px 0 10px}
+  .mo-card{background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55));
+    border:1px solid rgba(165,195,255,.22);border-radius:18px;padding:16px 18px;
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 14px 34px rgba(0,0,0,.32)}
+  .mo-card p{margin:.35em 0}
+  .mo-rule{border-left:3px solid var(--mo-gold);padding:2px 0 2px 12px;margin:10px 0}
+  /* How to read it: the site's collapsible-card pattern (nhl.html
+     .card-collapse) — one glass row, closed by default, tap to expand. */
+  .mo-howto{margin:0 0 6px;background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55));
+    border:1px solid rgba(165,195,255,.22);border-radius:18px;
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 14px 34px rgba(0,0,0,.32)}
+  .mo-howto summary{list-style:none;cursor:pointer;padding:.9rem 1.1rem;font-size:1rem;font-weight:700;color:var(--mo-text)}
+  .mo-howto summary::-webkit-details-marker{display:none}
+  .mo-howto summary::before{content:'▸ ';color:var(--mo-gold)}
+  .mo-howto[open] summary::before{content:'▾ '}
+  .mo-howto[open] summary{padding-bottom:.4rem}
+  .mo-howto-body{padding:0 1.1rem 1rem}
+  .mo-howto-body p{margin:.35em 0}
+  /* Sport tabs: the site's underline-tab pattern (nba.html .fb-menu-item,
+     styles.css .tab) — transparent, muted, active = gold text + gold rule. */
+  .mo-sport-tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px;margin:4px 0 12px;
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .mo-sport-tabs::-webkit-scrollbar{display:none}
+  .mo-sport-tab{flex:0 0 auto;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);
+    padding:.7rem .65rem;font:inherit;font-size:.98rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .mo-sport-tab:hover{color:var(--mo-text)}
+  .mo-sport-tab.on{color:var(--mo-gold);border-bottom-color:var(--mo-gold)}
+  .mo-filters{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+  .mo-filters label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mo-muted);margin-bottom:5px}
+  .mo-mkt-row{display:flex;gap:6px;flex-wrap:wrap}
+  /* Market buttons: the site's small rounded filter buttons,
+     gold active to match this page's accent. */
+  .mo-mkt-btn{font:inherit;font-size:.78rem;font-weight:650;padding:.3rem .75rem;cursor:pointer;color:var(--muted);
+    background:transparent;border:1px solid var(--border);border-radius:20px}
+  .mo-mkt-btn.on{color:#1a1405;background:var(--mo-gold);border-color:var(--mo-gold)}
+  .mo-wrap select{min-width:210px}
+  .mo-meta-line{color:var(--mo-muted);font-size:13px;margin:0 0 10px}
+  .mo-meta-line b{color:var(--mo-text)}
+  .mo-table-scroll{overflow:auto;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+    max-height:78vh;background:var(--panel)}
+  .mo-table-scroll table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.9rem;
+    background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55))}
+  .mo-table-scroll thead th{position:sticky;top:0;z-index:5;background:#101724;color:var(--muted);font-size:.74rem;
+    font-weight:700;letter-spacing:.6px;text-transform:uppercase;text-align:left;padding:.6rem .75rem;
+    border-bottom:1px solid var(--border);white-space:nowrap}
+  .mo-table-scroll thead th.book{max-width:86px;overflow:hidden;text-overflow:ellipsis}
+  .mo-table-scroll tbody td{padding:.6rem .75rem;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+  .mo-table-scroll tbody tr:hover td{background:rgba(58,219,227,.05)}
+  .mo-table-scroll td.sticky, .mo-table-scroll th.sticky{position:sticky;left:0;z-index:4;
+    background:linear-gradient(155deg,rgba(26,44,80,.82),rgba(7,11,18,.88));
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35)}
+  .mo-table-scroll thead th.sticky{z-index:6}
+  .mo-table-scroll tbody tr:hover td.sticky{background:linear-gradient(155deg,rgba(32,52,94,.88),rgba(9,14,24,.92))}
+  .mo-table-scroll td.num, .mo-table-scroll th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .mo-table-scroll td a.odds{color:var(--mo-text);text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums}
+  .mo-table-scroll td a.odds:hover{color:var(--mo-gold);text-decoration:underline}
+  .mo-table-scroll td.value{background:var(--mo-gold-dim)}
+  .mo-table-scroll td.value a.odds{color:#ffe9ad;font-weight:800}
+  .mo-table-scroll td.best{font-weight:700}
+  .mo-table-scroll td.best small{display:block;color:var(--mo-muted);font-weight:600;font-size:11px}
+  .mo-table-scroll td.best.value small{color:#ffe9ad}
+  .mo-pname{font-weight:700}
+  .mo-pteam{color:var(--mo-muted);font-size:11px;margin-left:6px}
+  .mo-pline{color:var(--mo-teal);font-size:11px;font-weight:700;margin-left:6px}
+  .mo-glabel{color:var(--mo-muted);font-size:11px}
+  .mo-empty-note{color:var(--mo-muted);font-size:13px}
+  .mo-notes{font-size:14px}
+  .mo-notes li{margin:.5em 0}
+  .mo-notes b{color:var(--mo-gold)}
+  .mo-wrap footer{color:var(--mo-muted);font-size:12px;margin-top:30px;border-top:1px solid var(--mo-line);padding-top:14px}
+  .mo-error{display:none;background:rgba(224,90,78,.12);border:1px solid rgba(224,90,78,.45);
+    border-radius:12px;padding:14px 16px;margin:18px 0;color:#f3c1bd}
+/* Home MARKET ODDS button: the site's big pill style (Alex's screenshot:
+   large rounded rectangle, dark navy, gold when active). */
+.mo-home-pill{display:block;width:100%;padding:1rem 1.2rem;margin:0 0 14px;border-radius:22px;
+  border:1px solid rgba(165,195,255,.28);
+  background:linear-gradient(155deg,rgba(26,44,80,.85),rgba(7,11,18,.9));
+  color:#9aa7c2;font:inherit;font-size:1.05rem;font-weight:800;letter-spacing:.1em;
+  cursor:pointer;text-align:center}
+.mo-home-pill.on{background:#f5b942;border-color:#f5b942;color:#1a1405}
+/* Odds mode: hide the landing blocks, show the odds grid. The button
+   itself stays visible so one more tap always returns home. */
+#view-landing.mo-mode #aboutCard,
+#view-landing.mo-mode .labs-wrap,
+#view-landing.mo-mode .quicklinks-card,
+#view-landing.mo-mode #contactCard{display:none}
+#view-landing.mo-mode #moHome{display:block}
+</style>
+    <button class="mo-home-pill" id="moHomeBtn" type="button" aria-expanded="false" aria-controls="moHome">MARKET ODDS</button>
+    <section class="mo-wrap" id="moHome" hidden>
+  <p class="mo-sub" id="moSub">Tonight&rsquo;s slate &middot; All odds American &middot; Every price links out to that book&rsquo;s official site.</p>
+  <div class="mo-error" id="moError" role="alert">Tonight&rsquo;s market odds haven&rsquo;t loaded yet — the board refreshes
+  each morning. Try reloading in a bit.</div>
+
+  <details class="mo-howto" id="moHowto">
+    <summary>How to read it</summary>
+    <div class="mo-howto-body">
+    <p class="mo-rule"><b>Gold highlight = value.</b> A book&rsquo;s price is highlighted gold when it <b>beats our price</b> &mdash;
+    the book&rsquo;s American odds are longer than the model&rsquo;s fair odds, i.e. the book implies a lower probability
+    than the model. Example: model fair +111 (47.4%) vs a book at +185 &mdash; the book is longer, so it lights up.</p>
+    <p><b>Blank cell</b> = that book doesn&rsquo;t price this player/market. No dashes, no guessed prices.</p>
+    <p><b>Best Book</b> = the longest price across all 27 books for that row, with the book named.</p>
+    <p><b>NHL First Goal / Shots on Goal / Points / Assists:</b> the model prices anytime goals only, so these rows
+    have <b>empty Model % and Fair cells and no highlights</b> &mdash; nothing is computed for them. Book prices are real.</p>
+    <p><b>Moneyline rows</b> are per team, not per player. The same highlight rule applies against the model win% fair
+    where a model win% exists.</p>
+    </div>
+  </details>
+
+  <h2 id="boardHead">The board</h2>
+  <div class="mo-sport-tabs" role="tablist" aria-label="Sport">
+    <button class="mo-sport-tab on" type="button" data-sport="nhl" role="tab">NHL</button>
+    <button class="mo-sport-tab" type="button" data-sport="nba" role="tab">NBA</button>
+    <button class="mo-sport-tab" type="button" data-sport="nfl" role="tab">NFL</button>
+  </div>
+
+  <div class="mo-filters">
+    <div>
+      <label id="mktLabel">Market</label>
+      <div class="mo-mkt-row" id="mktRow" aria-labelledby="mktLabel"></div>
+    </div>
+    <div>
+      <label for="gameFilter">Game</label>
+      <select id="gameFilter"></select>
+    </div>
+  </div>
+  <p class="mo-meta-line" id="metaLine"></p>
+
+  <div class="mo-table-scroll">
+    <table id="oddsTable">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="mo-empty-note" id="emptyMsg" hidden>No rows for this game/market combination.</p>
+
+  <h2>Notes &amp; caveats</h2>
+  <div class="mo-card mo-notes">
+    <ul id="moNotes"></ul>
+  </div>
+
+  <footer>Book prices via BestBook (27 books) + bet365 via SmartPicks, display only — not a price input.
+  Tapping a price opens that book&rsquo;s official site/app.</footer>
+
+    </section>
     <div class="labs-wrap">
       <button class="labs-pill" id="labsPill" type="button" aria-expanded="false" aria-controls="labsGrid">
         <span class="labs-pill-main"><span class="labs-pill-name">🧪 Bueno Sports Labs</span><span class="labs-pill-sub">Hockey · Basketball · Baseball · Football · UFC · Soccer</span></span>
@@ -159,6 +331,7 @@
 </div>
 
 <script src="data-cdn.js"></script>
+<script src="market-odds.js"></script>
 <script src="landing.js"></script>
 <script src="home-search.js"></script>
 <script src="sports-menu.js"></script>
@@ -169,6 +342,20 @@ document.getElementById('labsPill').addEventListener('click', function () {
   g.hidden = !open;
   this.setAttribute('aria-expanded', open ? 'true' : 'false');
   this.classList.toggle('open', open);
+});
+</script>
+<script>
+// Home MARKET ODDS toggle: swaps the landing content for the odds grid
+// (rendered by market-odds.js into #moHome) and back. The button stays
+// visible in both modes so one tap always returns home.
+document.getElementById('moHomeBtn').addEventListener('click', function () {
+  var landing = document.getElementById('view-landing');
+  var home = document.getElementById('moHome');
+  var on = !landing.classList.contains('mo-mode');
+  landing.classList.toggle('mo-mode', on);
+  home.hidden = !on;
+  this.classList.toggle('on', on);
+  this.setAttribute('aria-expanded', on ? 'true' : 'false');
 });
 </script>
 <!-- ================= WHAT'S NEW POPUP ================= -->
@@ -308,6 +495,15 @@ var WHATS_NEW_BATCHES = [
       { tag: 'FOOTBALL', text: 'The Top Picks strip is back on the Football home page — anytime TD, top 8, at a glance' },
       { tag: 'FOOTBALL', text: 'Top Picks markets now live in a BUENO READS menu — tap it to pick a market, no more scrolling pills' },
       { tag: 'BASEBALL', text: 'Baseball is on lockout — the page is a lockout notice until the owners and players reach a deal' }
+    ]
+  },
+  {
+    id: '2026-12-03',
+    date: 'Dec 3, 2026',
+    entries: [
+      { tag: 'ALL SPORTS', text: 'Best Book prices now live inside every player card \u2014 every book that prices the market, best first, tap a price to open that book' },
+      { tag: 'ALL SPORTS', text: 'New Market Odds page: every player\u2019s odds from all 27 books in one grid, with the numbers that beat our price lit up gold' },
+      { tag: 'ALL SPORTS', text: 'Market Odds is one tap away on Home \u2014 the MARKET ODDS button above Labs opens the full odds grid' }
     ]
   }
 ];

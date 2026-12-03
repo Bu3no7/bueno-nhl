@@ -183,8 +183,7 @@
     state.game = 'all';
     var d = new Date((DATA.date || '') + 'T12:00:00');
     var dateStr = isNaN(d) ? DATA.date : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    $('moSub').innerHTML = 'Every book&rsquo;s price for tonight&rsquo;s priced players, next to the model &mdash; so you can see at a ' +
-      'glance where the market is longer than our fair price. ' + esc(dateStr || '') + ' slate. All odds are American. ' +
+    $('moSub').innerHTML = 'Every book&rsquo;s price, next to the model &mdash; ' + esc(dateStr || '') + ' slate &middot; All odds American &middot; ' +
       'Every price links out to that book&rsquo;s official site.';
     renderNotes();
     document.querySelectorAll('.mo-sport-tab').forEach(function (t) {

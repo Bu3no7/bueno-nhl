@@ -1354,7 +1354,6 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".fb-menu-row{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}"
   + ".fb-menu-row::-webkit-scrollbar{display:none}"
   + ".fb-menu-item{flex:0 0 auto;text-align:left;background:none;border:none;border-bottom:3px solid transparent;color:#eef3f9;padding:.7rem .6rem .6rem;font-size:.98rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}"
-  + "a.fb-menu-item{text-decoration:none}"
   + ".fb-menu-item .fb-sub{font-size:.7rem;color:#8b96ab;margin-left:2px}"
   + ".fb-menu-item.on{color:#e8b64c;border-bottom-color:#e8b64c}"
   + ".fb-subpanel{border-top:1px solid rgba(165,195,255,.16);padding:2px 0}"
@@ -2326,15 +2325,13 @@ function renderTree(){
       + '<button class="fb-menu-item" data-pbsec="standings" type="button">Standings</button>'
       + '<button class="fb-menu-item" data-pbsec="types" type="button">Player Types</button>'
       + '<button class="fb-menu-item" data-pbsec="standouts" type="button">Standouts</button>'
-      + '<button class="fb-menu-item" data-pbsec="parlay" type="button">Parlay Builder</button>'
-      + '<a class="fb-menu-item" href="market-odds.html?sport=nfl">Market Odds <span style="font-size:10px;font-weight:800;letter-spacing:.08em;background:#e8b64c;color:#1a1405;border-radius:4px;padding:2px 5px;margin-left:6px">NEW</span></a></div>'
+      + '<button class="fb-menu-item" data-pbsec="parlay" type="button">Parlay Builder</button></div>'
       + '<div class="fb-subpanel" id="pbSubPanel" style="display:none">'
       + '<button class="fb-sub-item on" data-pbsub="markets" type="button">Markets<small>the boards</small></button>'
       + '<button class="fb-sub-item" data-pbsub="mvm" type="button">Model vs Market<small>gaps vs the book</small></button></div></div>';
     menu.querySelector("#pbMenuHead").addEventListener("click", function(){ pbMenuSet(!($("pbMenuBody") && $("pbMenuBody").classList.contains("open"))); });
     menu.querySelectorAll(".fb-menu-item").forEach(function(it){ it.addEventListener("click", function(){
       var sec = it.getAttribute("data-pbsec");
-      if(!sec) return; // link-style item (e.g. Market Odds) navigates instead
       if(sec === "markets"){
         if(pbSectionNow() === "markets" || pbSectionNow() === "mvm"){ PB_MARKETS_OPEN = !PB_MARKETS_OPEN; }
         else { setPbSection("markets"); PB_MARKETS_OPEN = true; }
