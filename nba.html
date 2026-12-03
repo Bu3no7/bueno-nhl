@@ -413,6 +413,23 @@ details.pc-sec[open ] summary .chev { transform: rotate(90deg); }
 .bb-gap.neg { background: rgba(240,102,94,.10); color: #f0665e; border-color: rgba(240,102,94,.35); }
 .bb-hit { color: var(--muted); font-size: .76rem; font-weight: 600; margin: -.18rem 0 .3rem; }
 .bb-note { color: var(--muted); font-size: .76rem; margin-top: .5rem; }
+/* MARKETS PRICE pills (BestBook, Dec 3 2026) — one pill per book, best
+   first, best pill gold. Same classes as NHL styles.css / NFL prod-script. */
+.mp-block { border: 1px solid rgba(245,185,66,.35); border-radius: 12px; padding: .55rem .7rem; margin: .4rem 0 .6rem; background: rgba(245,185,66,.05); }
+.mp-head { display: flex; align-items: center; gap: .5rem; margin: .35rem 0 .1rem; }
+.mp-title { font-size: .74rem; font-weight: 900; letter-spacing: .12em; color: #f5b942; }
+.badge27 { display: inline-block; font-size: .62rem; font-weight: 900; letter-spacing: .08em; color: #062a30; background: #f5b942; border-radius: 999px; padding: .16rem .5rem; white-space: nowrap; }
+.mp-mkt { font-size: .78rem; font-weight: 800; color: var(--text); margin: .5rem 0 .1rem; }
+.mp-mkt .muted { font-weight: 600; }
+.mp-note { font-size: .74rem; color: var(--muted); margin: .35rem 0 0; }
+.pill-row { display: flex; gap: .4rem; overflow-x: auto; padding: .15rem 0 .3rem; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.pill-row::-webkit-scrollbar { height: 4px; }
+.pill-row::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 2px; }
+.bk-pill { flex: none; display: inline-flex; align-items: center; gap: .32rem; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .32rem .65rem; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.bk-pill .bk-price { color: #f5b942; font-variant-numeric: tabular-nums; }
+.bk-pill.best { background: #f5b942; border-color: #f5b942; color: #062a30; }
+.bk-pill.best .bk-price { color: #062a30; }
+.bk-best-tag { font-size: .58rem; font-weight: 900; letter-spacing: .06em; }
 .mvm-sec { font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: .85rem 0 .25rem; }
 .mvm-row { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; row-gap: .15rem; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid rgba(31,44,68,.45); padding: .5rem 0; cursor: pointer; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 .mvm-row .fb-bplayer { flex: 1 1 auto; min-width: 0; }
@@ -2524,6 +2541,57 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
      hit-rate stats are never stored or shown. Every surface degrades
      silently when the file is missing or stale. */
   const BB_MKTS = [['PTS', 'Points'], ['REB', 'Rebounds'], ['AST', 'Assists'], ['3PM', 'Threes']];
+  /* BestBook book URLs (Dec 3, 2026): official site per feed book id —
+     universal link, opens the book's app when installed, else its mobile
+     site. bet365 / BetOnline / Stake were NOT in the approved mock (they
+     priced none of the mock's markets); these are the books' official
+     sites. Novig has two feed ids (novig, novigp) sharing one URL.
+     A pill whose id maps nowhere is left OUT of the row — never a dead
+     link, never a guessed URL. */
+  const BB_BOOK_URLS = {
+    bet365: 'https://www.bet365.com', b105: 'https://bet105.ag',
+    bally: 'https://www.ballybet.com', bol: 'https://www.betonline.ag',
+    bov: 'https://www.bovada.lv', brs: 'https://www.betrivers.com',
+    bwy: 'https://www.betway.com', dk: 'https://sportsbook.draftkings.com',
+    dkp: 'https://predictions.draftkings.com', fan: 'https://sportsbook.fanatics.com',
+    fd: 'https://sportsbook.fanduel.com', fliff: 'https://www.fliff.com',
+    hr: 'https://www.hardrock.bet', kalshi: 'https://kalshi.com',
+    mgm: 'https://sports.betmgm.com', novig: 'https://novig.com',
+    novigp: 'https://novig.com', onyx: 'https://onyxodds.com',
+    parx: 'https://www.betparx.com', pb: 'https://www.pointsbet.com',
+    pin: 'https://www.pinnacle.com', polymarket: 'https://polymarket.us',
+    px: 'https://www.prophetx.co', rebet: 'https://www.rebet.com',
+    s888: 'https://us.888sport.com', stake: 'https://stake.com',
+    tsb: 'https://sportsbook.thescore.bet', ub: 'https://www.unibet.com',
+  };
+  const BB_BOOK_ALIASES = {
+    draftkings: 'dk', 'dk predictions': 'dkp', fanduel: 'fd', betmgm: 'mgm',
+    fanatics: 'fan', bet365: 'bet365', polymarket: 'polymarket',
+    pinnacle: 'pin', betway: 'bwy', betrivers: 'brs', unibet: 'ub',
+    betparx: 'parx', 'bally bet': 'bally', ballybet: 'bally',
+    'hard rock': 'hr', hardrock: 'hr', pointsbet: 'pb', prophetx: 'px',
+    thescore: 'tsb', betonline: 'bol', bovada: 'bov', bet105: 'b105',
+    '888sport': 's888', novig: 'novig', onyx: 'onyx', fliff: 'fliff',
+    rebet: 'rebet', kalshi: 'kalshi', stake: 'stake',
+  };
+  function nbaBbBookUrl(p) {
+    if (!p) return null;
+    const id = String(p.id || '').toLowerCase();
+    if (BB_BOOK_URLS[id]) return BB_BOOK_URLS[id];
+    const alias = BB_BOOK_ALIASES[String(p.book || '').toLowerCase().replace(/\s+/g, ' ').trim()] || BB_BOOK_ALIASES[id];
+    return alias ? BB_BOOK_URLS[alias] : null;
+  }
+  function nbaMpMktHtml(label, pills) {
+    const mapped = (pills || []).filter((p) => p && nbaBbBookUrl(p));
+    if (!mapped.length) return '';
+    const best = mapped[0];
+    const imp = best.dec > 1 ? Math.round(100 / best.dec) : null;
+    const row = '<div class="pill-row">' + mapped.map((p, i) => {
+      const url = nbaBbBookUrl(p);
+      return '<a class="bk-pill' + (i === 0 ? ' best' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener"><span>' + esc(p.book) + '</span><span class="bk-price">' + esc(p.odds) + '</span>' + (i === 0 ? '<span class="bk-best-tag">BEST</span>' : '') + '</a>';
+    }).join('') + '</div>';
+    return '<div class="mp-mkt">' + esc(label) + ' <span class="muted">· ' + mapped.length + ' books · best ' + esc(best.book) + ' ' + esc(best.odds) + (imp != null ? ' · ' + imp + '% implied' : '') + '</span></div>' + row;
+  }
   let nbaBbSide = null;   // null = not loaded yet, false = absent/stale
   let nbaBbLoading = false;
   let mvmMkt = 'PTS';
@@ -3686,15 +3754,27 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
         '<span class="pc-pr-hit">' + Math.round(row.dd.p * 100) + '% hit</span>' +
         '<span class="pc-pr-odds">Fair ' + nbaFairOdds(row.dd.p) + '</span></div>';
     }
-    h += sec('lines', "Tonight's fair lines", linesHtml, true);
     // Best book (display only) — the best OVER price the books offer on
     // the four core markets, from data/nba-bestbook.json (SmartPicks
     // feed, built by data-builder/nba-bestbook.py). Our % is priced at
     // the book's exact line. Hides cleanly when the sidecar or the
     // player's entry is absent. The "cleared it" line underneath is
     // from OUR OWN game logs, never the feed's hit rates.
+    // With `pills` on the entry, the MARKETS PRICE block (one pill per
+    // book, best first) goes FIRST inside Tonight's fair lines and the
+    // separate Best book section is gone. Without pills (stale sidecar),
+    // the old separate section renders exactly as before.
     const bbEntry = (nbaBbSide && nbaBbSide.players) ? nbaBbSide.players[pid] : null;
-    if (bbEntry) {
+    const bbHasPills = !!(bbEntry && BB_MKTS.some(([k]) => bbEntry[k] && Array.isArray(bbEntry[k].pills) && bbEntry[k].pills.length));
+    if (bbHasPills) {
+      const mpRows = BB_MKTS.filter(([k]) => bbEntry[k] && Array.isArray(bbEntry[k].pills) && bbEntry[k].pills.length)
+        .map(([k, label]) => nbaMpMktHtml(label + ' · O ' + bbEntry[k].line, bbEntry[k].pills))
+        .filter(Boolean).join('');
+      if (mpRows) linesHtml = '<div class="mp-block"><div class="mp-head"><span class="mp-title">MARKETS PRICE</span><span class="badge27">BEST OF 27 BOOKS</span></div>'
+        + mpRows + '<p class="mp-note">Tap a pill to open that book&rsquo;s app. Best of 27 books via BestBook — display only, not a price input.</p></div>' + linesHtml;
+    }
+    h += sec('lines', "Tonight's fair lines", linesHtml, true);
+    if (bbEntry && !bbHasPills) {
       const bbRows = BB_MKTS.filter(([k]) => bbEntry[k]).map(([k, label]) => {
         const e = bbEntry[k];
         const gap = e.our - 1 / e.dec;

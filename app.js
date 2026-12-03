@@ -4010,12 +4010,86 @@ const bbGap = (r, bb) => r.p * 100 - bbImplied(bb);
 function bbChipHtml(gap) {
   return `<span class="bb-chip${gap < 0 ? ' neg' : ''}">${gap >= 0 ? '+' : ''}${gap.toFixed(1)} vs us</span>`;
 }
-/* Player card BEST BOOK row (inside Tonight's lines, under SCORED
-   IN): best price + implied % + the signed gap against our model.
-   Same slot pattern as the streaks row. */
+/* BestBook book URLs (Dec 3, 2026): official site per feed book id —
+   a universal link, opens the book's app when installed, else its
+   mobile site. bet365 / BetOnline / Stake were NOT in the approved
+   mock (they priced none of the mock's markets); these are the books'
+   official sites. Novig has two feed ids (novig, novigp) sharing one
+   URL, so both pills link there. A pill whose id maps nowhere is left
+   OUT of the row — never a dead link, never a guessed URL. */
+const BB_BOOK_URLS = {
+  bet365: 'https://www.bet365.com', b105: 'https://bet105.ag',
+  bally: 'https://www.ballybet.com', bol: 'https://www.betonline.ag',
+  bov: 'https://www.bovada.lv', brs: 'https://www.betrivers.com',
+  bwy: 'https://www.betway.com', dk: 'https://sportsbook.draftkings.com',
+  dkp: 'https://predictions.draftkings.com', fan: 'https://sportsbook.fanatics.com',
+  fd: 'https://sportsbook.fanduel.com', fliff: 'https://www.fliff.com',
+  hr: 'https://www.hardrock.bet', kalshi: 'https://kalshi.com',
+  mgm: 'https://sports.betmgm.com', novig: 'https://novig.com',
+  novigp: 'https://novig.com', onyx: 'https://onyxodds.com',
+  parx: 'https://www.betparx.com', pb: 'https://www.pointsbet.com',
+  pin: 'https://www.pinnacle.com', polymarket: 'https://polymarket.us',
+  px: 'https://www.prophetx.co', rebet: 'https://www.rebet.com',
+  s888: 'https://us.888sport.com', stake: 'https://stake.com',
+  tsb: 'https://sportsbook.thescore.bet', ub: 'https://www.unibet.com',
+};
+/* Display-name fallback for pill ids that arrive as a book name rather
+   than a feed id (same URLs as above, no new destinations). */
+const BB_BOOK_ALIASES = {
+  draftkings: 'dk', 'dk predictions': 'dkp', fanduel: 'fd', betmgm: 'mgm',
+  fanatics: 'fan', bet365: 'bet365', polymarket: 'polymarket',
+  pinnacle: 'pin', betway: 'bwy', betrivers: 'brs', unibet: 'ub',
+  betparx: 'parx', 'bally bet': 'bally', ballybet: 'bally',
+  'hard rock': 'hr', hardrock: 'hr', pointsbet: 'pb', prophetx: 'px',
+  thescore: 'tsb', betonline: 'bol', bovada: 'bov', bet105: 'b105',
+  '888sport': 's888', novig: 'novig', onyx: 'onyx', fliff: 'fliff',
+  rebet: 'rebet', kalshi: 'kalshi', stake: 'stake',
+};
+function bbBookUrl(p) {
+  if (!p) return null;
+  const id = String(p.id || '').toLowerCase();
+  if (BB_BOOK_URLS[id]) return BB_BOOK_URLS[id];
+  const alias = BB_BOOK_ALIASES[String(p.book || '').toLowerCase().replace(/\s+/g, ' ').trim()]
+    || BB_BOOK_ALIASES[id];
+  return alias ? BB_BOOK_URLS[alias] : null;
+}
+/* One pill per book, sidecar order (best first). Only pills with a
+   mapped URL render; the first rendered pill is the gold BEST pill. */
+function bbPillHtml(p, i) {
+  const url = bbBookUrl(p);
+  if (!url) return '';
+  return `<a class="bk-pill${i === 0 ? ' best' : ''}" href="${esc(url)}" target="_blank" rel="noopener"><span>${esc(p.book)}</span><span class="bk-price">${esc(p.odds)}</span>${i === 0 ? '<span class="bk-best-tag">BEST</span>' : ''}</a>`;
+}
+function bbPillRowHtml(pills) {
+  const mapped = (pills || []).filter((p) => p && bbBookUrl(p));
+  if (!mapped.length) return '';
+  return `<div class="pill-row">${mapped.map((p, i) => bbPillHtml(p, i)).join('')}</div>`;
+}
+function bbMpMktHtml(label, pills) {
+  const mapped = (pills || []).filter((p) => p && bbBookUrl(p));
+  if (!mapped.length) return '';
+  const best = mapped[0];
+  const imp = best.dec > 1 ? Math.round(100 / best.dec) : null;
+  return `<div class="mp-mkt">${esc(label)} <span class="muted">· ${mapped.length} books · best ${esc(best.book)} ${esc(best.odds)}${imp != null ? ` · ${imp}% implied` : ''}</span></div>`
+    + bbPillRowHtml(mapped);
+}
+/* Player card BEST BOOK block (inside Tonight's lines, FIRST):
+   with a `pills` array on the sidecar entry, the MARKETS PRICE block
+   — one pill per book, best first, best pill gold. Without pills
+   (stale sidecar), the old single best-price row, unchanged. The
+   Model vs Market view (renderMvm) still uses top-level book/odds/dec
+   and is untouched. */
 function pcBbHtml(r) {
   const bb = bbOf(r.pid);
   if (!bb || bbImplied(bb) == null) return '';
+  if (Array.isArray(bb.pills) && bb.pills.length) {
+    const rows = bbMpMktHtml('Anytime goal', bb.pills);
+    if (!rows) return pcBbOldHtml(r, bb); // pills present but none mappable: old row
+    return `<div class="mp-block"><div class="mp-head"><span class="mp-title">MARKETS PRICE</span><span class="badge27">BEST OF 27 BOOKS</span></div>${rows}<p class="mp-note">Tap a pill to open that book&rsquo;s app. Best book price · best of 27 books via BestBook — display only.</p></div>`;
+  }
+  return pcBbOldHtml(r, bb);
+}
+function pcBbOldHtml(r, bb) {
   return `<div class="bb-cardrow"><div class="pc-line-row"><span class="pc-line-lab">Best book</span><span class="bb-card-vals"><b>${esc(bb.book)} ${esc(bb.odds)}</b> <span class="muted">· ${Math.round(bbImplied(bb))}% implied</span></span>${bbChipHtml(bbGap(r, bb))}</div><p class="bb-foot muted small">Best book price · via SmartPicks — display only</p></div>`;
 }
 function pcBbSlotHtml(r) {
@@ -4498,9 +4572,9 @@ function openPlayer(pid, gameId) {
   const tpP = 1 - Math.exp(-lamPos) * (1 + lamPos);
   const fgP = gameLam > 0 ? lamPos / gameLam : 0;
   const lineRow = (label, p, fair) => `<div class="pc-line-row"><span class="pc-line-lab">${label}</span><span class="pc-line-pct">${pct1(p)}</span><span class="pc-line-fair">${fair} fair</span></div>`;
-  const linesBody = `<div class="pc-lines">${lineRow('Anytime goal', r.p, r.fair)}${lineRow('Brace · 2+ goals', tpP, fairOddsSafe(tpP))}${lineRow('First goal', fgP, fairOddsSafe(fgP))}</div>`
+  const linesBody = pcBbSlotHtml(r)
+    + `<div class="pc-lines">${lineRow('Anytime goal', r.p, r.fair)}${lineRow('Brace · 2+ goals', tpP, fairOddsSafe(tpP))}${lineRow('First goal', fgP, fairOddsSafe(fgP))}</div>`
     + pcStreaksSlotHtml(r)
-    + pcBbSlotHtml(r)
     + `<div class="sec-title" style="margin-top:.7rem">Poisson over/under</div>${marketsHtml}`;
   // Milestones ladder (NBA chip pattern; display-only). Rungs come from
   // the SAME lambdas as Tonight's lines: goals from r.lam (1+ is the

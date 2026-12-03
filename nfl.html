@@ -1520,7 +1520,22 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".bb-gap{flex:none;font-size:.62rem;font-weight:900;letter-spacing:.05em;border-radius:6px;padding:2px 6px;background:rgba(130,170,255,.14);color:#9db1d8;border:1px solid rgba(165,195,255,.25)}"
   + ".bb-gap.pos{background:rgba(58,219,227,.14);color:#3adbe3;border-color:rgba(58,219,227,.45)}"
   + ".bb-gap.neg{background:rgba(240,102,94,.12);color:#ffb3ad;border-color:rgba(240,102,94,.4)}"
-  + ".bb-foot{font-size:.62rem;color:#8b96ab;margin:6px 0 0}";
+  + ".bb-foot{font-size:.62rem;color:#8b96ab;margin:6px 0 0}"
+  + ".mp-block{margin-top:10px;border:1px solid rgba(245,185,66,.35);border-radius:12px;padding:8px 10px;background:rgba(245,185,66,.05)}"
+  + ".mp-head{display:flex;align-items:center;gap:8px;margin:2px 0 4px}"
+  + ".mp-title{font-size:.62rem;font-weight:900;letter-spacing:.13em;color:#e8b64c}"
+  + ".badge27{display:inline-block;font-size:.58rem;font-weight:900;letter-spacing:.08em;color:#062a30;background:#e8b64c;border-radius:999px;padding:2px 8px;white-space:nowrap}"
+  + ".mp-mkt{font-size:.78rem;font-weight:800;color:#eef3f9;margin:8px 0 2px}"
+  + ".mp-mkt .muted{font-weight:600;color:#9db1d8}"
+  + ".mp-note{font-size:.62rem;color:#8b96ab;margin:6px 0 0}"
+  + ".pill-row{display:flex;gap:6px;overflow-x:auto;padding:3px 0 5px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}"
+  + ".pill-row::-webkit-scrollbar{height:4px}"
+  + ".pill-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}"
+  + ".bk-pill{flex:none;display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#eef3f9;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}"
+  + ".bk-pill .bk-price{color:#e8b64c;font-variant-numeric:tabular-nums}"
+  + ".bk-pill.best{background:#e8b64c;border-color:#e8b64c;color:#062a30}"
+  + ".bk-pill.best .bk-price{color:#062a30}"
+  + ".bk-best-tag{font-size:.58rem;font-weight:900;letter-spacing:.06em}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 })();
 
@@ -2054,6 +2069,72 @@ var BB_LABELS = { ATD: "Anytime TD", P2TD: "2+ TDs", REC: "Receptions", PY: "Pas
 var BB_ORDER = ["ATD", "P2TD", "REC", "REY", "RUY", "RURY", "PY", "PTD"];
 var BB_BOOKNAMES = { betmgm: "BetMGM", fanduel: "FanDuel", draftkings: "DraftKings", bet365: "bet365", fanatics: "Fanatics" };
 function bbBookName(b){ return BB_BOOKNAMES[String(b || "").toLowerCase()] || b || ""; }
+function bbEsc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+/* BestBook book URLs (Dec 3, 2026): official site per feed book id —
+   a universal link, opens the book's app when installed, else its mobile
+   site. bet365 / BetOnline / Stake were NOT in the approved mock (they
+   priced none of the mock's markets); these are the books' official
+   sites. Novig has two feed ids (novig, novigp) sharing one URL.
+   A pill whose id maps nowhere is left OUT of the row — never a dead
+   link, never a guessed URL. */
+var BB_BOOK_URLS = {
+  bet365: "https://www.bet365.com", b105: "https://bet105.ag",
+  bally: "https://www.ballybet.com", bol: "https://www.betonline.ag",
+  bov: "https://www.bovada.lv", brs: "https://www.betrivers.com",
+  bwy: "https://www.betway.com", dk: "https://sportsbook.draftkings.com",
+  dkp: "https://predictions.draftkings.com", fan: "https://sportsbook.fanatics.com",
+  fd: "https://sportsbook.fanduel.com", fliff: "https://www.fliff.com",
+  hr: "https://www.hardrock.bet", kalshi: "https://kalshi.com",
+  mgm: "https://sports.betmgm.com", novig: "https://novig.com",
+  novigp: "https://novig.com", onyx: "https://onyxodds.com",
+  parx: "https://www.betparx.com", pb: "https://www.pointsbet.com",
+  pin: "https://www.pinnacle.com", polymarket: "https://polymarket.us",
+  px: "https://www.prophetx.co", rebet: "https://www.rebet.com",
+  s888: "https://us.888sport.com", stake: "https://stake.com",
+  tsb: "https://sportsbook.thescore.bet", ub: "https://www.unibet.com"
+};
+var BB_BOOK_ALIASES = {
+  draftkings: "dk", "dk predictions": "dkp", fanduel: "fd", betmgm: "mgm",
+  fanatics: "fan", bet365: "bet365", polymarket: "polymarket",
+  pinnacle: "pin", betway: "bwy", betrivers: "brs", unibet: "ub",
+  betparx: "parx", "bally bet": "bally", ballybet: "bally",
+  "hard rock": "hr", hardrock: "hr", pointsbet: "pb", prophetx: "px",
+  thescore: "tsb", betonline: "bol", bovada: "bov", bet105: "b105",
+  "888sport": "s888", novig: "novig", onyx: "onyx", fliff: "fliff",
+  rebet: "rebet", kalshi: "kalshi", stake: "stake"
+};
+function bbBookUrl(p){
+  if(!p) return null;
+  var id = String(p.id || "").toLowerCase();
+  if(BB_BOOK_URLS[id]) return BB_BOOK_URLS[id];
+  var alias = BB_BOOK_ALIASES[String(p.book || "").toLowerCase().replace(/\s+/g, " ").trim()] || BB_BOOK_ALIASES[id];
+  return alias ? BB_BOOK_URLS[alias] : null;
+}
+/* One market's pill row: label + "N books · best Book odds · X% implied"
+   + a pill per book, sidecar order (best first), best pill gold. Only
+   pills with a mapped URL render; "" when none mappable. */
+function bbMpMktRow(label, pills){
+  var mapped = (pills || []).filter(function(p){ return p && bbBookUrl(p); });
+  if(!mapped.length) return "";
+  var best = mapped[0];
+  var imp = bbImplied(best.dec);
+  var row = '<div class="pill-row">' + mapped.map(function(p, i){
+    return '<a class="bk-pill' + (i === 0 ? ' best' : '') + '" href="' + bbEsc(bbBookUrl(p)) + '" target="_blank" rel="noopener"><span>' + bbEsc(p.book) + '</span><span class="bk-price">' + bbEsc(p.odds) + '</span>' + (i === 0 ? '<span class="bk-best-tag">BEST</span>' : '') + '</a>';
+  }).join("") + '</div>';
+  return '<div class="mp-mkt">' + bbEsc(label) + ' <span class="muted">· ' + mapped.length + ' books · best ' + bbEsc(best.book) + ' ' + bbEsc(best.odds) + (imp != null ? ' · ' + Math.round(imp * 100) + '% implied' : '') + '</span></div>' + row;
+}
+/* MARKETS PRICE block for the TD markets (ATD + 2+ TDs): pill rows.
+   "" when neither TD market carries pills. */
+function bestBookMpHtml(key){
+  var bb = bbOf(key); if(!bb) return "";
+  var rows = [];
+  ["ATD", "P2TD"].forEach(function(mk){
+    var e = bb[mk]; if(!e || !Array.isArray(e.pills) || !e.pills.length) return;
+    var r = bbMpMktRow(BB_LABELS[mk], e.pills); if(r) rows.push(r);
+  });
+  if(!rows.length) return "";
+  return '<div class="mp-block"><div class="mp-head"><span class="mp-title">MARKETS PRICE</span><span class="badge27">BEST OF 27 BOOKS</span></div>' + rows.join("") + '<p class="mp-note">Tap a pill to open that book&rsquo;s app. Best of 27 books via BestBook — display only, not a price input. Gap = our model % minus the market&rsquo;s implied %.</p></div>';
+}
 function bbData(){ return (BESTBOOK && B && BESTBOOK.week === B.week && BESTBOOK.players) ? BESTBOOK.players : null; }
 function bbOf(key){
   var all = bbData(); if(!all) return null;
@@ -2071,6 +2152,11 @@ function bestBookHtml(key){
   BB_ORDER.forEach(function(mk){
     var e = bb[mk]; if(!e) return;
     if(mk === "ATD" || mk === "P2TD"){
+      /* With pills, this market lives in the MARKETS PRICE block
+         (bestBookMpHtml, mounted first) — skip its old single row here.
+         Without pills (or with pills none of which map to a URL), the
+         old row renders exactly as before. */
+      if(Array.isArray(e.pills) && e.pills.length && bbMpMktRow(BB_LABELS[mk], e.pills)) return;
       var imp = bbImplied(e.dec); if(imp == null || e.our == null) return;
       rows.push({ label: BB_LABELS[mk], book: e.book, odds: e.odds, imp: imp, our: e.our });
     } else {
@@ -2414,16 +2500,31 @@ openPlayer = (function(orig){ return function(key){
   /* Best book block (Nov 15): one stable mount, replaced on every
      open — rides in TONIGHT'S LINES (the card's lines area), falling
      back to TOUCHDOWNS when the lines section is hidden. Absent
-     whenever the weekly best-book sidecar has nothing for him. */
+     whenever the weekly best-book sidecar has nothing for him.
+     Split Dec 3: the MARKETS PRICE pill block (ATD + 2+ TDs, when the
+     sidecar carries pills) mounts FIRST in the lines body; the
+     single-row block for the remaining markets (REC/PY/…) — or all
+     markets when there are no pills — mounts at the end, as before. */
   var oldBb = $("pBestBook"); if(oldBb) oldBb.remove();
+  var oldMp = $("pBestBookMp"); if(oldMp) oldMp.remove();
   var bbHtml = bestBookHtml(key);
+  var mpHtml = bestBookMpHtml(key);
+  var lnBody = $("pLinesSec") ? $("pLinesSec").querySelector(".nfl-sec-body") : null;
+  var linesVisible = lnBody && $("pLinesSec").style.display !== "none";
+  var tdVisible = tdBody && $("pTdSec").style.display !== "none";
+  if(mpHtml){
+    var mpMount = document.createElement("div");
+    mpMount.id = "pBestBookMp";
+    mpMount.innerHTML = mpHtml;
+    if(linesVisible) lnBody.insertBefore(mpMount, lnBody.firstChild);
+    else if(tdVisible) tdBody.insertBefore(mpMount, tdBody.firstChild);
+  }
   if(bbHtml){
     var bbMount = document.createElement("div");
     bbMount.id = "pBestBook";
     bbMount.innerHTML = bbHtml;
-    var lnBody = $("pLinesSec") ? $("pLinesSec").querySelector(".nfl-sec-body") : null;
-    if(lnBody && $("pLinesSec").style.display !== "none") lnBody.appendChild(bbMount);
-    else if(tdBody && $("pTdSec").style.display !== "none") tdBody.appendChild(bbMount);
+    if(linesVisible) lnBody.appendChild(bbMount);
+    else if(tdVisible) tdBody.appendChild(bbMount);
   }
   /* Receptions milestone group (Nov 12): same chip pattern as the
      base card's groups, from the bundle's recC block; absent (and

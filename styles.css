@@ -1416,6 +1416,25 @@ img.pavatar.scn-face { width: 38px; height: 38px; }
 .bb-cardrow .pc-line-row { border-bottom: none; padding-bottom: .1rem; }
 .bb-cardrow .bb-chip { margin-left: auto; }
 .bb-foot { margin: .15rem 0 .3rem; }
+/* ---------------- MARKETS PRICE pills (BestBook, Dec 3 2026) ----------------
+   One pill per book pricing the market, best first, best pill gold.
+   Same classes on all three pages (NHL app.js, NBA nba.html, NFL
+   prod-script.js), adapted to each page's variables. */
+.mp-block { border: 1px solid rgba(245, 185, 66, .35); border-radius: 12px; padding: .55rem .7rem; margin: .4rem 0 .6rem; background: rgba(245, 185, 66, .05); }
+.mp-head { display: flex; align-items: center; gap: .5rem; margin: .35rem 0 .1rem; }
+.mp-title { font-size: .74rem; font-weight: 900; letter-spacing: .12em; color: var(--gold); }
+.badge27 { display: inline-block; font-size: .62rem; font-weight: 900; letter-spacing: .08em; color: #062a30; background: var(--gold); border-radius: 999px; padding: .16rem .5rem; white-space: nowrap; }
+.mp-mkt { font-size: .78rem; font-weight: 800; color: var(--text); margin: .5rem 0 .1rem; }
+.mp-mkt .muted { font-weight: 600; }
+.mp-note { font-size: .74rem; color: var(--muted); margin: .35rem 0 0; }
+.pill-row { display: flex; gap: .4rem; overflow-x: auto; padding: .15rem 0 .3rem; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.pill-row::-webkit-scrollbar { height: 4px; }
+.pill-row::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .2); border-radius: 2px; }
+.bk-pill { flex: none; display: inline-flex; align-items: center; gap: .32rem; text-decoration: none; color: var(--text); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: .32rem .65rem; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.bk-pill .bk-price { color: var(--gold); font-variant-numeric: tabular-nums; }
+.bk-pill.best { background: var(--gold); border-color: var(--gold); color: #062a30; }
+.bk-pill.best .bk-price { color: #062a30; }
+.bk-best-tag { font-size: .58rem; font-weight: 900; letter-spacing: .06em; }
 .mvm-group { margin: 0 0 1.1rem; padding: .65rem .8rem .35rem; border-radius: 14px; background: linear-gradient(155deg, rgba(130, 170, 255, .10), rgba(6, 12, 26, .5)); border: 1px solid rgba(165, 195, 255, .20); }
 .mvm-head { display: flex; align-items: baseline; gap: .6rem; margin: .4rem 0 .15rem; }
 .mvm-title { font-size: .8rem; font-weight: 900; letter-spacing: .1em; color: var(--teal); }
