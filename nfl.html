@@ -22,9 +22,6 @@
   .fieldbg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
   .draft-ribbon{background:var(--gold);color:#131a2e;text-align:center;font-size:12px;font-weight:800;letter-spacing:.12em;padding:6px 4px}
   .page-topbar{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-content:space-between;padding:.5rem .8rem;background:linear-gradient(165deg,rgba(20,36,70,.62),rgba(7,11,18,.66));backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);border-bottom:1px solid rgba(165,195,255,.18)}
-  .top-btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.5rem .95rem;font-size:.95rem;font-weight:600;font-family:inherit;cursor:pointer}
-  .top-btn:active{border-color:var(--gold)}
-  .top-btn.icon-only{padding:.5rem .8rem;font-size:1.05rem}
   .topbar-right{display:flex;align-items:center;gap:.6rem}
   .topbar-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
   .menu-btn{font-size:20px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
@@ -338,9 +335,9 @@
 </svg>
 
 <div class="page-topbar">
-  <button class="top-btn" type="button" data-sports-menu>☰ <span>Sports</span></button>
+  <button class="top-nav-btn" type="button" data-sports-menu aria-label="Sports menu"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Sports</span></button>
   <div class="topbar-right">
-    <button class="top-btn icon-only" type="button" id="searchBtn" title="Search football">🔍</button>
+    <button class="top-nav-icon" type="button" id="searchBtn" title="Search football" aria-label="Search"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
     <span class="topbar-label">Football</span>
   </div>
 </div>
