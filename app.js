@@ -5127,6 +5127,14 @@ function shelfSyncNav() {
   cur.innerHTML = (state.view === 'goals' && anyLive ? '<span class="live-dot on"></span>' : '') + esc(label);
   if (dot) dot.classList.toggle('on', anyLive);
 }
+// Markets sub-panel (Model vs Market tucks under Markets, as on the NBA
+// Fast Break menu): open state + the show/hide toggle.
+let shelfSubOpen = false;
+function shelfSubSet(open) {
+  shelfSubOpen = open;
+  const sp = $('shelfSubPanel');
+  if (sp) sp.hidden = !open;
+}
 const HOME_VIEWS = ['home', 'standings', 'teamlineup', 'playoffodds'];
 const LAB_VIEWS = ['markets', 'leaders', 'longshots', 'parlay', 'slate', 'goals', 'board', 'standouts', 'types', 'streaks', 'lines', 'mvm'];
 function setView(v) {
@@ -5137,7 +5145,9 @@ function setView(v) {
   document.querySelectorAll('.bnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.section === state.section));
   const labNav = $('labNav');
   if (labNav) labNav.hidden = state.section !== 'lab';
-  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.view === v));
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.view === v || (t.dataset.view === 'markets' && v === 'mvm')));
+  document.querySelectorAll('.shelf-sub-item').forEach((it) => it.classList.toggle('on', it.dataset.view === v));
+  if (v !== 'markets' && v !== 'mvm') shelfSubSet(false);
   if (state.section === 'lab') {
     if (shelfNavFirstVisit) shelfSetExpanded(true); // first arrival per session: expanded
     shelfSyncNav();
@@ -5181,8 +5191,22 @@ function startAutoRefresh() {
 /* ---------------- boot ---------------- */
 document.querySelectorAll('.tab').forEach((t) =>
   t.addEventListener('click', () => {
-    setView(t.dataset.view);
+    const v = t.dataset.view;
+    if (v === 'markets') {
+      // Markets row tap toggles the sub-panel when already on Markets /
+      // Model vs Market; from anywhere else it opens Markets + the panel.
+      if (state.view === 'markets' || state.view === 'mvm') { shelfSubSet(!shelfSubOpen); return; }
+      setView('markets'); shelfSubSet(true); return;
+    }
+    setView(v);
     // Picking a section collapses the stack and ends the first-visit state.
+    shelfNavFirstVisit = false;
+    shelfSetExpanded(false);
+  }));
+// Sub-panel picks (Markets / Model vs Market) switch views like tabs.
+document.querySelectorAll('.shelf-sub-item').forEach((it) =>
+  it.addEventListener('click', () => {
+    setView(it.dataset.view);
     shelfNavFirstVisit = false;
     shelfSetExpanded(false);
   }));

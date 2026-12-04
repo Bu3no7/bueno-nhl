@@ -23,9 +23,16 @@
 #labNav #shelfCurrent { color: var(--teal); font-weight: 700; }
 #labNav .shelf-chev { margin-left: auto; font-size: .85rem; }
 #labNav .shelf-stack { gap: 0; }
-#labNav .shelf-stack .tab { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; color: var(--text); padding: .7rem .25rem; font-size: .98rem; font-weight: 600; }
-#labNav .shelf-stack .tab:hover { color: var(--text); background: rgba(255,255,255,.04); }
-#labNav .shelf-stack .tab.active { color: var(--teal); background: none; border-top: 1px solid var(--border); box-shadow: inset 2px 0 0 var(--teal); padding-left: .6rem; }
+#labNav .shelf-row { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#labNav .shelf-row::-webkit-scrollbar { display: none; }
+#labNav .shelf-row .tab { flex: 0 0 auto; background: none; border: none; border-bottom: 3px solid transparent; border-radius: 0; box-shadow: none; color: var(--text); padding: .7rem .65rem; font-size: .98rem; font-weight: 600; white-space: nowrap; }
+#labNav .shelf-row .tab:hover { color: var(--text); background: none; }
+#labNav .shelf-row .tab.active { color: var(--teal); background: none; border-bottom-color: var(--teal); box-shadow: none; padding-left: .65rem; }
+#labNav .shelf-row .tab .shelf-sub-chev { font-size: .7rem; color: var(--muted); margin-left: .15rem; }
+#labNav .shelf-row .tab.active .shelf-sub-chev { color: var(--teal); }
+#labNav .shelf-subpanel { border-top: 1px solid var(--border); }
+#labNav .shelf-sub-item { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--border); color: var(--text); padding: .7rem .25rem; font-size: .98rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+#labNav .shelf-sub-item.on { color: var(--teal); box-shadow: inset 2px 0 0 var(--teal); padding-left: .6rem; }
 .home-hero .home-nhl-logo { width: 62px; height: 62px; }
 .home-hero .hero-bueno-logo { width: min(185px, 56vw); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 0 10px rgba(212,175,55,.30)); }
 .hero-logo-wrap { position: relative; display: inline-block; line-height: 0; margin-bottom: .35rem; }
@@ -125,7 +132,8 @@ body.sport-glass #boardTable tr.scored td:first-child{background:linear-gradient
       <span class="ts-title">🥅 Top Shelf</span><b id="shelfCurrent">Markets</b><span class="shelf-chev">▾</span>
     </button>
     <div class="shelf-stack show" id="shelfStack">
-      <button class="tab active" data-view="markets" role="tab">Markets</button>
+      <div class="shelf-row" id="shelfRow">
+      <button class="tab active" data-view="markets" role="tab">Markets<span class="shelf-sub-chev">▾</span></button>
       <button class="tab" data-view="leaders" role="tab">Leaders</button>
       <button class="tab" data-view="longshots" role="tab">Longshots</button>
       <button class="tab" data-view="parlay" role="tab">Parlay</button>
@@ -136,7 +144,11 @@ body.sport-glass #boardTable tr.scored td:first-child{background:linear-gradient
       <button class="tab" data-view="types" role="tab">Types</button>
       <button class="tab" data-view="streaks" role="tab">Streaks</button>
       <button class="tab" data-view="lines" role="tab">Lines</button>
-      <button class="tab" data-view="mvm" role="tab">Model vs Market</button>
+      </div>
+      <div class="shelf-subpanel" id="shelfSubPanel" hidden>
+        <button class="shelf-sub-item on" data-view="markets" type="button">Markets</button>
+        <button class="shelf-sub-item" data-view="mvm" type="button">Model vs Market</button>
+      </div>
     </div>
   </nav>
 </header>
