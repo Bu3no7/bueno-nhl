@@ -3981,6 +3981,295 @@ function renderLines() {
     renderLines();
   }));
 }
+/* ---------------- goal clock (data/nhl-goal-clock.json) ----------------
+   "When they score": every regulation goal this season, on the minute it
+   was scored — one bar per minute, colored by the team that scored it.
+   The sidecar is built from NHL play-by-play through its asOf date
+   (459 games, 2,810 regulation goals through Dec 3, 2026); the clock
+   does NOT re-pull mid-slate. NHL ONLY, in the Lines view — the NBA/NFL
+   clocks live on their own pages and are not wired here. DISPLAY ONLY.
+   League center is the real NHL shield from assets.nhle.com — never
+   ESPN's teamlogos/nhl/500/nhl.png (that file is the Penguins logo). */
+const GC_LEAGUE_LOGO = 'https://assets.nhle.com/logos/nhl/svg/NHL_dark.svg';
+const GC_NAMES = {
+  ANA: 'Anaheim Ducks', BOS: 'Boston Bruins', BUF: 'Buffalo Sabres', CGY: 'Calgary Flames',
+  CAR: 'Carolina Hurricanes', CHI: 'Chicago Blackhawks', COL: 'Colorado Avalanche',
+  CBJ: 'Columbus Blue Jackets', DAL: 'Dallas Stars', DET: 'Detroit Red Wings',
+  EDM: 'Edmonton Oilers', FLA: 'Florida Panthers', LAK: 'Los Angeles Kings',
+  MIN: 'Minnesota Wild', MTL: 'Montreal Canadiens', NSH: 'Nashville Predators',
+  NJD: 'New Jersey Devils', NYI: 'New York Islanders', NYR: 'New York Rangers',
+  OTT: 'Ottawa Senators', PHI: 'Philadelphia Flyers', PIT: 'Pittsburgh Penguins',
+  SJS: 'San Jose Sharks', SEA: 'Seattle Kraken', STL: 'St. Louis Blues',
+  TBL: 'Tampa Bay Lightning', TOR: 'Toronto Maple Leafs', UTA: 'Utah Mammoth',
+  VAN: 'Vancouver Canucks', VGK: 'Vegas Golden Knights', WSH: 'Washington Capitals',
+  WPG: 'Winnipeg Jets',
+};
+let gcSidecar = null, gcState = 'idle', gcPromise = null;
+const gc = { includeEN: true, selMinute: 60, teamsOpen: false, totalShown: false };
+function gcValid(j) {
+  return j && Array.isArray(j.minutes) && j.minutes.length === 60
+    && Array.isArray(j.teams) && j.teams.length === 32 && typeof j.goals === 'number';
+}
+function loadGoalClock() {
+  if (!gcPromise) {
+    gcState = 'loading';
+    gcPromise = dataFetch('data/nhl-goal-clock.json', { headers: { 'Accept': 'application/json' } })
+      .then((r) => { if (!r.ok) throw new Error('no goal-clock sidecar'); return r.json(); })
+      .then((j) => {
+        if (!gcValid(j)) throw new Error('bad goal-clock shape');
+        gcSidecar = j; gcState = 'ok'; renderGoalClock(); return j;
+      })
+      .catch(() => { gcSidecar = null; gcState = 'fail'; renderGoalClock(); return null; });
+  }
+  return gcPromise;
+}
+function gcOrd(n) {
+  if (n % 100 >= 11 && n % 100 <= 13) return n + 'th';
+  return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+}
+function gcDateLabel(iso) {
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const p = String(iso || '').split('-');
+  if (p.length !== 3) return iso || '';
+  return M[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+}
+function gcMinuteCount(i) {
+  const m = gcSidecar.minutes[i];
+  return gc.includeEN ? m.total : m.total - (m.emptyNet || 0);
+}
+function gcMinuteTeams(i) {
+  const m = gcSidecar.minutes[i], out = {};
+  for (const [t, n] of Object.entries(m.byTeam)) {
+    let v = n;
+    if (!gc.includeEN) v = n - ((m.byTeamEN && m.byTeamEN[t]) || 0);
+    if (v > 0) out[t] = v;
+  }
+  return out;
+}
+function gcTeamTotal(t) {
+  if (gc.includeEN) return t.total;
+  let en = 0;
+  for (const m of gcSidecar.minutes) en += (m.byTeamEN && m.byTeamEN[t.abbr]) || 0;
+  return t.total - en;
+}
+function gcWedge(cx, cy, r0, r1, a0, a1) {
+  const p = (a) => [cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)];
+  const q = (a) => [cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)];
+  const large = (a1 - a0) > Math.PI ? 1 : 0;
+  const [x1, y1] = p(a0), [x2, y2] = p(a1), [x3, y3] = q(a1), [x4, y4] = q(a0);
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r1} ${r1} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${r0} ${r0} 0 ${large} 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+}
+const GC_CX = 320, GC_CY = 320, GC_R0 = 148, GC_MAXLEN = 138;
+function gcRenderClock() {
+  const svg = $('gcClock');
+  if (!svg || !gcSidecar) return;
+  const nMin = gcSidecar.minutes.length, dpm = 360 / nMin;
+  const maxTotal = Math.max(...gcSidecar.minutes.map((m, i) => gcMinuteCount(i)));
+  const scale = (n) => n <= 0 ? 0 : 6 + (n / maxTotal) * (GC_MAXLEN - 6);
+  let s = `<circle cx="${GC_CX}" cy="${GC_CY}" r="${GC_R0 - 8}" fill="rgba(6,12,26,.55)" stroke="rgba(165,195,255,.25)"/>`;
+  const periods = ['1st', '2nd', '3rd'];
+  for (let p = 1; p < periods.length; p++) {
+    const r = (-90 + p * 20 * dpm) * Math.PI / 180;
+    s += `<line x1="${GC_CX + (GC_R0 - 8) * Math.cos(r)}" y1="${GC_CY + (GC_R0 - 8) * Math.sin(r)}" x2="${GC_CX + (GC_R0 + GC_MAXLEN + 8) * Math.cos(r)}" y2="${GC_CY + (GC_R0 + GC_MAXLEN + 8) * Math.sin(r)}" stroke="rgba(165,195,255,.28)" stroke-width="1.5"/>`;
+  }
+  for (let i = 0; i < nMin; i++) {
+    const a0 = (-90 + i * dpm + 0.7) * Math.PI / 180, a1 = (-90 + (i + 1) * dpm - 0.7) * Math.PI / 180;
+    const teams = Object.entries(gcMinuteTeams(i)).sort((a, b) => b[1] - a[1]);
+    const tot = gcMinuteCount(i);
+    const sum = teams.reduce((a, b) => a + b[1], 0) || 1;
+    let r = GC_R0;
+    for (const [t, n] of teams) {
+      const len = scale(tot) * (n / sum);
+      const r1 = r + len;
+      s += `<path d="${gcWedge(GC_CX, GC_CY, r, r1, a0, a1)}" fill="${TEAM_COLORS[t] || '#8a9bb0'}" data-min="${i + 1}" opacity="0.92"/>`;
+      r = r1;
+    }
+    if (i + 1 === gc.selMinute) {
+      s += `<path d="${gcWedge(GC_CX, GC_CY, GC_R0 - 3, GC_R0 + scale(tot) + 3, a0, a1)}" fill="none" stroke="#f5b942" stroke-width="2.5" data-min="${i + 1}"/>`;
+    }
+    s += `<path d="${gcWedge(GC_CX, GC_CY, GC_R0, GC_R0 + GC_MAXLEN + 6, a0, a1)}" fill="transparent" data-min="${i + 1}" class="gc-hit"/>`;
+  }
+  periods.forEach((lab, p) => {
+    const r = (-90 + (p + 0.5) * 20 * dpm) * Math.PI / 180;
+    s += `<text x="${GC_CX + 108 * Math.cos(r)}" y="${GC_CY + 108 * Math.sin(r)}" fill="#cfe0f5" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle">${lab}</text>`;
+  });
+  const ha = (-90 + (gc.selMinute - 0.5) * dpm) * Math.PI / 180;
+  s += `<line x1="${GC_CX}" y1="${GC_CY}" x2="${GC_CX + 96 * Math.cos(ha)}" y2="${GC_CY + 96 * Math.sin(ha)}" stroke="#f5b942" stroke-width="3" stroke-linecap="round"/>`;
+  svg.innerHTML = s;
+  const total = gc.includeEN ? gcSidecar.goals : gcSidecar.goals - gcSidecar.emptyNetTotal;
+  const meta = $('gcMeta');
+  if (meta) meta.textContent = `${gcSidecar.games} games · ${total.toLocaleString()} regulation goals · through ${gcDateLabel(gcSidecar.asOf)}`;
+  const cardsEl = $('gcCards');
+  if (cardsEl) {
+    const L = gcSidecar.loudest, Q = gcSidecar.quietest, F = gcSidecar.finalMinute;
+    const cards = [
+      { n: String(L.goals), l: 'Loudest minute', d: `The ${gcOrd(L.minute)} — final minute, ${F.emptyNet} empty-net + ${F.scorerPulled} pulled-goalie + ${F.rest} even`, minute: L.minute },
+      { n: String(Q.goals), l: 'Quietest minute', d: `The ${gcOrd(Q.minute)} — first minute of the 3rd`, minute: Q.minute },
+      { n: `${F.emptyNet} / ${F.scorerPulled} / ${F.rest}`, l: 'Final minute split', d: 'Empty-net / scorer\u2019s goalie pulled / even strength in the 60th', minute: 60 },
+      { n: String(gcSidecar.periodTotalsNoEN.p3), l: '3rd fewest w/o EN', d: 'Strip out empty-netters and the 3rd drops below the 1st and 2nd', minute: 41 },
+    ];
+    cardsEl.innerHTML = cards.map((c) =>
+      `<div class="gc-card" data-min="${c.minute}"><div class="gc-n">${c.n}</div><div class="gc-l">${c.l}</div><div class="gc-d">${c.d}</div></div>`).join('');
+    cardsEl.querySelectorAll('.gc-card').forEach((el) => el.addEventListener('click', () => {
+      gc.selMinute = +el.dataset.min; gcRenderClock();
+    }));
+  }
+  svg.querySelectorAll('.gc-hit').forEach((el) => {
+    el.addEventListener('mousemove', (ev) => gcShowTip(ev, +el.dataset.min));
+    el.addEventListener('mouseleave', () => { const tip = $('gcTip'); if (tip) tip.style.display = 'none'; });
+    el.addEventListener('click', () => { gc.selMinute = +el.dataset.min; gcRenderClock(); });
+  });
+  if (gc.totalShown) gcFillSeasonLine();
+}
+function gcShowTip(ev, minute) {
+  const tip = $('gcTip'), stage = $('gcStage');
+  if (!tip || !stage || !gcSidecar) return;
+  const i = minute - 1, tot = gcMinuteCount(i);
+  const teams = Object.entries(gcMinuteTeams(i)).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const per = ['1st', '2nd', '3rd'][Math.floor(i / 20)];
+  const m = gcSidecar.minutes[i];
+  tip.innerHTML = `<b>Minute ${minute} · ${per} period</b><br>${tot} goal${tot === 1 ? '' : 's'}${!gc.includeEN ? ' (empty-net excluded)' : ''}`
+    + (gc.includeEN && m.emptyNet ? `<br>${m.emptyNet} empty-net` : '')
+    + (teams.length ? `<br>${teams.map(([t, n]) => `${GC_NAMES[t] || t}: ${n}`).join('<br>')}` : '');
+  const rect = stage.getBoundingClientRect();
+  tip.style.display = 'block';
+  tip.style.left = Math.min(ev.clientX - rect.left + 12, rect.width - 260) + 'px';
+  tip.style.top = (ev.clientY - rect.top - 10) + 'px';
+}
+function gcMiniSvg(mins, maxTeamMin, topPeriod) {
+  const cx = 54, cy = 54, r0 = 30, maxLen = 20;
+  const nMin = gcSidecar.minutes.length, dpm = 360 / nMin;
+  let s = '<svg viewBox="0 0 108 108" width="108" height="108">';
+  const a0 = (-90 + topPeriod * 20 * dpm) * Math.PI / 180, a1 = (-90 + (topPeriod + 1) * 20 * dpm) * Math.PI / 180;
+  s += `<path d="${gcWedge(cx, cy, r0 - 5, r0 + maxLen + 5, a0, a1)}" fill="rgba(245,185,66,.16)"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r0 - 4}" fill="rgba(6,12,26,.5)" stroke="rgba(165,195,255,.25)"/>`;
+  const scale = (n) => n <= 0 ? 0 : 2.5 + (n / Math.max(1, maxTeamMin)) * (maxLen - 2.5);
+  for (let i = 0; i < nMin; i++) {
+    const n = mins[i];
+    if (!n) continue;
+    const b0 = (-90 + i * dpm + 0.9) * Math.PI / 180, b1 = (-90 + (i + 1) * dpm - 0.9) * Math.PI / 180;
+    s += `<path d="${gcWedge(cx, cy, r0, r0 + scale(n), b0, b1)}" fill="#a8bdd8" opacity="0.85"/>`;
+  }
+  return s + '</svg>';
+}
+function gcRenderGrid() {
+  const grid = $('gcGrid');
+  if (!grid || !gcSidecar) return;
+  const maxTeamMin = Math.max(...gcSidecar.minutes.flatMap((m) => Object.values(m.byTeam)));
+  const teams = [...gcSidecar.teams].sort((a, b) => b.total - a.total);
+  grid.innerHTML = teams.map((t) => {
+    const mins = [];
+    for (let i = 0; i < gcSidecar.minutes.length; i++) {
+      const by = gcSidecar.minutes[i].byTeam[t.abbr] || 0;
+      let v = by;
+      if (!gc.includeEN) v = by - ((gcSidecar.minutes[i].byTeamEN && gcSidecar.minutes[i].byTeamEN[t.abbr]) || 0);
+      mins.push(v);
+    }
+    const periods = [t.p1, t.p2, t.p3];
+    const topIdx = periods.indexOf(Math.max(...periods));
+    const topLabel = ['1st', '2nd', '3rd'][topIdx];
+    const topCount = periods[topIdx];
+    const tot = gcTeamTotal(t);
+    const share = Math.round(100 * topCount / t.total);
+    return `<div class="gc-cell" data-team="${esc(t.abbr)}" data-top="${topLabel}" data-topn="${topCount}" data-total="${tot}" data-share="${share}">
+      <div class="gc-mini">${gcMiniSvg(mins, maxTeamMin, topIdx)}<span class="gc-abbr-fallback">${esc(t.abbr)}</span><img src="${esc(teamLogoUrl(t.abbr))}" alt="${esc(t.abbr)}" ${imgFallback}></div>
+      <div class="gc-nm">${esc(GC_NAMES[t.abbr] || t.abbr)}</div>
+      <div class="gc-st">${topCount} of ${tot} in the ${topLabel} · ${share}%</div></div>`;
+  }).join('');
+  grid.querySelectorAll('.gc-cell').forEach((el) => el.addEventListener('click', () => {
+    grid.querySelectorAll('.gc-cell').forEach((c) => c.classList.remove('sel'));
+    el.classList.add('sel');
+    const d = $('gcTeamDetail');
+    if (!d) return;
+    d.style.display = 'block';
+    d.innerHTML = `<b>${esc(GC_NAMES[el.dataset.team] || el.dataset.team)}</b> — ${el.dataset.topn} of their ${el.dataset.total} goals came in the ${el.dataset.top} period (${el.dataset.share}%). Tap another team to compare.`;
+  }));
+}
+function gcFillSeasonLine() {
+  const el = $('gcSeasonLine');
+  if (!el || !gcSidecar) return;
+  const total = gc.includeEN ? gcSidecar.goals : gcSidecar.goals - gcSidecar.emptyNetTotal;
+  const pts = gc.includeEN ? gcSidecar.periodTotals : gcSidecar.periodTotalsNoEN;
+  el.innerHTML = `<b>${total.toLocaleString()}</b> regulation goals this season — 1st ${pts.p1.toLocaleString()} · 2nd ${pts.p2.toLocaleString()} · 3rd ${pts.p3.toLocaleString()} · ${gcSidecar.games} games`;
+}
+function gcShowSeasonLine() {
+  gc.totalShown = true; gcFillSeasonLine();
+  const el = $('gcSeasonLine');
+  if (el) el.style.display = 'block';
+}
+function gcHideSeasonLine() {
+  gc.totalShown = false;
+  const el = $('gcSeasonLine');
+  if (el) el.style.display = 'none';
+}
+function gcToggleTeams() {
+  gc.teamsOpen = !gc.teamsOpen;
+  const wrap = $('gcTeamsWrap');
+  if (!wrap) return;
+  wrap.style.display = gc.teamsOpen ? 'block' : 'none';
+  if (gc.teamsOpen && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function gcWireLogo() {
+  const logo = $('gcLogo');
+  if (!logo) return;
+  let touchY = null, touchT = 0, suppressClick = false;
+  logo.addEventListener('touchstart', (ev) => { touchY = ev.touches[0].clientY; touchT = Date.now(); }, { passive: true });
+  logo.addEventListener('touchend', (ev) => {
+    if (touchY === null) return;
+    const dy = touchY - ev.changedTouches[0].clientY;
+    const dt = Date.now() - touchT;
+    touchY = null;
+    if (dy > 40) { gcShowSeasonLine(); suppressClick = true; setTimeout(() => { suppressClick = false; }, 350); }
+    else if (Math.abs(dy) < 10 && dt < 400) { gcToggleTeams(); suppressClick = true; setTimeout(() => { suppressClick = false; }, 350); }
+  }, { passive: true });
+  logo.addEventListener('click', () => { if (!suppressClick) gcToggleTeams(); });
+  const fb = $('gcLogoFallback');
+  if (fb) fb.addEventListener('click', () => gcToggleTeams());
+  const sl = $('gcSeasonLine');
+  if (sl) sl.addEventListener('click', () => gcHideSeasonLine());
+  const tb = $('gcTotalBtn');
+  if (tb) tb.addEventListener('click', () => { if (gc.totalShown) gcHideSeasonLine(); else gcShowSeasonLine(); });
+}
+function renderGoalClock() {
+  const el = $('goalClockBody');
+  if (!el) return;
+  if (gcState !== 'ok' || !gcSidecar) { el.innerHTML = ''; delete el.dataset.gcBuilt; return; }
+  if (el.dataset.gcBuilt) { gcRenderClock(); gcRenderGrid(); return; }
+  el.dataset.gcBuilt = '1';
+  el.innerHTML = `<div class="gc-wrap">
+    <p class="kicker">Goal clock</p>
+    <h3 class="gc-title">When they score</h3>
+    <p class="gc-sub">Every regulation goal this season, on the minute it was scored. One bar per minute, colored by the team that scored it.</p>
+    <div class="gc-controls"><button class="gc-toggle" id="gcEnToggle" type="button"><span class="gc-dot"></span><span id="gcEnToggleTxt">Empty-net goals included</span></button><span class="gc-meta" id="gcMeta"></span></div>
+    <div class="gc-stage" id="gcStage">
+      <svg id="gcClock" viewBox="0 0 640 640" width="640" height="640"></svg>
+      <img class="gc-logo" id="gcLogo" src="${GC_LEAGUE_LOGO}" alt="NHL logo" ${imgFallback}>
+      <span class="gc-logo-fallback" id="gcLogoFallback">NHL</span>
+      <div class="gc-tip" id="gcTip"></div>
+    </div>
+    <div class="gc-hint">Tap the NHL logo to open the teams · swipe up on it for the season total · <button id="gcTotalBtn" type="button">Season total</button></div>
+    <div class="gc-cards" id="gcCards"></div>
+    <div class="gc-seasonline" id="gcSeasonLine"></div>
+    <div class="gc-teams-wrap" id="gcTeamsWrap">
+      <div class="gc-gridhead"><h3>Every team</h3><p>Tap a team for its story — the gold arc marks its loudest period.</p></div>
+      <div class="gc-teamgrid" id="gcGrid"></div>
+      <div class="gc-team-detail" id="gcTeamDetail"></div>
+    </div>
+    <p class="gc-src">Data: NHL play-by-play, ${gcSidecar.games} games through ${gcDateLabel(gcSidecar.asOf)} · regulation goals only — overtime and shootouts excluded · ${gcSidecar.goals.toLocaleString()} regulation goals. Empty-net split from the NHL's situation codes, cross-checked against the official goal modifiers. The clock updates with the morning data build — it does not re-pull during the day.</p>
+  </div>`;
+  gcRenderClock();
+  gcRenderGrid();
+  gcWireLogo();
+  const tog = $('gcEnToggle');
+  if (tog) tog.addEventListener('click', () => {
+    gc.includeEN = !gc.includeEN;
+    tog.classList.toggle('off', !gc.includeEN);
+    const txt = $('gcEnToggleTxt');
+    if (txt) txt.textContent = gc.includeEN ? 'Empty-net goals included' : 'Empty-net goals excluded';
+    gcRenderClock();
+    gcRenderGrid();
+  });
+}
 /* ---------------- best book (nhl-bestbook sidecar) ----------------
    data/nhl-bestbook.json is built by data-builder/nhl-bestbook.py
    from the SmartPicks feed: the single best anytime-goalscorer price
@@ -5111,7 +5400,7 @@ async function refreshScores() {
    so a fresh session sees it expanded again. No burger icon: the sports
    switcher already owns ☰. View switching itself is untouched. */
 let shelfNavFirstVisit = true; // session only
-const SHELF_LABELS = { markets: 'Markets', leaders: 'Leaders', longshots: 'Longshots', parlay: 'Parlay', slate: 'Slate', goals: 'Live', board: 'Board', standouts: 'Standouts', types: 'Types', streaks: 'Streaks', lines: 'Lines', mvm: 'Model vs Market' };
+const SHELF_LABELS = { markets: 'Markets', leaders: 'Leaders', longshots: 'Longshots', parlay: 'Parlay', slate: 'Slate', goals: 'Live', board: 'Board', standouts: 'Standouts', types: 'Types', streaks: 'Streaks', lines: 'Line Swaps', mvm: 'Model vs Market' };
 function shelfSetExpanded(expanded) {
   const stack = $('shelfStack'), bar = $('shelfBar');
   if (!stack || !bar) return;
@@ -5161,7 +5450,7 @@ function setView(v) {
   if (v === 'playoffodds') renderPlayoffOdds();
   if (v === 'types') renderTypes();
   if (v === 'streaks') renderStreaks();
-  if (v === 'lines') renderLines();
+  if (v === 'lines') { renderLines(); renderGoalClock(); }
   if (v === 'mvm') renderMvm();
   if (v === 'standouts') renderStandouts();
   window.scrollTo(0, 0);
@@ -5444,6 +5733,7 @@ if (_dp) {
 loadTypes();
 loadStreaks();
 loadLines();
+loadGoalClock();
 loadBestBook();
 boot(false, _today);
 

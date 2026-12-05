@@ -117,6 +117,46 @@ img.hs { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; objec
 .fb-subpanel { border-top: 1px solid var(--border); }
 .fb-sub-item { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--border); color: var(--text); padding: .7rem .25rem; font-size: .98rem; font-weight: 600; cursor: pointer; font-family: inherit; }
 .fb-sub-item.on { color: #FF7A1A; box-shadow: inset 2px 0 0 #FF7A1A; padding-left: .6rem; }
+/* ---- Scoring Clock (goal-clock v4, NBA panel) ---- */
+.gc-panel { background: linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55)); border: 1px solid rgba(165,195,255,.22); border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.13); padding: 20px; margin-top: .6rem; }
+.gc-sub2 { color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.gc-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.gc-meta { color: var(--muted); font-size: .8rem; }
+.gc-clockstage { position: relative; display: flex; justify-content: center; margin-top: 8px; }
+.gc-clockstage svg { display: block; max-width: 100%; height: auto; }
+.gc-league-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 104px; height: 104px; object-fit: contain; cursor: pointer; z-index: 4; -webkit-tap-highlight-color: transparent; touch-action: none; }
+.gc-league-logo-fallback { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 3; font-size: 26px; font-weight: 800; color: #f5b942; letter-spacing: .06em; cursor: pointer; }
+.gc-tip { position: absolute; pointer-events: none; background: rgba(6,12,26,.96); border: 1px solid rgba(245,185,66,.65); border-radius: 10px; padding: 8px 11px; font-size: 13px; line-height: 1.45; display: none; z-index: 5; max-width: 250px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.gc-tip b { color: #f5b942; }
+.gc-hint { color: var(--muted); font-size: .8rem; margin-top: 10px; text-align: center; }
+.gc-hint button { background: none; border: none; color: #f5b942; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.gc-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 16px; }
+@media(max-width:760px){ .gc-cards { grid-template-columns: repeat(2,1fr); } }
+.gc-card { background: rgba(6,12,26,.45); border: 1px solid rgba(165,195,255,.18); border-radius: 14px; padding: 12px 13px; cursor: pointer; }
+.gc-card .n { font-size: 26px; font-weight: 800; color: #f5b942; line-height: 1.1; }
+.gc-card .l { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #cfe0f5; margin-top: 2px; }
+.gc-card .d { font-size: 12.5px; color: #a8bdd8; margin-top: 4px; line-height: 1.4; }
+.gc-seasonline { display: none; margin-top: 12px; text-align: center; font-size: 13px; color: #a8bdd8; }
+.gc-seasonline b { color: #f5b942; }
+.gc-teams-wrap { display: none; }
+.gc-gridhead { margin-top: 22px; }
+.gc-gridhead h3 { font-size: 19px; }
+.gc-gridhead p { color: #a8bdd8; font-size: 13.5px; margin-top: 2px; }
+.gc-teamgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 14px; }
+@media(max-width:760px){ .gc-teamgrid { grid-template-columns: repeat(3,1fr); } }
+.gc-cell { background: rgba(6,12,26,.40); border: 1px solid rgba(165,195,255,.16); border-radius: 14px; padding: 10px 6px 8px; text-align: center; cursor: pointer; position: relative; }
+.gc-cell.sel { border-color: #f5b942; box-shadow: 0 0 0 1px #f5b942; }
+.gc-cell .mini { position: relative; width: 108px; height: 108px; margin: 0 auto; }
+.gc-cell .mini svg { position: absolute; inset: 0; }
+.gc-cell .mini img { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 40px; height: 40px; object-fit: contain; z-index: 2; }
+.gc-cell .nm { font-size: 12.5px; font-weight: 800; margin-top: 6px; }
+.gc-cell .st { font-size: 11.5px; color: #a8bdd8; margin-top: 1px; }
+.gc-abbr-fallback { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 15px; font-weight: 800; color: #f5b942; z-index: 1; }
+.gc-team-detail { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: #e8f0fb; background: rgba(245,185,66,.10); border: 1px solid rgba(245,185,66,.45); border-radius: 12px; padding: 11px 14px; display: none; }
+.gc-team-detail b { color: #f5b942; }
+.gc-src { color: #7e93b0; font-size: 12px; margin-top: 16px; line-height: 1.5; }
+/* Standouts as a subsection of Top Picks */
+.tp-standouts { margin-top: 1.1rem; border-top: 1px solid var(--border); padding-top: .2rem; }
 .tp-filter-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: .55rem 0 .35rem; }
 .tp-filters .fb-mkt-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .tp-filters .fb-mkt-pills::-webkit-scrollbar { display: none; }
@@ -863,8 +903,8 @@ body.sport-glass .pc-overlay,body.sport-glass .gm-overlay{background:rgba(2,5,10
     </button>
     <div class="fb-menu-body open" id="fbMenuBody">
       <div class="fb-menu-row" id="fbMenuRow">
-        <button class="fb-menu-item" data-fbview="standouts" type="button">Standouts</button>
         <button class="fb-menu-item on" data-fbview="slate" type="button">Slate</button>
+        <button class="fb-menu-item" data-fbview="clock" type="button">Clock</button>
         <button class="fb-menu-item" data-fbview="markets" type="button" id="fbMarketsBtn">Markets <span class="fb-sub-chev">▾</span></button>
         <button class="fb-menu-item" data-fbview="toppicks" type="button">Top Picks</button>
         <button class="fb-menu-item" data-fbview="types" type="button">Player Types</button>
@@ -878,20 +918,33 @@ body.sport-glass .pc-overlay,body.sport-glass .gm-overlay{background:rgba(2,5,10
     </div>
   </div>
 
-  <section id="nba-view-standouts" class="view">
-    <div class="fb-slim-head"><h2>Standouts</h2><span class="right">Tonight · <span class="fb-slim-date"></span></span></div>
-    <p class="muted small" style="margin:.2rem 0 .6rem">Matchup spots for tonight's slate. Three layers, shown separately: the <b>type read</b> (how his shot-style group has done against this defense — a read, not a price), the <b>model</b> (our projection vs the fair line), and <b>pace</b>. <span class="so-stack" style="margin-left:0">STACKED</span> = the type read and the model lean the same way.</p>
-    <div class="so-toggle" id="nbaSoToggle">
-      <button type="button" data-soview="cat" class="active">By Category</button>
-      <button type="button" data-soview="game">By Game</button>
-    </div>
-    <div class="fb-mkt-pills" id="nbaSoCats"></div>
-    <div id="nbaSoBody"><p class="muted">Pricing tonight's slate…</p></div>
-  </section>
-
   <section id="nba-view-slate" class="view active">
     <div class="fb-slim-head"><h2>Slate</h2><span class="right">Tonight · <span class="fb-slim-date"></span></span></div>
     <div id="nbaSlateBody"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section id="nba-view-clock" class="view">
+    <div class="fb-slim-head"><h2>Scoring Clock</h2><span class="right">When the NBA scores</span></div>
+    <p class="muted small" style="margin:.2rem 0 .6rem">Every point this season, on the minute it was scored. One bar per minute, colored by the team that scored it.</p>
+    <div class="gc-panel">
+      <div class="gc-sub2">Regulation points only — no overtime</div>
+      <div class="gc-controls"><span class="gc-meta" id="nbaClockMeta">Loading the clock…</span></div>
+      <div class="gc-clockstage" id="nbaClockStage">
+        <svg id="nbaClockSvg" viewBox="0 0 640 640" width="640" height="640"></svg>
+        <img class="gc-league-logo" id="nbaClockLogo" src="https://a.espncdn.com/i/teamlogos/nba/500/nba.png" alt="NBA logo" onerror="this.style.display='none'">
+        <span class="gc-league-logo-fallback" id="nbaClockLogoFallback">NBA</span>
+        <div class="gc-tip" id="nbaClockTip"></div>
+      </div>
+      <div class="gc-hint">Tap the NBA logo to open the teams · swipe up on it for the season total · <button id="nbaClockTotalBtn" type="button">Season total</button></div>
+      <div class="gc-cards" id="nbaClockCards"></div>
+      <div class="gc-seasonline" id="nbaClockSeasonLine"></div>
+      <div class="gc-teams-wrap" id="nbaClockTeamsWrap">
+        <div class="gc-gridhead"><h3>Every team</h3><p>Tap a team for its story — the gold arc marks its loudest quarter.</p></div>
+        <div class="gc-teamgrid" id="nbaClockGrid"></div>
+        <div class="gc-team-detail" id="nbaClockTeamDetail"></div>
+      </div>
+      <div class="gc-src" id="nbaClockSrc"></div>
+    </div>
   </section>
 
   <section id="nba-view-markets" class="view">
@@ -946,6 +999,16 @@ body.sport-glass .pc-overlay,body.sport-glass .gm-overlay{background:rgba(2,5,10
       <div class="fb-mkt-pills" id="nbaTpTeamPills"></div>
     </div>
     <div class="tp-strip" id="nbaTpStripLab" style="margin-top:.6rem"><p class="muted">Pricing tonight's slate…</p></div>
+    <div class="tp-standouts" id="nbaTpStandouts">
+      <div class="fb-slim-head"><h2>Standouts</h2><span class="right">Tonight · <span class="fb-slim-date"></span></span></div>
+      <p class="muted small" style="margin:.2rem 0 .6rem">Matchup spots for tonight's slate. Three layers, shown separately: the <b>type read</b> (how his shot-style group has done against this defense — a read, not a price), the <b>model</b> (our projection vs the fair line), and <b>pace</b>. <span class="so-stack" style="margin-left:0">STACKED</span> = the type read and the model lean the same way.</p>
+      <div class="so-toggle" id="nbaSoToggle">
+        <button type="button" data-soview="cat" class="active">By Category</button>
+        <button type="button" data-soview="game">By Game</button>
+      </div>
+      <div class="fb-mkt-pills" id="nbaSoCats"></div>
+      <div id="nbaSoBody"><p class="muted">Pricing tonight's slate…</p></div>
+    </div>
   </section>
 
   <section id="nba-view-types" class="view">
@@ -4183,11 +4246,11 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
   }
 
   /* ================= Fast Break views (collapsible menu) ================= */
-  const FB_VIEW_NAMES = { standouts: 'Standouts', slate: 'Slate', markets: 'Markets', mvm: 'Model vs Market', toppicks: 'Top Picks', types: 'Player Types', paint: 'In the Paint', parlay: 'Parlay builder' };
+  const FB_VIEW_NAMES = { slate: 'Slate', clock: 'Clock', markets: 'Markets', mvm: 'Model vs Market', toppicks: 'Top Picks', types: 'Player Types', paint: 'In the Paint', parlay: 'Parlay builder' };
   let fbView = 'slate';
   function setFbView(v) {
     fbView = v;
-    ['standouts', 'slate', 'markets', 'mvm', 'toppicks', 'types', 'paint', 'parlay'].forEach((x) => {
+    ['slate', 'clock', 'markets', 'mvm', 'toppicks', 'types', 'paint', 'parlay'].forEach((x) => {
       const el = $('nba-view-' + x);
       if (el) el.classList.toggle('active', x === v);
     });
@@ -4199,8 +4262,8 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
     if (v === 'markets') window.loadMarkets();
     if (v === 'mvm') { loadBestBook(); renderMvm(); }
     if (v === 'slate') { loadRatings().then(() => renderSlate()); window.loadMarkets(); }
-    if (v === 'standouts') { renderStandouts(); window.loadMarkets(); }
-    if (v === 'toppicks') { renderTopPicks(); window.loadMarkets(); }
+    if (v === 'clock') { gcInitClock(); }
+    if (v === 'toppicks') { renderTopPicks(); renderStandouts(); window.loadMarkets(); }
     if (v === 'types') renderTypes();
     if (v === 'paint') renderPaint();
     if (v === 'parlay') { renderParlay(); window.loadMarkets(); }
@@ -4230,6 +4293,200 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
   document.querySelectorAll('.fb-sub-item').forEach((it) =>
     it.addEventListener('click', () => setFbView(it.dataset.fbsub)));
   window.fbOnLabOpen = function() { setFbView(fbView); };
+
+  /* ================= Scoring Clock (goal-clock v4, NBA panel) =================
+     Data: data/nba-goal-clock.json — ESPN play-by-play, regulation points
+     only, through Dec 4, 2026. Loads lazily on first tab open; fails soft.
+     Logic mirrors the v4 mock (renderClock/renderGrid/miniClockSvg/wireLogo):
+     tap the league logo opens the team grid, swipe up shows the season total
+     as small text under the stat cards — no pill, no count-up. */
+  const GC_COLORS = {"ATL":"#E03A3E","BKN":"#8a9bb0","BOS":"#007A33","CHA":"#1D1160","CHI":"#CE1141","CLE":"#860038","DAL":"#00538C","DEN":"#0E2240","DET":"#C8102E","GSW":"#1D428A","HOU":"#CE1141","IND":"#002D62","LAC":"#C8102E","LAL":"#552583","MEM":"#5D76A9","MIA":"#98002E","MIL":"#00471B","MIN":"#0C2340","NOP":"#0C2340","NYK":"#006BB6","OKC":"#007AC1","ORL":"#0077C0","PHI":"#006BB6","PHX":"#1D1160","POR":"#E03A3E","SAC":"#5A2D81","SAS":"#C4CED4","TOR":"#CE1141","UTA":"#002B5C","WAS":"#002B5C"};
+  const GC_NAMES = {"ATL":"Atlanta Hawks","BKN":"Brooklyn Nets","BOS":"Boston Celtics","CHA":"Charlotte Hornets","CHI":"Chicago Bulls","CLE":"Cleveland Cavaliers","DAL":"Dallas Mavericks","DEN":"Denver Nuggets","DET":"Detroit Pistons","GSW":"Golden State Warriors","HOU":"Houston Rockets","IND":"Indiana Pacers","LAC":"LA Clippers","LAL":"Los Angeles Lakers","MEM":"Memphis Grizzlies","MIA":"Miami Heat","MIL":"Milwaukee Bucks","MIN":"Minnesota Timberwolves","NOP":"New Orleans Pelicans","NYK":"New York Knicks","OKC":"Oklahoma City Thunder","ORL":"Orlando Magic","PHI":"Philadelphia 76ers","PHX":"Phoenix Suns","POR":"Portland Trail Blazers","SAC":"Sacramento Kings","SAS":"San Antonio Spurs","TOR":"Toronto Raptors","UTA":"Utah Jazz","WAS":"Washington Wizards"};
+  // Clock data uses site abbrs (GSW/NYK/NOP/SAS/UTA); logoUrl wants the ESPN
+  // slug (gs/ny/no/sa/utah) — LOGO_SLUG already maps those ESPN abbrs.
+  const GC_ESPN = { GSW: 'GS', NYK: 'NY', NOP: 'NO', SAS: 'SA', UTA: 'UTAH' };
+  const gcLogoUrl = (abbr) => logoUrl(GC_ESPN[abbr] || abbr);
+  const GC_CX = 320, GC_CY = 320, GC_R0 = 148, GC_MAXLEN = 138;
+  let gcData = null, gcLoaded = false, gcLoading = false, gcWired = false;
+  const gcState = { selMinute: 48, teamsOpen: false, totalShown: false };
+  const gcOrd = (n) => { if (n % 100 >= 11 && n % 100 <= 13) return n + 'th'; return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); };
+  const gcPeriodOf = (minute) => gcData.periods[Math.floor((minute - 1) / gcData.periodLen)];
+  const gcAsOfLabel = () => {
+    const p = String((gcData && gcData.asOf) || '').split('-');
+    if (p.length !== 3) return '';
+    const mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] || '';
+    return mo + ' ' + (+p[2]) + ', ' + p[0];
+  };
+  function gcWedgePath(cx, cy, r0, r1, a0, a1) {
+    const p = (a) => [cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)];
+    const q = (a) => [cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)];
+    const large = (a1 - a0) > Math.PI ? 1 : 0;
+    const [x1, y1] = p(a0), [x2, y2] = p(a1), [x3, y3] = q(a1), [x4, y4] = q(a0);
+    return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + r1 + ' ' + r1 + ' 0 ' + large + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + x3.toFixed(1) + ' ' + y3.toFixed(1) + ' A ' + r0 + ' ' + r0 + ' 0 ' + large + ' 0 ' + x4.toFixed(1) + ' ' + y4.toFixed(1) + ' Z';
+  }
+  function gcRenderClock() {
+    if (!gcData) return;
+    const svg = $('nbaClockSvg');
+    if (!svg) return;
+    const nMin = gcData.minutes.length, dpm = 360 / nMin;
+    const maxTotal = Math.max(...gcData.minutes.map((m) => m.total));
+    const scale = (n) => n <= 0 ? 0 : 6 + (n / maxTotal) * (GC_MAXLEN - 6);
+    let s = '<circle cx="' + GC_CX + '" cy="' + GC_CY + '" r="' + (GC_R0 - 8) + '" fill="rgba(6,12,26,.55)" stroke="rgba(165,195,255,.25)"/>';
+    for (let p = 1; p < gcData.periods.length; p++) {
+      const r = (-90 + p * gcData.periodLen * dpm) * Math.PI / 180;
+      s += '<line x1="' + (GC_CX + (GC_R0 - 8) * Math.cos(r)) + '" y1="' + (GC_CY + (GC_R0 - 8) * Math.sin(r)) + '" x2="' + (GC_CX + (GC_R0 + GC_MAXLEN + 8) * Math.cos(r)) + '" y2="' + (GC_CY + (GC_R0 + GC_MAXLEN + 8) * Math.sin(r)) + '" stroke="rgba(165,195,255,.28)" stroke-width="1.5"/>';
+    }
+    for (let i = 0; i < nMin; i++) {
+      const a0 = (-90 + i * dpm + 0.7) * Math.PI / 180, a1 = (-90 + (i + 1) * dpm - 0.7) * Math.PI / 180;
+      const teams = Object.entries(gcData.minutes[i].byTeam).filter((e) => e[1] > 0).sort((a, b) => b[1] - a[1]);
+      const tot = gcData.minutes[i].total;
+      const sum = teams.reduce((a, b) => a + b[1], 0) || 1;
+      let r = GC_R0;
+      for (const [t, n] of teams) {
+        const len = scale(tot) * (n / sum);
+        const r1 = r + len;
+        s += '<path d="' + gcWedgePath(GC_CX, GC_CY, r, r1, a0, a1) + '" fill="' + (GC_COLORS[t] || '#8a9bb0') + '" data-min="' + (i + 1) + '" opacity="0.92"/>';
+        r = r1;
+      }
+      if (i + 1 === gcState.selMinute) {
+        s += '<path d="' + gcWedgePath(GC_CX, GC_CY, GC_R0 - 3, GC_R0 + scale(tot) + 3, a0, a1) + '" fill="none" stroke="#f5b942" stroke-width="2.5" data-min="' + (i + 1) + '"/>';
+      }
+      s += '<path d="' + gcWedgePath(GC_CX, GC_CY, GC_R0, GC_R0 + GC_MAXLEN + 6, a0, a1) + '" fill="transparent" data-min="' + (i + 1) + '" class="hit"/>';
+    }
+    gcData.periods.forEach((lab, p) => {
+      const r = (-90 + (p + 0.5) * gcData.periodLen * dpm) * Math.PI / 180;
+      s += '<text x="' + (GC_CX + 108 * Math.cos(r)) + '" y="' + (GC_CY + 108 * Math.sin(r)) + '" fill="#cfe0f5" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle">' + lab + '</text>';
+    });
+    const ha = (-90 + (gcState.selMinute - 0.5) * dpm) * Math.PI / 180;
+    s += '<line x1="' + GC_CX + '" y1="' + GC_CY + '" x2="' + (GC_CX + 96 * Math.cos(ha)) + '" y2="' + (GC_CY + 96 * Math.sin(ha)) + '" stroke="#f5b942" stroke-width="3" stroke-linecap="round"/>';
+    svg.innerHTML = s;
+    const meta = $('nbaClockMeta');
+    if (meta) meta.textContent = gcData.games + ' games · ' + gcData.totalPoints.toLocaleString() + ' regulation points · through ' + gcAsOfLabel();
+    const cardsEl = $('nbaClockCards');
+    if (cardsEl) {
+      cardsEl.innerHTML = (gcData.cards || []).map((c) =>
+        '<div class="gc-card" data-min="' + c.minute + '"><div class="n">' + esc(c.n) + '</div><div class="l">' + esc(c.l) + '</div><div class="d">' + esc(c.d) + '</div></div>').join('');
+      cardsEl.querySelectorAll('.gc-card').forEach((el) => el.addEventListener('click', () => { gcState.selMinute = +el.dataset.min; gcRenderClock(); }));
+    }
+    const src = $('nbaClockSrc');
+    if (src) src.textContent = gcData.src || '';
+    svg.querySelectorAll('.hit').forEach((el) => {
+      el.addEventListener('mousemove', (ev) => gcShowTip(ev, +el.dataset.min));
+      el.addEventListener('mouseleave', () => { const t = $('nbaClockTip'); if (t) t.style.display = 'none'; });
+      el.addEventListener('click', () => { gcState.selMinute = +el.dataset.min; gcRenderClock(); });
+    });
+    if (gcState.totalShown) gcFillSeasonLine();
+  }
+  function gcShowTip(ev, minute) {
+    if (!gcData) return;
+    const i = minute - 1;
+    const tot = gcData.minutes[i].total;
+    const teams = Object.entries(gcData.minutes[i].byTeam).filter((e) => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const per = gcPeriodOf(minute);
+    const tip = $('nbaClockTip');
+    if (!tip) return;
+    tip.innerHTML = '<b>Minute ' + minute + ' · ' + per + ' period</b><br>' + tot + ' point' + (tot === 1 ? '' : 's') +
+      (teams.length ? '<br>' + teams.map(([t, n]) => esc(GC_NAMES[t] || t) + ': ' + n).join('<br>') : '');
+    const stage = $('nbaClockStage').getBoundingClientRect();
+    tip.style.display = 'block';
+    tip.style.left = Math.min(ev.clientX - stage.left + 12, stage.width - 260) + 'px';
+    tip.style.top = (ev.clientY - stage.top - 10) + 'px';
+  }
+  function gcRenderGrid() {
+    if (!gcData) return;
+    const grid = $('nbaClockGrid');
+    if (!grid) return;
+    const maxTeamMin = Math.max(...gcData.minutes.flatMap((m) => Object.values(m.byTeam)));
+    grid.innerHTML = gcData.teams.map((t) => {
+      const mins = gcData.minutes.map((m) => m.byTeam[t.abbr] || 0);
+      const topIdx = t.periods.indexOf(Math.max(...t.periods));
+      const topLabel = gcData.periods[topIdx];
+      const topCount = t.periods[topIdx];
+      const share = Math.round(100 * topCount / t.total);
+      return '<div class="gc-cell" data-team="' + t.abbr + '" data-top="' + topLabel + '" data-topn="' + topCount + '" data-total="' + t.total + '" data-share="' + share + '">' +
+        '<div class="mini">' + gcMiniClockSvg(mins, maxTeamMin, topIdx) + '<span class="gc-abbr-fallback">' + t.abbr + '</span><img src="' + gcLogoUrl(t.abbr) + '" alt="' + t.abbr + '" loading="lazy" onerror="this.style.display=\'none\'"></div>' +
+        '<div class="nm">' + esc(GC_NAMES[t.abbr] || t.abbr) + '</div>' +
+        '<div class="st">' + topCount + ' of ' + t.total + ' in the ' + topLabel + ' · ' + share + '%</div></div>';
+    }).join('');
+    grid.querySelectorAll('.gc-cell').forEach((el) => el.addEventListener('click', () => {
+      grid.querySelectorAll('.gc-cell').forEach((c) => c.classList.remove('sel'));
+      el.classList.add('sel');
+      const d = $('nbaClockTeamDetail');
+      if (!d) return;
+      d.style.display = 'block';
+      d.innerHTML = '<b>' + esc(GC_NAMES[el.dataset.team] || el.dataset.team) + '</b> — ' + el.dataset.topn + ' of their ' + el.dataset.total + ' points came in the ' + el.dataset.top + ' period (' + el.dataset.share + '%). Tap another team to compare.';
+    }));
+  }
+  function gcMiniClockSvg(mins, maxTeamMin, topPeriod) {
+    const cx = 54, cy = 54, r0 = 30, maxLen = 20;
+    const nMin = gcData.minutes.length, dpm = 360 / nMin;
+    let s = '<svg viewBox="0 0 108 108" width="108" height="108">';
+    const a0 = (-90 + topPeriod * gcData.periodLen * dpm) * Math.PI / 180, a1 = (-90 + (topPeriod + 1) * gcData.periodLen * dpm) * Math.PI / 180;
+    s += '<path d="' + gcWedgePath(cx, cy, r0 - 5, r0 + maxLen + 5, a0, a1) + '" fill="rgba(245,185,66,.16)"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r0 - 4) + '" fill="rgba(6,12,26,.5)" stroke="rgba(165,195,255,.25)"/>';
+    const scale = (n) => n <= 0 ? 0 : 2.5 + (n / Math.max(1, maxTeamMin)) * (maxLen - 2.5);
+    for (let i = 0; i < nMin; i++) {
+      const n = mins[i];
+      if (!n) continue;
+      const b0 = (-90 + i * dpm + 0.9) * Math.PI / 180, b1 = (-90 + (i + 1) * dpm - 0.9) * Math.PI / 180;
+      s += '<path d="' + gcWedgePath(cx, cy, r0, r0 + scale(n), b0, b1) + '" fill="#a8bdd8" opacity="0.85"/>';
+    }
+    return s + '</svg>';
+  }
+  /* Season total: small text under the stat cards, no pill, no count-up. */
+  function gcFillSeasonLine() {
+    if (!gcData) return;
+    const parts = gcData.periods.map((p, i) => p + ' ' + gcData.periodTotals[i].toLocaleString()).join(' · ');
+    const el = $('nbaClockSeasonLine');
+    if (el) el.innerHTML = '<b>' + gcData.totalPoints.toLocaleString() + '</b> regulation points this season — ' + parts + ' · ' + gcData.games + ' games';
+  }
+  function gcShowSeasonLine() { gcState.totalShown = true; gcFillSeasonLine(); const el = $('nbaClockSeasonLine'); if (el) el.style.display = 'block'; }
+  function gcHideSeasonLine() { gcState.totalShown = false; const el = $('nbaClockSeasonLine'); if (el) el.style.display = 'none'; }
+  function gcToggleTeams() {
+    gcState.teamsOpen = !gcState.teamsOpen;
+    const w = $('nbaClockTeamsWrap');
+    if (!w) return;
+    w.style.display = gcState.teamsOpen ? 'block' : 'none';
+    if (gcState.teamsOpen) w.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function gcWireLogo() {
+    const logo = $('nbaClockLogo');
+    if (!logo) return;
+    let touchY = null, touchT = 0, suppressClick = false;
+    logo.addEventListener('touchstart', (ev) => { touchY = ev.touches[0].clientY; touchT = Date.now(); }, { passive: true });
+    logo.addEventListener('touchend', (ev) => {
+      if (touchY === null) return;
+      const dy = touchY - ev.changedTouches[0].clientY;
+      const dt = Date.now() - touchT;
+      touchY = null;
+      if (dy > 40) { gcShowSeasonLine(); suppressClick = true; setTimeout(() => { suppressClick = false; }, 350); }
+      else if (Math.abs(dy) < 10 && dt < 400) { gcToggleTeams(); suppressClick = true; setTimeout(() => { suppressClick = false; }, 350); }
+    }, { passive: true });
+    logo.addEventListener('click', () => { if (!suppressClick) gcToggleTeams(); });
+    const fb = $('nbaClockLogoFallback');
+    if (fb) fb.addEventListener('click', () => gcToggleTeams());
+    const sl = $('nbaClockSeasonLine');
+    if (sl) sl.addEventListener('click', () => gcHideSeasonLine());
+    const tb = $('nbaClockTotalBtn');
+    if (tb) tb.addEventListener('click', () => { if (gcState.totalShown) gcHideSeasonLine(); else gcShowSeasonLine(); });
+  }
+  async function gcInitClock() {
+    if (gcLoaded) { gcRenderClock(); gcRenderGrid(); return; }
+    if (gcLoading) return;
+    gcLoading = true;
+    try {
+      const d = await getJSON('data/nba-goal-clock.json');
+      if (!d || !d.minutes || !d.teams) throw new Error('bad clock data');
+      gcData = d;
+      gcState.selMinute = (d.cards && d.cards[0] && d.cards[0].minute) || 48;
+      gcLoaded = true;
+      gcRenderClock(); gcRenderGrid();
+      if (!gcWired) { gcWired = true; gcWireLogo(); }
+    } catch (e) {
+      const m = $('nbaClockMeta');
+      if (m) m.textContent = 'Clock data is unavailable right now — check back later.';
+    } finally { gcLoading = false; }
+  }
 
   // ---- Player Overview (bottom of Home) ----
   // Live ESPN route: site API teams + rosters, core API athlete / statisticslog /

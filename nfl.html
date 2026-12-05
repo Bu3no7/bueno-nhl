@@ -1535,6 +1535,40 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".bk-pill .bk-price{color:#e8b64c;font-variant-numeric:tabular-nums}"
   + ".bk-pill.best{background:#e8b64c;border-color:#e8b64c;color:#062a30}"
   + ".bk-pill.best .bk-price{color:#062a30}"
+  + ".gc-wrap{max-width:420px;margin:0 auto}"
+  + ".gc-stage{position:relative;width:100%;max-width:340px;margin:6px auto 2px;aspect-ratio:1/1}"
+  + ".gc-stage svg{width:100%;height:100%;display:block}"
+  + ".gc-league-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;height:auto;cursor:pointer}"
+  + ".gc-league-fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;display:none;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#eef3f9;cursor:pointer}"
+  + ".gc-tip{position:fixed;z-index:70;pointer-events:none;background:rgba(6,12,26,.95);border:1px solid rgba(232,182,76,.6);border-radius:9px;padding:6px 9px;font-size:.72rem;font-weight:700;color:#eef3f9;display:none;max-width:220px}"
+  + ".gc-hint{font-size:.68rem;color:#8b96ab;text-align:center;margin:4px 0 2px}"
+  + ".gc-meta{font-size:.72rem;font-weight:700;color:#9db1d8;text-align:center;margin:2px 0 8px}"
+  + ".gc-min-detail{font-size:.78rem;font-weight:800;color:#e8b64c;text-align:center;margin:0 0 8px;min-height:1.1em}"
+  + ".gc-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}"
+  + ".gc-card{background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(165,195,255,.22);border-radius:13px;padding:10px 8px;cursor:pointer;text-align:left;font-family:inherit}"
+  + ".gc-card b{display:block;font-size:1.25rem;font-weight:900;color:#e8b64c}"
+  + ".gc-card span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;color:#eef3f9;margin-top:2px}"
+  + ".gc-card i{display:block;font-style:normal;font-size:.62rem;color:#8b96ab;margin-top:3px;line-height:1.35}"
+  + ".gc-seasonline{font-size:.78rem;color:#dbe7fa;text-align:center;margin:10px 0 2px}"
+  + ".gc-total-btn{display:block;margin:8px auto 0;font:inherit;font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#e8b64c;background:none;border:1px solid rgba(232,182,76,.55);border-radius:999px;padding:.45rem 1rem;cursor:pointer}"
+  + ".gc-teams-wrap{margin-top:12px}"
+  + ".gc-teams-head{font-size:.72rem;font-weight:900;letter-spacing:.1em;color:#8b96ab;margin-bottom:8px;text-align:center}"
+  + ".gc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}"
+  + ".gc-cell{background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(165,195,255,.22);border-radius:12px;padding:7px 2px 6px;cursor:pointer;font-family:inherit;text-align:center}"
+  + ".gc-cell.on{border-color:rgba(232,182,76,.65)}"
+  + ".gc-mini-wrap{position:relative;display:block;width:64px;height:64px;margin:0 auto}"
+  + ".gc-mini-svg{width:100%;height:100%;display:block}"
+  + ".gc-mini-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;object-fit:contain}"
+  + ".gc-mini-fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.6rem;font-weight:900;color:#eef3f9}"
+  + ".gc-cell b{display:block;font-size:.68rem;font-weight:800;color:#eef3f9;margin-top:3px}"
+  + ".gc-cell span{display:block;font-size:.6rem;color:#8b96ab;font-weight:700}"
+  + ".gc-team-detail{margin-top:10px;background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(232,182,76,.55);border-radius:14px;padding:12px;text-align:center}"
+  + ".gc-team-detail b{font-size:.95rem;color:#eef3f9}"
+  + ".gc-team-detail .gc-mini-wrap{width:110px;height:110px;margin:6px auto}"
+  + ".gc-team-detail .gc-mini-logo{width:44px;height:44px}"
+  + ".gc-team-detail p{font-size:.72rem;color:#9db1d8;margin:6px 0 0;line-height:1.5}"
+  + ".gc-qlab{fill:#8b96ab;font-size:20px;font-weight:800;text-anchor:middle;dominant-baseline:middle}"
+  + ".gc-wedge{cursor:pointer}";
   + ".bk-best-tag{font-size:.58rem;font-weight:900;letter-spacing:.06em}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 })();
@@ -1604,20 +1638,24 @@ function renderParlay(){
    the top of the Playbook — MARKETS (the boards + parlay, as before),
    SLATE (the week's games + the On Bye card), STANDINGS (the division
    tables + the playoff tree). ---------- */
-var PB_TAB = "markets";
+/* Slate is the first Playbook section (Dec 4, Alex) — the Playbook
+   lands on Slate, then Clock, then Markets. */
+var PB_TAB = "slate";
 /* Fast Break menu (Nov 15, Basketball pattern): one menu at the top of
-   the Playbook switches SECTIONS — Markets (the stat boards), Slate,
-   Standings, Player Types, Standouts, Model vs Market, Parlay Builder.
-   The tab/mode machinery underneath is unchanged; the menu derives its
-   state from PB_TAB + PB_MODE and routes through the same setters, so
-   search results and deep links keep landing in the right section. */
+   the Playbook switches SECTIONS — Slate, Clock, Markets (the stat
+   boards), Top Picks (with Standouts inside), Standings, Player Types,
+   Model vs Market, Parlay Builder. The tab/mode machinery underneath
+   is unchanged; the menu derives its state from PB_TAB + PB_MODE and
+   routes through the same setters, so search results and deep links
+   keep landing in the right section. */
 var PB_SEC = "markets";
 var PB_LAST_STAT = "td";
-var PB_SEC_LABELS = { markets: "Markets", toppicks: "Top Picks", slate: "Slate", standings: "Standings", types: "Player Types", standouts: "Standouts", mvm: "Model vs Market", parlay: "Parlay Builder" };
+var PB_SEC_LABELS = { markets: "Markets", toppicks: "Top Picks", slate: "Slate", clock: "Clock", standings: "Standings", types: "Player Types", mvm: "Model vs Market", parlay: "Parlay Builder" };
 function pbSectionNow(){
   if(PB_TAB === "slate") return "slate";
+  if(PB_TAB === "clock") return "clock";
   if(PB_TAB === "standings") return "standings";
-  if(PB_MODE === "types" || PB_MODE === "standouts" || PB_MODE === "mvm" || PB_MODE === "parlay" || PB_MODE === "toppicks") return PB_MODE;
+  if(PB_MODE === "types" || PB_MODE === "mvm" || PB_MODE === "parlay" || PB_MODE === "toppicks") return PB_MODE;
   return "markets";
 }
 function syncPbMenu(){
@@ -1640,8 +1678,10 @@ function syncPbSubPanel(){
 }
 function setPbSection(sec){
   if(sec === "slate") setPbTab("slate");
+  else if(sec === "clock") setPbTab("clock");
   else if(sec === "standings") setPbTab("standings");
   else if(sec === "markets"){ setPbTab("markets"); setPlaybookMode(PB_LAST_STAT); }
+  else if(sec === "standouts"){ setPbTab("markets"); setPlaybookMode("toppicks"); } /* standouts now lives inside Top Picks */
   else { setPbTab("markets"); setPlaybookMode(sec); }
 }
 function pbMenuSet(open){
@@ -1664,10 +1704,12 @@ function setPbTab(tab){
     if(pp) pp.style.display = "none";
     var tp = $("pbTopPicks"); if(tp) tp.style.display = "none";
   }
-  var ps = $("pbSlate"), pt = $("pbStandings");
+  var ps = $("pbSlate"), pt = $("pbStandings"), pc = $("pbClock");
   if(ps) ps.style.display = tab === "slate" ? "" : "none";
   if(pt) pt.style.display = tab === "standings" ? "" : "none";
+  if(pc) pc.style.display = tab === "clock" ? "" : "none";
   if(tab === "standings") renderTree();
+  if(tab === "clock") gcRenderClockTab();
   syncPbMenu();
 }
 
@@ -1688,7 +1730,7 @@ function syncPosSelect(mode){
 }
 function applyPosFilter(key){
   if(!PB_POS) return;
-  var wrap = $("boardWrap"); if(!wrap) return;
+  var wrap = key === "standouts" ? $("tpStandouts") : $("boardWrap"); if(!wrap) return;
   var rows = wrap.querySelectorAll("tr[data-p]"); if(!rows.length) return;
   var visible = 0;
   rows.forEach(function(tr){
@@ -1719,7 +1761,6 @@ function setPlaybookMode(mode){
   if(pp) pp.style.display = mode === "parlay" ? "" : "none";
   if(mode === "parlay") renderParlay();
   else if(mode === "types") renderTypes();
-  else if(mode === "standouts") renderStandouts();
   else if(mode === "mvm") renderMvm();
   else if(mode === "toppicks") renderTopPicks();
   else renderBoard(mode);
@@ -1825,6 +1866,7 @@ function renderTopPicks(){
     var v = tpVal(pl, TP_MKT);
     return '<div class="tp-brow" data-p="' + pl.key + '"><span class="tp-rk">' + (i + 1) + '</span><div class="tp-who"><b>' + pl.name + '</b><span>' + pl.pos + " · " + pl.team + " · " + pl.game + '</span></div><div class="tp-num"><b>' + pct(v) + '</b><span>' + fmtOdds(v) + "</span></div></div>";
   }).join("") : '<div class="pl-empty">No picks for this filter</div>';
+  renderStandouts();
 }
 
 /* ---------- home Top Picks strip (Dec 2, Alex): ATD only, top 8 hero
@@ -2024,13 +2066,14 @@ function soRowHtml(r, tough){
     + '<div class="so-model">MODEL · ' + r.modelLine + "</div></td></tr>";
 }
 function renderStandouts(){
-  var wrap = $("boardWrap"), bn = $("boardNote"); if(!wrap || !B) return;
+  /* Standouts lives INSIDE Top Picks (Dec 4, Alex) — same data and
+     rendering, housed in #tpStandouts below the top-picks board. */
+  var wrap = $("tpStandouts"); if(!wrap || !B) return;
   var chips = '<div class="so-chips">' + SO_CATS.map(function(c){
     return '<button type="button" class="so-chip' + (SO_CAT === c[0] ? " on" : "") + '" data-soc="' + c[0] + '">' + c[1] + "</button>";
   }).join("") + "</div>";
   if(!TYPES){
-    wrap.innerHTML = chips + '<p class="pl-empty">Standouts need the types file — still loading, or it did not load.</p>';
-    if(bn) bn.textContent = "";
+    wrap.innerHTML = '<div class="tp-fl">Slate Standouts</div>' + chips + '<p class="pl-empty">Standouts need the types file — still loading, or it did not load.</p>';
     return;
   }
   var rows = [];
@@ -2046,12 +2089,13 @@ function renderStandouts(){
   var inStands2 = {}; stands.forEach(function(r){ inStands2[r.pl.key] = 1; });
   var tough = rows.filter(function(r){ return r.down && r.modelVal >= r.bar && !inStands2[r.pl.key]; })
     .sort(function(a, b){ return b.modelVal - a.modelVal; }).slice(0, 3);
-  var h = chips + '<h2 class="sec">BIGGEST STANDOUTS <span>read and model, shown separately — never blended</span></h2>'
+  var h = '<div class="tp-fl">Slate Standouts</div>' + chips
+    + "<p class=\"note\" style=\"margin:2px 2px 8px\">Two layers, never blended. READ: usage trend + red-zone role from the bundle, plus defense-vs-position from nflverse play-by-play — labeled context only, because defense-vs-position backtested NEUTRAL as a price input on this page and never moves a number. MODEL: the bundle's own prices. STACKED = the read and the model agree. Every row shows its sample (n); thin samples don't render.</p>"
+    + '<h2 class="sec">BIGGEST STANDOUTS <span>read and model, shown separately — never blended</span></h2>'
     + (stands.length ? '<table class="board">' + stands.map(function(r){ return soRowHtml(r, false); }).join("") + "</table>"
        : '<p class="pl-empty">No standout clears the read bar in this category this week.</p>');
   if(tough.length) h += '<h2 class="sec">TOUGH SPOTS <span>priced up, role fading</span></h2><table class="board">' + tough.map(function(r){ return soRowHtml(r, true); }).join("") + "</table>";
   wrap.innerHTML = h;
-  if(bn) bn.textContent = "Two layers, never blended. READ: usage trend + red-zone role from the bundle, plus defense-vs-position from nflverse play-by-play — labeled context only, because defense-vs-position backtested NEUTRAL as a price input on this page and never moves a number. MODEL: the bundle's own prices. STACKED = the read and the model agree. Every row shows its sample (n); thin samples don't render.";
   applyPosFilter("standouts");
 }
 
@@ -2305,6 +2349,198 @@ function renderTree(){
   wrap.innerHTML = h;
 }
 
+/* ---------- NFL scoring clock (Dec 4, Alex): the 60-minute points
+   clock lives in the Playbook as the Clock tab, second after Slate.
+   Data: data/nfl-goal-clock.json (180 games, Weeks 1–13 thru Dec 3,
+   8,222 regulation points — built by goal-clock-ref/
+   build_nfl_clock_data.py from nfl-points-2026-12-04.json; no
+   mid-slate re-pull). Tap the league shield for the 32-team grid;
+   swipe up on the shield (or the Season total button) for the season
+   total, shown as small text under the stat cards — no pill, no
+   count-up. Shield is the Wikimedia NFL logo embedded as a data URI;
+   ESPN's nfl.png fails to load from this VM, do not use it. ---------- */
+var NFLCLOCK = null;
+var GC_STATE = { selMinute: 30, teamsOpen: false, totalShown: false, teamSel: null };
+var GC_SHIELD = "data:image/svg+xml;base64,PHN2ZyB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6Y2M9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL25zIyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWw6c3BhY2U9InByZXNlcnZlIiBoZWlnaHQ9IjM3MC43MTU3NTA0MDQyMjE5IiB2aWV3Qm94PSIwIDAgMTc4LjUxNzA3IDI0NS45NDE0MSIgd2lkdGg9IjI2OS43NDg0NTI1Mjk5MDEzMyIgdmVyc2lvbj0iMS4xIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImEiIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtMTkgMGg1NzR2NzkyaC01NzR2LTc5MnoiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLjI1IDAgMCAtMS4yNSAtMjk0IDYxNykiPjxnIHN0eWxlPSIiIHRyYW5zZm9ybT0ibWF0cml4KC43MTYgMCAwIC43MTYgODcuMSAxMTIpIj48ZyBzdHlsZT0iIiBjbGlwLXBhdGg9InVybCgjYSkiIHRyYW5zZm9ybT0ibWF0cml4KC4zNDcgMCAwIC4zNDcgMjAwIDI1OCkiPjxwYXRoIGQ9Im01NzUgNzAxYy0yNC0xOC03Mi00Mi0xMzItMjctMTA2IDI2LTEzNiAxMTctMTM2IDExN3MtMzAuMi05MC45LTEzNi0xMTdjLTYwLjktMTUtMTA4IDkuMi0xMzMgMjYuOWgtMTl2LTQ5MGMwLTEzIDMtMzcgMjMuMS02MiAyNC45LTMwIDY2LjktNDkuMyAxMjUtNTcuNyA0Ny02LjcgODEtMjEuMyAxMDUtNDQuNiAxOC0xNy4xIDM1LTQ2LjcgMzUtNDYuN3MxNy41IDMwLjIgMzQuNiA0Ni43YzI0LjIgMjMuMyA1OC41IDM3LjggMTA1IDQ0LjYgNTguMiA4LjQxIDEwMCAyOCAxMjUgNTguMSAyMC4xIDI0LjQgMjMuMSA0OC45IDIzLjEgNjEuMnY0OTBoLTE5LjEiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJtNTc3IDY4MnMtNTcuNy00NC45LTEzOS0yNC42Yy05NC43IDIzLjctMTMyIDk0LjYtMTMyIDk0LjZzLTM2LjgtNzEtMTMyLTk0LjZjLTgwLTIwLTEzOCAyNS0xMzggMjV2LTQ3MWMwLjAwOTgtMTYgNi43LTg0IDEzNC0xMDIgNTAuMS03LjI1IDg3LjUtMjMuMyAxMTQtNDkuMiA5LjY4LTkuMjggMTctMTguNyAyMi42LTI3LjQgNS42MyA4LjY3IDEzIDE4LjEgMjIuNiAyNy40IDI2LjkgMjUuOSA2NC4zIDQyIDExNCA0OS4yIDEyNyAxOC4zIDEzMyA4Ni4zIDEzNCAxMDJ2NDcxIiBmaWxsPSIjMDEzMzY5Ii8+PHBhdGggZD0ibTMwNyA3OS43czM2LjggNDUuNCAxMzIgNjAuMWMxMTAgMTYuOSAxMDYgNjguMyAxMDYgNzAuOXYyNDdoLTQ3N3YtMjQ3YzAtMi42LTMuMjQtNTQgMTA2LTcwLjkgOTUuNi0xNC44IDEzMi02MC4xIDEzMi02MC4xIiBmaWxsPSIjZmZmIi8+PGcgZmlsbD0iI0Q1MEEwQSI+PHBhdGggZD0ibTE5NSAyNzctMC4wMTczIDExNy0xNC43IDguMjV2MzAuNGg2Ny4xdi0zMC40bC0xNC04LjI1di0yMzlsLTM1LjggMTAuNy01MS44IDE1My0wLjAxLTEwMSAxNi41LTEyLjZ2LTMxLjFsLTcxLjkgMTguM3YyNi41bDE2LjUgNi40NHYxNjlsLTE2LjkgOC4zNXYzMC40aDU0LjRsNTAuOC0xNTYiLz48cGF0aCBkPSJtMzE5IDE3MCAxNC40LTE3LjJ2LTMwLjRsLTcxLjMgMjYuNnYyNS44bDE1LjcgNi40NHYyMTNsLTE1LjYgNy45MXYzMC44aDEyNHYtNjEuOWgtMjcuMmwtOC4yNCAyNS40aC0zMS41di03MS42aDIzLjZsOS4zIDEzLjZoMTl2LTYzLjdoLTE5bC04Ljk1IDEyLjloLTI0di0xMTgiLz48cGF0aCBkPSJtMzk4IDE1OXYzMC40bDE3LjcgMTQuNXYxOTBsLTE1LjEgNy45MXYzMC44aDcxLjN2LTMwLjhsLTE0LTcuOTF2LTE3OWwzMC43IDguMjkgNS44OCA0Ni44aDI5LjN2LTc4LjJsLTEyNi0zMy42Ii8+PC9nPjxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im04MC41IDUwOC0yMS42IDE2LjJoMjYuNGw4LjcxIDI1IDguNzEtMjVoMjYuNGwtMjEuNi0xNi4zIDcuOTQtMjUuNC0yMS41IDE1LjEtMjEuNS0xNS4xIDcuOTQgMjUuNCIvPjxwYXRoIGQ9Im0xNzQgNTA4LTIxLjYgMTYuMmgyNi40bDguNzEgMjUgOC43MS0yNWgyNi40bC0yMS42LTE2LjMgNy45NC0yNS40LTIxLjUgMTUuMS0yMS41LTE1LjEgNy45NCAyNS40Ii8+PHBhdGggZD0ibTgwLjUgNTkyLTIxLjYgMTYuMmgyNi40bDguNzEgMjUgOC43MS0yNWgyNi40bC0yMS42LTE2LjMgNy45NC0yNS40LTIxLjUgMTUuMS0yMS41LTE1LjEgNy45NCAyNS40Ii8+PHBhdGggZD0ibTE3NCA1OTItMjEuNiAxNi4yaDI2LjRsOC43MSAyNSA4LjcxLTI1aDI2LjRsLTIxLjYtMTYuMyA3Ljk0LTI1LjQtMjEuNSAxNS4xLTIxLjUtMTUuMSA3Ljk0IDI1LjQiLz48cGF0aCBkPSJtNTQxIDQ4My0yMS41IDE1LjEtMjEuNS0xNS4xIDcuOTQgMjUuNC0yMS42IDE2LjNoMjYuNGw4LjcxIDI1IDguNzEtMjVoMjYuNGwtMjEuNi0xNi4zIDcuOTUtMjUuNCIvPjxwYXRoIGQ9Im00NDcgNDgzLTIxLjUgMTUuMS0yMS41LTE1LjEgNy45NCAyNS40LTIxLjYgMTYuM2gyNi40bDguNzEgMjUgOC43Mi0yNWgyNi40bC0yMS42LTE2LjMgNy45NS0yNS40Ii8+PHBhdGggZD0ibTU0MSA1NjctMjEuNSAxNS4xLTIxLjUtMTUuMSA3Ljk0IDI1LjQtMjEuNiAxNi4zaDI2LjRsOC43MSAyNSA4LjcxLTI1aDI2LjRsLTIxLjYtMTYuMyA3Ljk1LTI1LjQiLz48cGF0aCBkPSJtNDQ3IDU2Ny0yMS41IDE1LjEtMjEuNS0xNS4xIDcuOTQgMjUuNC0yMS42IDE2LjNoMjYuNGw4LjcxIDI1IDguNzItMjVoMjYuNGwtMjEuNi0xNi4zIDcuOTUtMjUuNCIvPjxwYXRoIGQ9Im0zMjcgNjExYy05LjYxIDcuOTItMjAuNCAxMy0zMS44IDE1LjUgMi43NyAyLjYyIDUuNjEgNC44NyA4LjEgNi45NSAxNC4zLTMuNDQgMjMuOS05Ljg1IDMwLjUtMTUuMy0yLjM0LTIuNC00LjYxLTQuNzQtNi43Ni03LjEzem0tMTMuOS0xNi43Yy05LjE2IDcuNjktMjAuMyAxMy40LTMyLjkgMTYgMS45MyAyLjQ5IDQuMTkgNS4xNCA2LjM2IDcuNiA5LjY0LTEuNzEgMjItNi43OSAzMi44LTE1LjctMi4yLTIuNjQtNC4yNi01LjMyLTYuMi03Ljg3em0tMTIuNS0xNy41Yy05Ljg4IDguMjMtMjEuNCAxMy4zLTMyLjcgMTUuNCAwIDAgMy40NyA1LjY2IDUuNDQgOC41OSAxMy44LTIuNzQgMjUtOS4yIDMyLjktMTUuOC0yLjAyLTIuODgtMy45My01LjY0LTUuNjQtOC4xOHptNjUuMyA4My42cy0xMS4yLTUuODMtMjYuOC0yMS4yYzMuNTItMS45OSA3LjQ4LTQuNzcgOS43NS02LjY2LTIuMzYtMi4wOS00Ljc3LTQuMzUtNy4wMS02LjQ3LTEwLjIgOC4zNy0yMC43IDEyLjYtMjguOSAxNC42IDIuNzIgMS45NSA1LjYxIDMuODcgOC40NiA1LjczIDQuNC0xLjEyIDguNjYtMi44NSA4LjY2LTIuODUgMTcuNiAxMy40IDMyLjkgMTkuMiAzMi45IDE5LjJzLTEuNzcgMC44NjYtNi40OCAwLjgwNGMtNjkuMy0wLjg5NS0xMzMtNTIuNi0xMjEtMTQxIDEuMjktOS4zOSA0Ljk0LTI2LjUgOS41OC0zNCAxLjU0IDE0LjcgNy4wOCA0Ny4zIDIzLjUgODIuMy01LjcxIDIuMDUtMTAuNCAyLjg5LTEwLjQgMi44OSAxLjY4IDMuNTIgNC4wMSA4LjAxIDQuMDEgOC4wMSAxMi4yLTIuMjkgMjIuOS03LjM4IDMyLjItMTQuOC0yLjIzLTMuNjEtMy43NC01Ljk2LTQuODEtNy44Mi0zLjI2IDIuNTctNi41NiA0Ljc4LTEwLjIgNi44LTE4LjUtMzIuMy0yNy02Mi44LTMwLjUtNzguNyAwLjE5Mi0wLjk4NCAyLjItMS40OSAzLjgyLTEuMjggNzUuOSA5LjgzIDExMSA0OC42IDEyMiA5MC41IDcuMTEgMjcuNSA0Ljc4IDU2LjMtNC43NCA3OS44LTAuNjY5IDEuNjUtMS45NyA0LjM5LTQuMTggNC4xOSIvPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4=";
+var GC_COLORS = {"ARI":"#97233F","ATL":"#A71930","BAL":"#241773","BUF":"#00338D","CAR":"#0085CA","CHI":"#C83803","CIN":"#FB4F14","CLE":"#311D00","DAL":"#003594","DEN":"#FB4F14","DET":"#0076B6","GB":"#FFB612","HOU":"#03202F","IND":"#002C5F","JAX":"#006778","KC":"#E31837","LAC":"#0080C6","LAR":"#003594","LV":"#A5ACAF","MIA":"#008E97","MIN":"#4F2683","NE":"#C60C30","NO":"#D3BC8E","NYG":"#0B2265","NYJ":"#125740","PHI":"#004C54","PIT":"#FFB612","SF":"#AA0000","SEA":"#002244","TB":"#D50A0A","TEN":"#0C2340","WSH":"#5A1414"};
+var GC_Q = ["#3b82f6", "#e8b64c", "#3adbe3", "#f97316"];
+function gcWedge(cx, cy, r0, r1, a0, a1){
+  var p = function(a, r){ return (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1); };
+  return "M" + p(a0, r1) + " L" + p(a0, r0) + " A" + r0 + " " + r0 + " 0 0 1 " + p(a1, r0) + " L" + p(a1, r1) + " A" + r1 + " " + r1 + " 0 0 0 " + p(a0, r1) + " Z";
+}
+function gcSvgEl(tag, attrs){
+  var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(var k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+function gcMinuteLeaders(m){
+  var arr = Object.keys(m.byTeam || {}).map(function(ab){ return [ab, m.byTeam[ab]]; }).sort(function(a, b){ return b[1] - a[1]; });
+  return arr.slice(0, 3);
+}
+function gcLogoImg(ab, cls){
+  return '<img class="' + cls + '" src="https://a.espncdn.com/i/teamlogos/nfl/500/' + logoFile(ab) + '.png" alt="" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f)f.style.display=\'flex\'">';
+}
+function gcMiniClockSvg(team){
+  var mins = NFLCLOCK.minutes, max = 0;
+  mins.forEach(function(m){ var v = (m.byTeam || {})[team.abbr] || 0; if(v > max) max = v; });
+  var cx = 60, cy = 60, r0 = 38, r1 = 58, gap = 0.01, out = "";
+  mins.forEach(function(m, i){
+    var v = (m.byTeam || {})[team.abbr] || 0;
+    if(!v) return;
+    var a0 = -Math.PI / 2 + (i / 60) * 2 * Math.PI + gap;
+    var a1 = -Math.PI / 2 + ((i + 1) / 60) * 2 * Math.PI - gap;
+    out += '<path d="' + gcWedge(cx, cy, r0, r1, a0, a1) + '" fill="' + GC_Q[Math.floor(i / 15)] + '" fill-opacity="' + (0.35 + 0.65 * (v / max)).toFixed(2) + '"/>';
+  });
+  return '<svg viewBox="0 0 120 120" class="gc-mini-svg">' + out + "</svg>";
+}
+function gcFillSeasonLine(){
+  var el = $("nflSeasonLine"); if(!el || !NFLCLOCK) return;
+  var p = NFLCLOCK.periodTotals;
+  el.textContent = NFLCLOCK.total.toLocaleString() + " regulation points this season — Q1 " + p[0].toLocaleString() + " · Q2 " + p[1].toLocaleString() + " · Q3 " + p[2].toLocaleString() + " · Q4 " + p[3].toLocaleString() + " · " + NFLCLOCK.games + " games";
+}
+function gcShowSeasonLine(){ GC_STATE.totalShown = true; var el = $("nflSeasonLine"); if(el) el.style.display = ""; }
+function gcHideSeasonLine(){ GC_STATE.totalShown = false; var el = $("nflSeasonLine"); if(el) el.style.display = "none"; }
+function gcRenderMinuteDetail(){
+  var el = $("nflMinuteDetail"); if(!el || !NFLCLOCK) return;
+  var i = (GC_STATE.selMinute || 30) - 1;
+  var m = NFLCLOCK.minutes[i]; if(!m) return;
+  var lead = gcMinuteLeaders(m).map(function(x){ return x[0] + " " + x[1]; }).join(" · ");
+  el.textContent = "MINUTE " + (i + 1) + " · " + m.total.toLocaleString() + " POINTS" + (lead ? " — " + lead : "");
+}
+function gcRenderClock(){
+  var svg = $("nflClock"); if(!svg || !NFLCLOCK) return;
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  var mins = NFLCLOCK.minutes, max = 0;
+  mins.forEach(function(m){ if(m.total > max) max = m.total; });
+  var cx = 320, cy = 320, r0 = 190, r1 = 300, gap = 0.006;
+  mins.forEach(function(m, i){
+    var a0 = -Math.PI / 2 + (i / 60) * 2 * Math.PI + gap;
+    var a1 = -Math.PI / 2 + ((i + 1) / 60) * 2 * Math.PI - gap;
+    var q = Math.floor(i / 15);
+    var op = 0.30 + 0.70 * (m.total / max);
+    var sel = GC_STATE.selMinute === i + 1;
+    var p = gcSvgEl("path", { "class": "gc-wedge" + (sel ? " sel" : ""), "data-minute": String(i + 1), d: gcWedge(cx, cy, r0, r1, a0, a1), fill: GC_Q[q], "fill-opacity": op.toFixed(2) });
+    if(sel){ p.setAttribute("stroke", "#e8b64c"); p.setAttribute("stroke-width", "3"); }
+    svg.appendChild(p);
+  });
+  ["Q1", "Q2", "Q3", "Q4"].forEach(function(q, i){
+    var a = -Math.PI / 2 + (i * 15 + 7.5) / 60 * 2 * Math.PI;
+    var t = gcSvgEl("text", { "class": "gc-qlab", x: (cx + 245 * Math.cos(a)).toFixed(0), y: (cy + 245 * Math.sin(a)).toFixed(0) });
+    t.textContent = q;
+    svg.appendChild(t);
+  });
+  var meta = $("nflMeta");
+  if(meta) meta.textContent = NFLCLOCK.games + " games · " + NFLCLOCK.total.toLocaleString() + " regulation points · through " + NFLCLOCK.through;
+  var cards = $("nflCards");
+  if(cards) cards.innerHTML = NFLCLOCK.cards.map(function(c){
+    return '<button type="button" class="gc-card" data-minute="' + (c.minute || "") + '"><b>' + c.n + "</b><span>" + c.l + "</span><i>" + c.d + "</i></button>";
+  }).join("");
+  gcFillSeasonLine();
+  gcRenderMinuteDetail();
+}
+function gcRenderGrid(){
+  var grid = $("nflGrid"); if(!grid || !NFLCLOCK) return;
+  if(!grid.dataset.built){
+    grid.dataset.built = "1";
+    grid.innerHTML = NFLCLOCK.teams.map(function(t){
+      return '<button type="button" class="gc-cell" data-team="' + t.abbr + '"><span class="gc-mini-wrap">' + gcMiniClockSvg(t) + gcLogoImg(t.abbr, "gc-mini-logo") + '<span class="gc-mini-fallback" style="display:none">' + t.abbr + "</span></span><b>" + t.abbr + "</b><span>" + t.total + " pts</span></button>";
+    }).join("");
+  }
+  if(GC_STATE.teamSel){
+    grid.querySelectorAll(".gc-cell").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-team") === GC_STATE.teamSel); });
+  }
+}
+function gcShowTeam(ab){
+  var t = null;
+  NFLCLOCK.teams.forEach(function(x){ if(x.abbr === ab) t = x; });
+  var det = $("nflTeamDetail"); if(!t || !det) return;
+  GC_STATE.teamSel = ab;
+  document.querySelectorAll("#nflGrid .gc-cell").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-team") === ab); });
+  det.style.display = "";
+  det.innerHTML = "<b>" + (TEAMNAME[ab] || ab) + " — " + t.total + " points</b>"
+    + '<span class="gc-mini-wrap">' + gcMiniClockSvg(t) + gcLogoImg(ab, "gc-mini-logo") + '<span class="gc-mini-fallback" style="display:none">' + ab + "</span></span>"
+    + "<p>Q1 " + t.periods[0] + " · Q2 " + t.periods[1] + " · Q3 " + t.periods[2] + " · Q4 " + t.periods[3] + "<br>Tap another team to compare.</p>";
+}
+function gcToggleTeams(){
+  GC_STATE.teamsOpen = !GC_STATE.teamsOpen;
+  var w = $("nflTeamsWrap"); if(!w) return;
+  w.style.display = GC_STATE.teamsOpen ? "" : "none";
+  if(GC_STATE.teamsOpen) gcRenderGrid();
+}
+function gcWireLogo(){
+  var logo = $("nflLogo"); if(!logo) return;
+  var startY = null, lastTouch = 0;
+  logo.addEventListener("touchstart", function(e){ startY = e.touches[0].clientY; }, { passive: true });
+  logo.addEventListener("touchend", function(e){
+    lastTouch = Date.now();
+    if(startY == null) return;
+    var dy = e.changedTouches[0].clientY - startY;
+    if(dy < -24) gcShowSeasonLine(); else gcToggleTeams();
+    startY = null;
+  });
+  logo.addEventListener("click", function(){
+    if(Date.now() - lastTouch < 500) return; /* tap already handled by touchend */
+    gcToggleTeams();
+  });
+  logo.addEventListener("error", function(){
+    logo.style.display = "none";
+    var fb = $("nflLogoFallback"); if(fb) fb.style.display = "flex";
+  });
+  var fb = $("nflLogoFallback");
+  if(fb) fb.addEventListener("click", function(){ gcToggleTeams(); });
+}
+function gcRenderClockTab(){
+  var pc = $("pbClock"); if(!pc) return;
+  if(!pc.dataset.built){
+    pc.dataset.built = "1";
+    pc.innerHTML = '<h2 class="sec">SCORING CLOCK <span>when the points land · 2026 regular season</span></h2>'
+      + '<div class="gc-wrap"><div class="gc-stage" id="nflStage">'
+      + '<svg id="nflClock" viewBox="0 0 640 640" role="img" aria-label="NFL scoring clock"></svg>'
+      + '<img class="gc-league-logo" id="nflLogo" src="' + GC_SHIELD + '" alt="NFL">'
+      + '<div class="gc-league-fallback" id="nflLogoFallback">NFL</div>'
+      + '<div class="gc-tip" id="nflTip"></div>'
+      + "</div>"
+      + '<div class="gc-hint">Tap the shield for all 32 teams · swipe up for the season total</div>'
+      + '<div class="gc-meta" id="nflMeta">Loading the clock…</div>'
+      + '<div class="gc-min-detail" id="nflMinuteDetail"></div>'
+      + '<div class="gc-cards" id="nflCards"></div>'
+      + '<div class="gc-seasonline" id="nflSeasonLine" style="display:none"></div>'
+      + '<div class="gc-teams-wrap" id="nflTeamsWrap" style="display:none"><div class="gc-teams-head">ALL 32 TEAMS — TAP ONE FOR ITS CLOCK</div><div class="gc-grid" id="nflGrid"></div><div class="gc-team-detail" id="nflTeamDetail" style="display:none"></div></div>'
+      + '<button class="gc-total-btn" id="nflTotalBtn" type="button">Season total</button></div>';
+    gcWireLogo();
+    var svg = $("nflClock");
+    svg.addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("path[data-minute]") : null;
+      if(t){ GC_STATE.selMinute = parseInt(t.getAttribute("data-minute"), 10); gcRenderClock(); }
+    });
+    svg.addEventListener("mousemove", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("path[data-minute]") : null;
+      var tip = $("nflTip");
+      if(!t || !tip){ if(tip) tip.style.display = "none"; return; }
+      var m = NFLCLOCK.minutes[parseInt(t.getAttribute("data-minute"), 10) - 1];
+      var lead = gcMinuteLeaders(m)[0];
+      tip.textContent = "Minute " + t.getAttribute("data-minute") + " · " + m.total + " pts" + (lead ? " · most: " + lead[0] + " (" + lead[1] + ")" : "");
+      tip.style.display = "block";
+      tip.style.left = (e.clientX + 12) + "px";
+      tip.style.top = (e.clientY + 12) + "px";
+    });
+    svg.addEventListener("mouseleave", function(){ var tip = $("nflTip"); if(tip) tip.style.display = "none"; });
+    $("nflCards").addEventListener("click", function(e){
+      var c = e.target && e.target.closest ? e.target.closest(".gc-card[data-minute]") : null;
+      if(c && c.getAttribute("data-minute")){ GC_STATE.selMinute = parseInt(c.getAttribute("data-minute"), 10); gcRenderClock(); }
+    });
+    $("nflGrid").addEventListener("click", function(e){
+      var cell = e.target && e.target.closest ? e.target.closest(".gc-cell[data-team]") : null;
+      if(cell) gcShowTeam(cell.getAttribute("data-team"));
+    });
+    $("nflTotalBtn").addEventListener("click", function(){
+      if(GC_STATE.totalShown) gcHideSeasonLine(); else gcShowSeasonLine();
+    });
+    $("nflSeasonLine").addEventListener("click", function(){ gcHideSeasonLine(); });
+  }
+  if(NFLCLOCK){ gcRenderClock(); if(GC_STATE.teamsOpen) gcRenderGrid(); }
+}
+
 /* ---------- boot: views, nav, overlays, sidecar loads ---------- */
 (function bootFeatures(){
   /* Playbook sub-pages: a tab bar (MARKETS / SLATE / STANDINGS), then
@@ -2318,13 +2554,13 @@ function renderTree(){
     var menu = document.createElement("div");
     menu.className = "fb-menu";
     menu.id = "pbMenu";
-    menu.innerHTML = '<button class="fb-menu-head" id="pbMenuHead" type="button" aria-expanded="true"><span>📋 The Playbook</span><span class="fb-menu-cur" id="pbMenuCur">Markets</span><span class="fb-menu-chev" id="pbMenuChev">▴</span></button><div class="fb-menu-body open" id="pbMenuBody"><div class="fb-menu-row" id="pbMenuRow">'
-      + '<button class="fb-menu-item on" data-pbsec="markets" type="button">Markets <span class="fb-sub">▾</span></button>'
+    menu.innerHTML = '<button class="fb-menu-head" id="pbMenuHead" type="button" aria-expanded="true"><span>📋 The Playbook</span><span class="fb-menu-cur" id="pbMenuCur">Slate</span><span class="fb-menu-chev" id="pbMenuChev">▴</span></button><div class="fb-menu-body open" id="pbMenuBody"><div class="fb-menu-row" id="pbMenuRow">'
+      + '<button class="fb-menu-item on" data-pbsec="slate" type="button">Slate</button>'
+      + '<button class="fb-menu-item" data-pbsec="clock" type="button">Clock</button>'
+      + '<button class="fb-menu-item" data-pbsec="markets" type="button">Markets <span class="fb-sub">▾</span></button>'
       + '<button class="fb-menu-item" data-pbsec="toppicks" type="button">Top Picks</button>'
-      + '<button class="fb-menu-item" data-pbsec="slate" type="button">Slate</button>'
       + '<button class="fb-menu-item" data-pbsec="standings" type="button">Standings</button>'
       + '<button class="fb-menu-item" data-pbsec="types" type="button">Player Types</button>'
-      + '<button class="fb-menu-item" data-pbsec="standouts" type="button">Standouts</button>'
       + '<button class="fb-menu-item" data-pbsec="parlay" type="button">Parlay Builder</button></div>'
       + '<div class="fb-subpanel" id="pbSubPanel" style="display:none">'
       + '<button class="fb-sub-item on" data-pbsub="markets" type="button">Markets<small>the boards</small></button>'
@@ -2360,13 +2596,15 @@ function renderTree(){
     boardSec.appendChild(pp);
     var tps = document.createElement("div");
     tps.id = "pbTopPicks"; tps.style.display = "none";
-    tps.innerHTML = '<h2 class="sec">TOP PICKS <span>this week\'s likeliest names · tap for the card</span></h2><button class="tp-msel" id="tpMsel" type="button" data-tpmsel="1">BUENO READS</button><div class="tp-mpanel" id="tpMpanel" style="display:none"></div><div class="tp-fl">Filter by game</div><div class="tp-game-car" id="tpGameCar"></div><div class="tp-fl">Filter by team — one at a time</div><div class="tp-team-vcar" id="tpTeamCar"></div><div class="tp-showing" id="tpShowing"></div><div class="tp-board" id="tpStrip"></div>';
+    tps.innerHTML = '<h2 class="sec">TOP PICKS <span>this week\'s likeliest names · tap for the card</span></h2><button class="tp-msel" id="tpMsel" type="button" data-tpmsel="1">BUENO READS</button><div class="tp-mpanel" id="tpMpanel" style="display:none"></div><div class="tp-fl">Filter by game</div><div class="tp-game-car" id="tpGameCar"></div><div class="tp-fl">Filter by team — one at a time</div><div class="tp-team-vcar" id="tpTeamCar"></div><div class="tp-showing" id="tpShowing"></div><div class="tp-board" id="tpStrip"></div><div id="tpStandouts"></div>';
     boardSec.appendChild(tps);
     var psl = document.createElement("div");
     psl.id = "pbSlate"; psl.style.display = "none";
     var pst = document.createElement("div");
     pst.id = "pbStandings"; pst.style.display = "none";
-    boardSec.appendChild(psl); boardSec.appendChild(pst);
+    var pcl = document.createElement("div");
+    pcl.id = "pbClock"; pcl.style.display = "none";
+    boardSec.appendChild(psl); boardSec.appendChild(pst); boardSec.appendChild(pcl);
   }
   /* Home Top Picks strip (Dec 2, Alex): back on the Football home page,
      ATD only — the quick glance. The full board with every market lives
@@ -2438,6 +2676,13 @@ function renderTree(){
     BESTBOOK = j;
     if(B && PB_TAB === "markets" && PB_MODE === "mvm") renderMvm();
   }).catch(function(){});
+  dataFetch("data/nfl-goal-clock.json").then(function(r){ return r.json(); }).then(function(j){
+    NFLCLOCK = j;
+    if(PB_TAB === "clock") gcRenderClockTab();
+  }).catch(function(){});
+  /* Slate is the default landing view (Dec 4, Alex): the Playbook
+     opens on Slate, not Markets. */
+  setPbTab("slate");
 })();
 
 /* ---------- wrap existing renders (same names, called everywhere) ---------- */
@@ -2456,7 +2701,7 @@ buildObjects = (function(orig){ return function(){
   SEARCH_ITEMS.push({ t: "Top Picks", s: "PLAYBOOK · TOP PICKS · FILTER BY GAME + TEAM", v: "view-board" });
   SEARCH_ITEMS.push({ t: "Playoff Picture", s: "PLAYBOOK · STANDINGS · PLAYOFF TREE", v: "view-board" });
   SEARCH_ITEMS.push({ t: "Player Types", s: "PLAYBOOK · TYPES · A–I ARCHETYPES", v: "view-board" });
-  SEARCH_ITEMS.push({ t: "Standouts", s: "PLAYBOOK · STANDOUTS · READS + MODEL", v: "view-board" });
+  SEARCH_ITEMS.push({ t: "Standouts", s: "PLAYBOOK · TOP PICKS · STANDOUTS", v: "view-board" });
   SEARCH_ITEMS.push({ t: "Model vs Market", s: "PLAYBOOK · MODEL VS MARKET · BEST BOOK", v: "view-board" });
   SEARCH_ITEMS.forEach(function(it){ if(it.s && it.s.indexOf("ON BYE") === 0) it.v = "view-board"; });
 }; })(buildObjects);
@@ -2584,7 +2829,7 @@ renderGame = (function(orig){ return function(key){
 document.addEventListener("click", function(e){
   if(!e.target || !e.target.closest) return;
   var sr = e.target.closest(".sresult");
-  if(sr){ var sb = sr.querySelector("b"); if(sb && sb.textContent === "Parlay Builder"){ setPbTab("markets"); setPlaybookMode("parlay"); } else if(sb && sb.textContent === "Playoff Picture") setPbTab("standings"); else if(sb && sb.textContent === "Player Types"){ setPbTab("markets"); setPlaybookMode("types"); } else if(sb && sb.textContent === "Standouts"){ setPbTab("markets"); setPlaybookMode("standouts"); } else if(sb && sb.textContent === "Model vs Market"){ setPbTab("markets"); setPlaybookMode("mvm"); } else if(sb && sb.textContent === "Top Picks"){ setPbTab("markets"); setPlaybookMode("toppicks"); } else if(sr.textContent.indexOf("ON BYE") >= 0) setPbTab("slate"); }
+  if(sr){ var sb = sr.querySelector("b"); if(sb && sb.textContent === "Parlay Builder"){ setPbTab("markets"); setPlaybookMode("parlay"); } else if(sb && sb.textContent === "Playoff Picture") setPbTab("standings"); else if(sb && sb.textContent === "Player Types"){ setPbTab("markets"); setPlaybookMode("types"); } else if(sb && sb.textContent === "Standouts"){ setPbTab("markets"); setPlaybookMode("toppicks"); } else if(sb && sb.textContent === "Model vs Market"){ setPbTab("markets"); setPlaybookMode("mvm"); } else if(sb && sb.textContent === "Top Picks"){ setPbTab("markets"); setPlaybookMode("toppicks"); } else if(sr.textContent.indexOf("ON BYE") >= 0) setPbTab("slate"); }
   var soc = e.target.closest("[data-soc]");
   if(soc){ e.preventDefault(); e.stopPropagation(); SO_CAT = soc.getAttribute("data-soc"); renderStandouts(); return; }
   var tyl = e.target.closest("[data-tyl]");

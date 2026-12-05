@@ -59,6 +59,50 @@
 .card-collapse[open] summary::before { content: '▾ '; }
 .card-collapse[open] summary { padding-bottom: .4rem; }
 .card-collapse > div { padding: 0 1.1rem 1rem; }
+/* ---- Goal clock (Lines subsection): frosted glass, same as the mock ---- */
+.gc-wrap { background: linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55)); border: 1px solid rgba(165,195,255,.22); border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.13); padding: 20px; margin-top: 18px; }
+.gc-wrap .kicker { color: var(--gold); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.gc-title { font-size: 1.35rem; margin: .3rem 0 .2rem; }
+.gc-sub { color: var(--muted); font-size: .9rem; max-width: 40rem; }
+.gc-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.gc-toggle { display: inline-flex; align-items: center; gap: 8px; background: rgba(6,12,26,.55); border: 1px solid rgba(165,195,255,.30); border-radius: 999px; padding: 7px 13px; font-size: .85rem; font-weight: 700; color: var(--text); cursor: pointer; font-family: inherit; }
+.gc-toggle .gc-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); display: inline-block; }
+.gc-toggle.off .gc-dot { background: #5a6b84; }
+.gc-toggle.off { opacity: .75; }
+.gc-meta { color: var(--muted); font-size: .8rem; }
+.gc-stage { position: relative; display: flex; justify-content: center; margin-top: 8px; }
+.gc-stage svg { display: block; max-width: 100%; height: auto; }
+.gc-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 104px; height: 104px; object-fit: contain; cursor: pointer; z-index: 4; -webkit-tap-highlight-color: transparent; touch-action: none; }
+.gc-logo-fallback { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 3; font-size: 26px; font-weight: 800; color: var(--gold); letter-spacing: .06em; cursor: pointer; }
+.gc-tip { position: absolute; pointer-events: none; background: rgba(6,12,26,.96); border: 1px solid rgba(245,185,66,.65); border-radius: 10px; padding: 8px 11px; font-size: .82rem; line-height: 1.45; display: none; z-index: 5; max-width: 250px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.gc-tip b { color: var(--gold); }
+.gc-hint { color: var(--muted); font-size: .8rem; margin-top: 10px; text-align: center; }
+.gc-hint button { background: none; border: none; color: var(--gold); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0; }
+.gc-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 16px; }
+@media (max-width: 760px) { .gc-cards { grid-template-columns: repeat(2,1fr); } }
+.gc-card { background: rgba(6,12,26,.45); border: 1px solid rgba(165,195,255,.18); border-radius: 14px; padding: 12px 13px; cursor: pointer; }
+.gc-n { font-size: 1.6rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
+.gc-l { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #cfe0f5; margin-top: 2px; }
+.gc-d { font-size: .8rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.gc-seasonline { display: none; margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+.gc-seasonline b { color: var(--gold); }
+.gc-teams-wrap { display: none; }
+.gc-gridhead { margin-top: 22px; }
+.gc-gridhead h3 { font-size: 1.15rem; }
+.gc-gridhead p { color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.gc-teamgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .gc-teamgrid { grid-template-columns: repeat(3,1fr); } }
+.gc-cell { background: rgba(6,12,26,.40); border: 1px solid rgba(165,195,255,.16); border-radius: 14px; padding: 10px 6px 8px; text-align: center; cursor: pointer; position: relative; }
+.gc-cell.sel { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.gc-mini { position: relative; width: 108px; height: 108px; margin: 0 auto; }
+.gc-mini svg { position: absolute; inset: 0; }
+.gc-mini img { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 40px; height: 40px; object-fit: contain; z-index: 2; }
+.gc-nm { font-size: .8rem; font-weight: 800; margin-top: 6px; }
+.gc-st { font-size: .72rem; color: var(--muted); margin-top: 1px; }
+.gc-abbr-fallback { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 15px; font-weight: 800; color: var(--gold); z-index: 1; }
+.gc-team-detail { margin-top: 12px; font-size: .9rem; line-height: 1.5; color: #e8f0fb; background: var(--gold-wash); border: 1px solid rgba(245,185,66,.45); border-radius: 12px; padding: 11px 14px; display: none; }
+.gc-team-detail b { color: var(--gold); }
+.gc-src { color: var(--muted-2); font-size: .75rem; margin-top: 16px; line-height: 1.5; }
 </style>
 <style id="sport-glass-css">
 .sportbg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
@@ -143,7 +187,7 @@ body.sport-glass #boardTable tr.scored td:first-child{background:linear-gradient
       <button class="tab" data-view="standouts" role="tab">Standouts</button>
       <button class="tab" data-view="types" role="tab">Types</button>
       <button class="tab" data-view="streaks" role="tab">Streaks</button>
-      <button class="tab" data-view="lines" role="tab">Lines</button>
+      <button class="tab" data-view="lines" role="tab">Line Swaps</button>
       </div>
       <div class="shelf-subpanel" id="shelfSubPanel" hidden>
         <button class="shelf-sub-item on" data-view="markets" type="button">Markets</button>
@@ -504,12 +548,13 @@ body.sport-glass #boardTable tr.scored td:first-child{background:linear-gradient
     <div class="view-head">
       <div>
         <p class="kicker">Season</p>
-        <h2>Lines</h2>
+        <h2>Line Swaps</h2>
         <p class="view-sub muted">Which team juggles their lines the most — distinct 5v5 forward lines and defence pairs used this season, and how often a unit stayed together the next game. Plus Scored On: who is on the ice when goals go in, goals for and against for every unit, and each team's power-play and penalty-kill units. A stability sheet, not a projection.</p>
         <details class="how-works"><summary>How it works</summary><p class="muted small">Built from the NHL's official Time On Ice reports (data-builder/nhl-lines.py): a line or pair counts in a game once it plays 5+ minutes together at 5v5. Kept = that unit was together again the next game, counted only when every player from it dressed again — injuries and scratches don't count against a team. Scored On crosses play-by-play goal times with those same shifts: a goal counts for or against every skater on the ice for it — 5v5 only, both goalies in net, empty-net goals out, and skaters need 150+ minutes at 5v5 to make the boards. Power-play and penalty-kill units are the exact skater groups a team used most with and without the man advantage. Lines are display only — they never move a price, a probability or a sort.</p></details>
       </div>
     </div>
     <div id="linesBody"></div>
+    <div id="goalClockBody"></div>
   </section>
 
   <section id="view-mvm" class="view">
