@@ -4172,7 +4172,7 @@ function gcRenderGrid() {
     const tot = gcTeamTotal(t);
     const share = Math.round(100 * topCount / t.total);
     return `<div class="gc-cell" data-team="${esc(t.abbr)}" data-top="${topLabel}" data-topn="${topCount}" data-total="${tot}" data-share="${share}">
-      <div class="gc-mini">${gcMiniSvg(mins, maxTeamMin, topIdx)}<span class="gc-abbr-fallback">${esc(t.abbr)}</span><img src="${esc(teamLogoUrl(t.abbr))}" alt="${esc(t.abbr)}" ${imgFallback}></div>
+      <div class="gc-mini">${gcMiniSvg(mins, maxTeamMin, topIdx)}<span class="gc-abbr-fallback">${esc(t.abbr)}</span><img src="${esc(teamLogoUrl(t.abbr))}" alt="${esc(t.abbr)}" onerror="this.style.display='none';this.previousElementSibling.style.display='block'"></div>
       <div class="gc-nm">${esc(GC_NAMES[t.abbr] || t.abbr)}</div>
       <div class="gc-st">${topCount} of ${tot} in the ${topLabel} · ${share}%</div></div>`;
   }).join('');
@@ -4243,7 +4243,7 @@ function renderGoalClock() {
     <div class="gc-controls"><button class="gc-toggle" id="gcEnToggle" type="button"><span class="gc-dot"></span><span id="gcEnToggleTxt">Empty-net goals included</span></button><span class="gc-meta" id="gcMeta"></span></div>
     <div class="gc-stage" id="gcStage">
       <svg id="gcClock" viewBox="0 0 640 640" width="640" height="640"></svg>
-      <img class="gc-logo" id="gcLogo" src="${GC_LEAGUE_LOGO}" alt="NHL logo" ${imgFallback}>
+      <img class="gc-logo" id="gcLogo" src="${GC_LEAGUE_LOGO}" alt="NHL logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
       <span class="gc-logo-fallback" id="gcLogoFallback">NHL</span>
       <div class="gc-tip" id="gcTip"></div>
     </div>
