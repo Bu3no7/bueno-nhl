@@ -152,8 +152,26 @@ img.hs { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; objec
 .gc-cell .nm { font-size: 12.5px; font-weight: 800; margin-top: 6px; }
 .gc-cell .st { font-size: 11.5px; color: #a8bdd8; margin-top: 1px; }
 .gc-abbr-fallback { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 15px; font-weight: 800; color: #f5b942; z-index: 1; }
-.gc-team-detail { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: #e8f0fb; background: rgba(245,185,66,.10); border: 1px solid rgba(245,185,66,.45); border-radius: 12px; padding: 11px 14px; display: none; }
-.gc-team-detail b { color: #f5b942; }
+/* ---- Scoring Clock team modal (tap a team -> centered detail, X to close) ---- */
+.gc-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.gc-modal[hidden] { display: none; }
+.gc-modal-backdrop { position: absolute; inset: 0; background: rgba(3,6,14,.72); }
+.gc-modal-panel { position: relative; width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto; background: linear-gradient(155deg, rgba(130,170,255,.16), rgba(6,12,26,.92)); border: 1px solid rgba(165,195,255,.28); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.13); padding: 20px 20px 18px; box-sizing: border-box; }
+.gc-modal-x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(165,195,255,.35); background: rgba(6,12,26,.65); color: #e8f0fb; font-size: 19px; line-height: 1; cursor: pointer; z-index: 2; }
+.gc-modal-mini { position: relative; width: 180px; height: 180px; margin: 2px auto 0; }
+.gc-modal-mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gc-modal-mini img { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; object-fit: contain; z-index: 2; }
+.gc-modal-mini .gc-abbr-fallback { font-size: 26px; }
+.gc-modal-name { text-align: center; font-size: 21px; margin: 10px 0 2px; }
+.gc-modal-total { text-align: center; color: #a8bdd8; font-size: 14px; margin: 0 0 4px; }
+.gc-modal-total b { color: #f5b942; }
+.gc-modal-rows { margin-top: 12px; display: grid; gap: 8px; }
+.gc-modal-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; background: rgba(6,12,26,.45); border: 1px solid rgba(165,195,255,.16); border-radius: 10px; padding: 9px 12px; }
+.gc-modal-row span { color: #a8bdd8; }
+.gc-modal-row b { color: #e8f0fb; white-space: nowrap; }
+.gc-modal-row.loud { border-color: rgba(245,185,66,.55); }
+.gc-modal-row.loud span { color: #f5b942; font-weight: 800; }
+.gc-modal-row.loud b { color: #f5b942; }
 .gc-src { color: #7e93b0; font-size: 12px; margin-top: 16px; line-height: 1.5; }
 /* Standouts as a subsection of Top Picks */
 .tp-standouts { margin-top: 1.1rem; border-top: 1px solid var(--border); padding-top: .2rem; }
@@ -941,7 +959,6 @@ body.sport-glass .pc-overlay,body.sport-glass .gm-overlay{background:rgba(2,5,10
       <div class="gc-teams-wrap" id="nbaClockTeamsWrap">
         <div class="gc-gridhead"><h3>Every team</h3><p>Tap a team for its story — the gold arc marks its loudest quarter.</p></div>
         <div class="gc-teamgrid" id="nbaClockGrid"></div>
-        <div class="gc-team-detail" id="nbaClockTeamDetail"></div>
       </div>
       <div class="gc-src" id="nbaClockSrc"></div>
     </div>
@@ -4263,6 +4280,7 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
     if (v === 'mvm') { loadBestBook(); renderMvm(); }
     if (v === 'slate') { loadRatings().then(() => renderSlate()); window.loadMarkets(); }
     if (v === 'clock') { gcInitClock(); }
+    if (v !== 'clock') gcCloseTeamModal();
     if (v === 'toppicks') { renderTopPicks(); renderStandouts(); window.loadMarkets(); }
     if (v === 'types') renderTypes();
     if (v === 'paint') renderPaint();
@@ -4411,11 +4429,50 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
     grid.querySelectorAll('.gc-cell').forEach((el) => el.addEventListener('click', () => {
       grid.querySelectorAll('.gc-cell').forEach((c) => c.classList.remove('sel'));
       el.classList.add('sel');
-      const d = $('nbaClockTeamDetail');
-      if (!d) return;
-      d.style.display = 'block';
-      d.innerHTML = '<b>' + esc(GC_NAMES[el.dataset.team] || el.dataset.team) + '</b> — ' + el.dataset.topn + ' of their ' + el.dataset.total + ' points came in the ' + el.dataset.top + ' period (' + el.dataset.share + '%). Tap another team to compare.';
+      gcOpenTeamModal(el.dataset.team);
     }));
+  }
+  function gcOpenTeamModal(abbr) {
+    if (!gcData) return;
+    const t = gcData.teams.find((x) => x.abbr === abbr);
+    if (!t) return;
+    const mins = gcData.minutes.map((m) => m.byTeam[abbr] || 0);
+    const maxTeamMin = Math.max(...gcData.minutes.flatMap((m) => Object.values(m.byTeam)));
+    const topIdx = t.periods.indexOf(Math.max(...t.periods));
+    const loudIdx = mins.indexOf(Math.max(...mins));
+    const quietIdx = mins.indexOf(Math.min(...mins));
+    const rows = gcData.periods.map((p, i) => {
+      const share = Math.round(100 * t.periods[i] / t.total);
+      return '<div class="gc-modal-row' + (i === topIdx ? ' loud' : '') + '"><span>' + p + (i === topIdx ? ' · loudest' : '') + '</span><b>' + t.periods[i].toLocaleString() + ' · ' + share + '%</b></div>';
+    }).join('');
+    $('nbaClockModalBody').innerHTML =
+      '<div class="gc-modal-mini">' + gcMiniClockSvg(mins, maxTeamMin, topIdx) + '<span class="gc-abbr-fallback">' + abbr + '</span><img src="' + gcLogoUrl(abbr) + '" alt="' + abbr + '"></div>' +
+      '<h3 class="gc-modal-name" id="nbaClockModalName">' + esc(GC_NAMES[abbr] || abbr) + '</h3>' +
+      '<p class="gc-modal-total"><b>' + t.total.toLocaleString() + '</b> points this season</p>' +
+      '<div class="gc-modal-rows">' + rows +
+      '<div class="gc-modal-row"><span>Loudest minute</span><b>Minute ' + (loudIdx + 1) + ' · ' + mins[loudIdx] + ' pts</b></div>' +
+      '<div class="gc-modal-row"><span>Quietest minute</span><b>Minute ' + (quietIdx + 1) + ' · ' + mins[quietIdx] + ' pts</b></div>' +
+      '</div>';
+    const img = $('nbaClockModalBody').querySelector('img');
+    if (img) img.addEventListener('error', () => { img.style.display = 'none'; const f = img.previousElementSibling; if (f) f.style.display = 'block'; });
+    const m = $('nbaClockModal');
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const x = $('nbaClockModalX');
+    if (x) x.focus();
+  }
+  function gcCloseTeamModal() {
+    const m = $('nbaClockModal');
+    if (!m) return;
+    m.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function gcWireModal() {
+    const x = $('nbaClockModalX');
+    if (x) x.addEventListener('click', gcCloseTeamModal);
+    const b = $('nbaClockModalBackdrop');
+    if (b) b.addEventListener('click', gcCloseTeamModal);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = $('nbaClockModal'); if (m && !m.hidden) gcCloseTeamModal(); } });
   }
   function gcMiniClockSvg(mins, maxTeamMin, topPeriod) {
     const cx = 54, cy = 54, r0 = 30, maxLen = 20;
@@ -4481,7 +4538,7 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
       gcState.selMinute = (d.cards && d.cards[0] && d.cards[0].minute) || 48;
       gcLoaded = true;
       gcRenderClock(); gcRenderGrid();
-      if (!gcWired) { gcWired = true; gcWireLogo(); }
+      if (!gcWired) { gcWired = true; gcWireLogo(); gcWireModal(); }
     } catch (e) {
       const m = $('nbaClockMeta');
       if (m) m.textContent = 'Clock data is unavailable right now — check back later.';
@@ -4763,5 +4820,13 @@ document.querySelectorAll('[data-bnav]').forEach(b => b.addEventListener('click'
 </script>
 <script src="sports-menu.js"></script>
 <script src="assets/thanksgiving.js"></script>
+  <!-- Scoring Clock team modal -->
+  <div class="gc-modal" id="nbaClockModal" hidden>
+    <div class="gc-modal-backdrop" id="nbaClockModalBackdrop"></div>
+    <div class="gc-modal-panel" role="dialog" aria-modal="true" aria-labelledby="nbaClockModalName">
+      <button type="button" class="gc-modal-x" id="nbaClockModalX" aria-label="Close">✕</button>
+      <div id="nbaClockModalBody"></div>
+    </div>
+  </div>
 </body>
 </html>

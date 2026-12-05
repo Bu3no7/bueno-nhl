@@ -1562,11 +1562,16 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
   + ".gc-mini-fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.6rem;font-weight:900;color:#eef3f9}"
   + ".gc-cell b{display:block;font-size:.68rem;font-weight:800;color:#eef3f9;margin-top:3px}"
   + ".gc-cell span{display:block;font-size:.6rem;color:#8b96ab;font-weight:700}"
-  + ".gc-team-detail{margin-top:10px;background:linear-gradient(155deg, rgba(130,170,255,.13), rgba(6,12,26,.55));border:1px solid rgba(232,182,76,.55);border-radius:14px;padding:12px;text-align:center}"
-  + ".gc-team-detail b{font-size:.95rem;color:#eef3f9}"
-  + ".gc-team-detail .gc-mini-wrap{width:110px;height:110px;margin:6px auto}"
-  + ".gc-team-detail .gc-mini-logo{width:44px;height:44px}"
-  + ".gc-team-detail p{font-size:.72rem;color:#9db1d8;margin:6px 0 0;line-height:1.5}"
+  + ".gc-modal-bd{position:fixed;inset:0;background:rgba(2,5,12,.72);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}"
+  + ".gc-modal{position:relative;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;box-sizing:border-box;background:linear-gradient(155deg, rgba(130,170,255,.16), rgba(6,12,26,.95));border:1px solid rgba(232,182,76,.55);border-radius:18px;padding:20px 16px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}"
+  + ".gc-modal-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(165,195,255,.35);background:rgba(6,12,26,.65);color:#eef3f9;font-size:22px;line-height:38px;text-align:center;cursor:pointer;font-family:inherit;padding:0}"
+  + ".gc-modal .gc-mini-wrap{width:150px;height:150px;margin:6px auto}"
+  + ".gc-modal .gc-mini-logo{width:58px;height:58px}"
+  + ".gc-modal-name{font-size:1.15rem;font-weight:800;color:#eef3f9;margin-top:8px}"
+  + ".gc-modal-sub{font-size:.8rem;color:#9db1d8;margin-top:2px}"
+  + ".gc-modal-rows{margin-top:14px;text-align:left}"
+  + ".gc-modal-row{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid rgba(165,195,255,.14);font-size:.85rem;color:#9db1d8}"
+  + ".gc-modal-row b{color:#e8b64c;font-weight:800;white-space:nowrap}"
   + ".gc-qlab{fill:#8b96ab;font-size:20px;font-weight:800;text-anchor:middle;dominant-baseline:middle}"
   + ".gc-wedge{cursor:pointer}";
   + ".bk-best-tag{font-size:.58rem;font-weight:900;letter-spacing:.06em}";
@@ -2450,16 +2455,57 @@ function gcRenderGrid(){
     grid.querySelectorAll(".gc-cell").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-team") === GC_STATE.teamSel); });
   }
 }
+function gcTeamModal(){
+  var m = $("nflGcModal");
+  if(m) return m;
+  m = document.createElement("div");
+  m.id = "nflGcModal";
+  m.className = "gc-modal-bd";
+  m.style.display = "none";
+  m.innerHTML = '<div class="gc-modal" role="dialog" aria-label="Team scoring clock"><button type="button" class="gc-modal-x" id="nflGcModalX" aria-label="Close">×</button><div class="gc-modal-body" id="nflGcModalBody"></div></div>';
+  document.body.appendChild(m);
+  m.addEventListener("click", function(e){ if(e.target === m) gcCloseTeamModal(); });
+  m.querySelector("#nflGcModalX").addEventListener("click", function(){ gcCloseTeamModal(); });
+  if(!window.__gcModalEsc){
+    window.__gcModalEsc = true;
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){ var mm = $("nflGcModal"); if(mm && mm.style.display !== "none") gcCloseTeamModal(); }
+    });
+  }
+  return m;
+}
+function gcCloseTeamModal(){
+  var m = $("nflGcModal"); if(m) m.style.display = "none";
+  document.body.style.overflow = "";
+}
 function gcShowTeam(ab){
   var t = null;
   NFLCLOCK.teams.forEach(function(x){ if(x.abbr === ab) t = x; });
-  var det = $("nflTeamDetail"); if(!t || !det) return;
+  if(!t) return;
   GC_STATE.teamSel = ab;
   document.querySelectorAll("#nflGrid .gc-cell").forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-team") === ab); });
-  det.style.display = "";
-  det.innerHTML = "<b>" + (TEAMNAME[ab] || ab) + " — " + t.total + " points</b>"
-    + '<span class="gc-mini-wrap">' + gcMiniClockSvg(t) + gcLogoImg(ab, "gc-mini-logo") + '<span class="gc-mini-fallback" style="display:none">' + ab + "</span></span>"
-    + "<p>Q1 " + t.periods[0] + " · Q2 " + t.periods[1] + " · Q3 " + t.periods[2] + " · Q4 " + t.periods[3] + "<br>Tap another team to compare.</p>";
+  var loud = null, quiet = null;
+  NFLCLOCK.minutes.forEach(function(mm, i){
+    var v = (mm.byTeam || {})[ab] || 0;
+    if(!loud || v > loud.v) loud = { m: i + 1, v: v };
+    if(!quiet || v < quiet.v) quiet = { m: i + 1, v: v };
+  });
+  var topQ = 0;
+  t.periods.forEach(function(p, i){ if(p > t.periods[topQ]) topQ = i; });
+  var rows = t.periods.map(function(p, i){
+    return '<div class="gc-modal-row"><span>Q' + (i + 1) + '</span><b>' + p + ' pts · ' + Math.round(100 * p / t.total) + '%</b></div>';
+  }).join("");
+  rows += '<div class="gc-modal-row"><span>Loudest quarter</span><b>Q' + (topQ + 1) + ' · ' + t.periods[topQ] + ' pts</b></div>';
+  rows += '<div class="gc-modal-row"><span>Season total</span><b>' + t.total + ' pts</b></div>';
+  rows += '<div class="gc-modal-row"><span>Loudest minute</span><b>Minute ' + loud.m + ' · ' + loud.v + ' pts</b></div>';
+  rows += '<div class="gc-modal-row"><span>Quietest minute</span><b>Minute ' + quiet.m + ' · ' + quiet.v + ' pts</b></div>';
+  var m = gcTeamModal();
+  $("nflGcModalBody").innerHTML = '<span class="gc-mini-wrap">' + gcMiniClockSvg(t) + gcLogoImg(ab, "gc-mini-logo") + '<span class="gc-mini-fallback" style="display:none">' + ab + "</span></span>"
+    + '<div class="gc-modal-name">' + (TEAMNAME[ab] || ab) + '</div>'
+    + '<div class="gc-modal-sub">' + t.total + ' points this season</div>'
+    + '<div class="gc-modal-rows">' + rows + '</div>';
+  m.style.display = "";
+  document.body.style.overflow = "hidden";
 }
 function gcToggleTeams(){
   GC_STATE.teamsOpen = !GC_STATE.teamsOpen;
@@ -2505,7 +2551,7 @@ function gcRenderClockTab(){
       + '<div class="gc-min-detail" id="nflMinuteDetail"></div>'
       + '<div class="gc-cards" id="nflCards"></div>'
       + '<div class="gc-seasonline" id="nflSeasonLine" style="display:none"></div>'
-      + '<div class="gc-teams-wrap" id="nflTeamsWrap" style="display:none"><div class="gc-teams-head">ALL 32 TEAMS — TAP ONE FOR ITS CLOCK</div><div class="gc-grid" id="nflGrid"></div><div class="gc-team-detail" id="nflTeamDetail" style="display:none"></div></div>'
+      + '<div class="gc-teams-wrap" id="nflTeamsWrap" style="display:none"><div class="gc-teams-head">ALL 32 TEAMS — TAP ONE FOR ITS CLOCK</div><div class="gc-grid" id="nflGrid"></div></div>'
       + '<button class="gc-total-btn" id="nflTotalBtn" type="button">Season total</button></div>';
     gcWireLogo();
     var svg = $("nflClock");

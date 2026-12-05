@@ -4005,7 +4005,7 @@ const GC_NAMES = {
   WPG: 'Winnipeg Jets',
 };
 let gcSidecar = null, gcState = 'idle', gcPromise = null;
-const gc = { includeEN: true, selMinute: 60, teamsOpen: false, totalShown: false };
+const gc = { includeEN: true, selMinute: 60, teamsOpen: false, totalShown: false, modalWired: false };
 function gcValid(j) {
   return j && Array.isArray(j.minutes) && j.minutes.length === 60
     && Array.isArray(j.teams) && j.teams.length === 32 && typeof j.goals === 'number';
@@ -4179,11 +4179,61 @@ function gcRenderGrid() {
   grid.querySelectorAll('.gc-cell').forEach((el) => el.addEventListener('click', () => {
     grid.querySelectorAll('.gc-cell').forEach((c) => c.classList.remove('sel'));
     el.classList.add('sel');
-    const d = $('gcTeamDetail');
-    if (!d) return;
-    d.style.display = 'block';
-    d.innerHTML = `<b>${esc(GC_NAMES[el.dataset.team] || el.dataset.team)}</b> — ${el.dataset.topn} of their ${el.dataset.total} goals came in the ${el.dataset.top} period (${el.dataset.share}%). Tap another team to compare.`;
+    gcOpenTeamModal(el.dataset.team);
   }));
+}
+function gcTeamStats(abbr) {
+  const t = gcSidecar.teams.find((x) => x.abbr === abbr);
+  if (!t) return null;
+  const mins = [];
+  let en = 0;
+  for (let i = 0; i < 60; i++) {
+    const m = gcSidecar.minutes[i];
+    const by = m.byTeam[abbr] || 0;
+    en += (m.byTeamEN && m.byTeamEN[abbr]) || 0;
+    mins.push(gc.includeEN ? by : by - ((m.byTeamEN && m.byTeamEN[abbr]) || 0));
+  }
+  const periods = [0, 1, 2].map((k) => {
+    let n = 0;
+    for (let i = k * 20; i < (k + 1) * 20; i++) n += mins[i];
+    return n;
+  });
+  const total = periods[0] + periods[1] + periods[2];
+  const topIdx = periods.indexOf(Math.max(...periods));
+  let loudIdx = 0, quietIdx = 0;
+  for (let i = 1; i < 60; i++) {
+    if (mins[i] > mins[loudIdx]) loudIdx = i;
+    if (mins[i] < mins[quietIdx]) quietIdx = i;
+  }
+  return { abbr, name: GC_NAMES[abbr] || abbr, total, totalRaw: t.total, periods, topIdx, mins, loudMin: loudIdx + 1, loudN: mins[loudIdx], quietMin: quietIdx + 1, quietN: mins[quietIdx], en };
+}
+function gcOpenTeamModal(abbr) {
+  const st = gcTeamStats(abbr);
+  const body = $('gcTeamModalBody'), modal = $('gcTeamModal');
+  if (!st || !body || !modal) return;
+  const maxTeamMin = Math.max(...gcSidecar.minutes.flatMap((m) => Object.values(m.byTeam)));
+  const labels = ['1st', '2nd', '3rd'];
+  const pct = (n) => st.total > 0 ? Math.round(100 * n / st.total) : 0;
+  const plural = (n) => n === 1 ? 'goal' : 'goals';
+  body.innerHTML = `
+    <div class="gc-modal-mini">${gcMiniSvg(st.mins, maxTeamMin, st.topIdx)}<span class="gc-abbr-fallback">${esc(st.abbr)}</span><img src="${esc(teamLogoUrl(st.abbr))}" alt="${esc(st.abbr)}" onerror="this.style.display='none';this.previousElementSibling.style.display='block'"></div>
+    <div class="gc-modal-name">${esc(st.name)}</div>
+    <div class="gc-modal-total">${st.total.toLocaleString()} regulation ${plural(st.total)}${gc.includeEN ? '' : ' · empty-net excluded'}</div>
+    <div class="gc-modal-rows">
+      ${st.periods.map((n, i) => `<div class="gc-modal-row${i === st.topIdx ? ' top' : ''}"><span>${labels[i]} period</span><b>${n} ${plural(n)} · ${pct(n)}%</b></div>`).join('')}
+      <div class="gc-modal-row top"><span>Loudest period</span><b>${labels[st.topIdx]} · ${st.periods[st.topIdx]} ${plural(st.periods[st.topIdx])}</b></div>
+      <div class="gc-modal-row"><span>Loudest minute</span><b>${gcOrd(st.loudMin)} · ${st.loudN} ${plural(st.loudN)}</b></div>
+      <div class="gc-modal-row"><span>Quietest minute</span><b>${gcOrd(st.quietMin)} · ${st.quietN} ${plural(st.quietN)}</b></div>
+      <div class="gc-modal-row"><span>Empty-net goals</span><b>${st.en} of ${st.totalRaw.toLocaleString()} (${st.totalRaw > 0 ? Math.round(100 * st.en / st.totalRaw) : 0}%)</b></div>
+    </div>
+    <p class="gc-modal-note">Tap the × or outside the panel to close, then tap another team.</p>`;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function gcCloseTeamModal() {
+  const modal = $('gcTeamModal');
+  if (modal) modal.classList.add('hidden');
+  document.body.style.overflow = '';
 }
 function gcFillSeasonLine() {
   const el = $('gcSeasonLine');
@@ -4251,15 +4301,21 @@ function renderGoalClock() {
     <div class="gc-cards" id="gcCards"></div>
     <div class="gc-seasonline" id="gcSeasonLine"></div>
     <div class="gc-teams-wrap" id="gcTeamsWrap">
-      <div class="gc-gridhead"><h3>Every team</h3><p>Tap a team for its story — the gold arc marks its loudest period.</p></div>
+      <div class="gc-gridhead"><h3>Every team</h3><p>Tap a team to open its clock — the gold arc marks its loudest period.</p></div>
       <div class="gc-teamgrid" id="gcGrid"></div>
-      <div class="gc-team-detail" id="gcTeamDetail"></div>
     </div>
     <p class="gc-src">Data: NHL play-by-play, ${gcSidecar.games} games through ${gcDateLabel(gcSidecar.asOf)} · regulation goals only — overtime and shootouts excluded · ${gcSidecar.goals.toLocaleString()} regulation goals. Empty-net split from the NHL's situation codes, cross-checked against the official goal modifiers. The clock updates with the morning data build — it does not re-pull during the day.</p>
   </div>`;
   gcRenderClock();
   gcRenderGrid();
   gcWireLogo();
+  if (!gc.modalWired) {
+    gc.modalWired = true;
+    const gcMx = $('gcTeamModalX');
+    if (gcMx) gcMx.addEventListener('click', gcCloseTeamModal);
+    const gcMm = $('gcTeamModal');
+    if (gcMm) gcMm.addEventListener('click', (e) => { if (e.target.id === 'gcTeamModal') gcCloseTeamModal(); });
+  }
   const tog = $('gcEnToggle');
   if (tog) tog.addEventListener('click', () => {
     gc.includeEN = !gc.includeEN;
@@ -5667,7 +5723,7 @@ $('modalClose').addEventListener('click', closePlayer);
 $('playerModal').addEventListener('click', (e) => { if (e.target.id === 'playerModal') closePlayer(); });
 $('matchupClose').addEventListener('click', closeMatchup);
 $('matchupModal').addEventListener('click', (e) => { if (e.target.id === 'matchupModal') closeMatchup(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePlayer(); closeMatchup(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePlayer(); closeMatchup(); gcCloseTeamModal(); } });
 // lineup cells (matchup popup + player card linemates) open the player card
 document.addEventListener('click', (e) => {
   const cell = e.target.closest('.lu-cell[data-pid]');

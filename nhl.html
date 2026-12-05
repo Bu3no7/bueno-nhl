@@ -100,8 +100,18 @@
 .gc-nm { font-size: .8rem; font-weight: 800; margin-top: 6px; }
 .gc-st { font-size: .72rem; color: var(--muted); margin-top: 1px; }
 .gc-abbr-fallback { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 15px; font-weight: 800; color: var(--gold); z-index: 1; }
-.gc-team-detail { margin-top: 12px; font-size: .9rem; line-height: 1.5; color: #e8f0fb; background: var(--gold-wash); border: 1px solid rgba(245,185,66,.45); border-radius: 12px; padding: 11px 14px; display: none; }
-.gc-team-detail b { color: var(--gold); }
+.gc-modal-mini { position: relative; width: 168px; height: 168px; margin: 4px auto 0; }
+.gc-modal-mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gc-modal-mini img { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; object-fit: contain; z-index: 2; }
+.gc-modal-name { font-size: 1.3rem; font-weight: 800; text-align: center; margin-top: 8px; }
+.gc-modal-total { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.gc-modal-rows { margin-top: 14px; }
+.gc-modal-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 2px; border-bottom: 1px solid rgba(165,195,255,.12); font-size: .92rem; }
+.gc-modal-row span { color: var(--muted); }
+.gc-modal-row b { font-weight: 800; text-align: right; }
+.gc-modal-row.top b { color: var(--gold); }
+.gc-modal-note { margin: 12px 0 0; font-size: .78rem; color: var(--muted); text-align: center; }
+#gcTeamModal .modal-close { min-width: 44px; min-height: 44px; }
 .gc-src { color: var(--muted-2); font-size: .75rem; margin-top: 16px; line-height: 1.5; }
 </style>
 <style id="sport-glass-css">
@@ -581,6 +591,13 @@ body.sport-glass #boardTable tr.scored td:first-child{background:linear-gradient
   <div class="modal-card">
     <button id="matchupClose" class="modal-close" aria-label="Close">&times;</button>
     <div id="matchupBody"></div>
+  </div>
+</div>
+
+<div id="gcTeamModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Team goal clock">
+  <div class="modal-card">
+    <button id="gcTeamModalX" class="modal-close" aria-label="Close">&times;</button>
+    <div id="gcTeamModalBody"></div>
   </div>
 </div>
 
