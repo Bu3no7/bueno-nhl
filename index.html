@@ -41,6 +41,10 @@ body{background-color:#060d1f;
   border-bottom:1px solid rgba(165,195,255,.18)}
 .top-nav-btn{background:none;border:none;color:var(--text);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .2rem}
 .top-nav-icon{background:none;border:none;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;padding:.4rem .2rem}
+.top-nav-icon{position:relative}
+.bell-dot{position:absolute;top:1px;right:-1px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(245,185,66,.9)}
+.bell-dot[hidden]{display:none}
+a.labs-pill{text-decoration:none;color:inherit}
 .nav-ico{display:block}
 .home-card.about-card.gold-edge{
   background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55));
@@ -62,6 +66,7 @@ body{background-color:#060d1f;
   <button class="top-nav-btn" type="button" data-sports-menu aria-label="Sports menu"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Sports</span></button>
   <span class="topbar-label">Home</span>
   <button class="top-nav-icon" type="button" id="hsOpenBtn" aria-label="Search"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+  <button class="top-nav-icon" type="button" id="bellBtn" aria-label="Notifications"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" id="bellDot" hidden></span></button>
 </div>
 <header class="site-header">
   <div class="brand-bar">
@@ -256,6 +261,10 @@ body{background-color:#060d1f;
   Tapping a price opens that book&rsquo;s official site/app.</footer>
 
     </section>
+    <a class="labs-pill" id="notifRow" href="alerts.html">
+      <span class="labs-pill-main"><span class="labs-pill-name"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notifications</span><span class="labs-pill-sub">Card goals, finals, board ready — pick what pings you</span></span>
+      <span class="labs-pill-chev" aria-hidden="true">›</span>
+    </a>
     <div class="labs-wrap">
       <button class="labs-pill" id="labsPill" type="button" aria-expanded="false" aria-controls="labsGrid">
         <span class="labs-pill-main"><span class="labs-pill-name">Bueno Sports Labs</span><span class="labs-pill-sub">Hockey · Basketball · Baseball · Football · UFC · Soccer</span></span>
@@ -371,6 +380,32 @@ document.getElementById('labsPill').addEventListener('click', function () {
   this.setAttribute('aria-expanded', open ? 'true' : 'false');
   this.classList.toggle('open', open);
 });
+</script>
+<script>
+/* Push: register the service worker + bell unread dot.
+   The worker (sw.js) shows notifications and posts a message to open
+   tabs on each push; the tab counts it in localStorage so the bell dot
+   ticks up. Opening Notifications clears the count (alerts.js). */
+(function () {
+  function unread() {
+    try { return parseInt(localStorage.getItem('bueno_alerts_unread') || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function paint() {
+    var dot = document.getElementById('bellDot');
+    if (dot) dot.hidden = unread() <= 0;
+  }
+  var bell = document.getElementById('bellBtn');
+  if (bell) bell.addEventListener('click', function () { location.href = 'alerts.html'; });
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('/sw.js').catch(function () {});
+  navigator.serviceWorker.addEventListener('message', function (ev) {
+    if (ev.data && ev.data.type === 'bueno-push') {
+      try { localStorage.setItem('bueno_alerts_unread', String(unread() + 1)); } catch (e) {}
+      paint();
+    }
+  });
+  paint();
+})();
 </script>
 <script>
 // Home MARKET ODDS toggle: swaps the landing content for the odds grid
@@ -577,6 +612,14 @@ var WHATS_NEW_BATCHES = [
       { tag: 'ALL SPORTS', text: 'Tap any team on a goal clock and its full breakdown opens centered on the page. Period split, loudest minute and more, with an X to close.' },
       { tag: 'ALL SPORTS', text: 'Goal clocks are live. See when each league scores, in Hockey Line Swaps, the Basketball Clock tab, and the Football Clock tab.' },
       { tag: 'ALL SPORTS', text: 'Standouts moved inside Top Picks on Basketball and Football, and the Football Playbook leads with Slate now.' }
+    ]
+  },
+  {
+    id: '2026-12-07-push-alerts',
+    date: 'Dec 7, 2026',
+    entries: [
+      { tag: 'ALL SPORTS', text: 'Push alerts are here — the bell on Home opens Notifications, where you pick what pings you: card goals, every goal, your team, finals, board ready' },
+      { tag: 'ALL SPORTS', text: 'iPhone: add Bueno to your Home Screen first, then turn alerts on — that is how push works on iOS' }
     ]
   }
 ];

@@ -38,3 +38,11 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=60"
+
+# The service worker must never be served stale: browsers only check for
+# a new sw.js about once a day, and a stale copy would keep serving old
+# push behaviour. Always revalidate.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

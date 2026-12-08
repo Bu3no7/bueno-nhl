@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png.PNG">
+<meta name="theme-color" content="#04070c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bueno">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bueno Sports · Notifications</title>
+<meta name="description" content="Bueno Sports: pick what pings your phone — card goals, every goal, your team, finals, board ready.">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Notifications page — same recipe as market-odds.html:
+     site backdrop + frosted topbar, glass panels, scoped under .al-wrap. */
+  body.sport-glass{background-color:#060d1f;
+    background-image:linear-gradient(180deg,#070D1B 0%,#0a1a38 55%,#10203A 100%);background-attachment:fixed}
+  body.sport-glass .page-topbar{background:linear-gradient(165deg,rgba(20,36,70,.62),rgba(7,11,18,.66));
+    backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);
+    border-bottom:1px solid rgba(165,195,255,.18)}
+  body.no-scroll{overflow:hidden}
+  .al-wrap{
+    --al-gold:#f5b942; --al-teal:#3adbe3;
+    max-width:560px;margin:0 auto;padding:18px 16px 60px;color:#F2F5F9;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  .al-wrap h1{font-size:26px;font-weight:800;letter-spacing:.01em;margin:6px 4px 0}
+  /* TEAL SPOT 1 of 3: thin accent rule under the title */
+  .al-title-rule{height:3px;width:44px;background:var(--al-teal);border-radius:999px;margin:8px 4px 0;box-shadow:0 0 10px rgba(58,219,227,.55)}
+  .al-lede{font-size:13px;color:#A8B4C8;line-height:1.45;padding:12px 4px 16px}
+  .al-back{display:inline-flex;align-items:center;gap:6px;margin:2px 4px 0;background:none;border:none;
+    color:var(--al-gold);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;padding:0}
+  /* Glass panel — the site's spec recipe, same as .mo-card */
+  .al-panel{background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55));
+    border:1px solid rgba(165,195,255,.22);border-radius:20px;padding:16px;margin-bottom:14px;
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .al-label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--al-gold);
+    margin:4px 4px 8px;display:flex;align-items:center;gap:8px}
+  .al-label .dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--al-gold);box-shadow:0 0 8px rgba(245,185,66,.7)}
+  .al-row{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;user-select:none}
+  .al-row + .al-row{border-top:1px solid rgba(165,195,255,.12)}
+  .al-row-text{flex:1;min-width:0}
+  .al-row-title{font-size:15px;font-weight:700;line-height:1.25}
+  .al-row-sub{font-size:12px;color:#A8B4C8;line-height:1.4;margin-top:2px}
+  .al-row-icon{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:17px;background:rgba(245,185,66,.10);border:1px solid rgba(245,185,66,.30)}
+  /* Toggle switch — gold when on */
+  .al-switch{width:50px;height:30px;flex:none;border-radius:999px;background:rgba(120,133,155,.45);
+    border:1px solid rgba(165,195,255,.25);position:relative;transition:background .2s ease;cursor:pointer}
+  .al-switch::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;
+    background:#F2F5F9;transition:transform .2s ease;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .al-switch.on{background:var(--al-gold);border-color:var(--al-gold)}
+  .al-switch.on::after{transform:translateX(20px)}
+  /* Radio choices */
+  .al-choice{display:flex;align-items:flex-start;gap:12px;padding:11px 2px;cursor:pointer;user-select:none}
+  .al-choice + .al-choice{border-top:1px solid rgba(165,195,255,.10)}
+  .al-radio{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid rgba(165,195,255,.45);margin-top:1px;position:relative}
+  .al-choice.selected .al-radio{border-color:var(--al-gold)}
+  .al-choice.selected .al-radio::after{content:"";position:absolute;inset:3px;border-radius:50%;
+    background:var(--al-gold);box-shadow:0 0 8px rgba(245,185,66,.8)}
+  .al-choice-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .al-choice-sub{font-size:12px;color:#A8B4C8;line-height:1.4;margin-top:2px}
+  .al-badge{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1a1405;
+    background:var(--al-gold);border-radius:999px;padding:3px 7px}
+  /* Team picker — real logo + full name */
+  .al-team{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px 12px;border-radius:14px;
+    background:rgba(245,185,66,.07);border:1px solid rgba(245,185,66,.30);cursor:pointer;user-select:none}
+  .al-team-logo{width:42px;height:42px;flex:none;border-radius:50%;background:#FFFFFF;border:2px solid var(--al-gold);
+    box-shadow:0 0 0 2px rgba(6,12,26,.6),0 0 12px rgba(245,185,66,.45);
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .al-team-logo img{width:34px;height:34px;object-fit:contain;display:block}
+  .al-team .chev{color:var(--al-gold);font-size:18px;font-weight:700}
+  .al-hint{font-size:11px;color:#78859B;margin-top:8px;padding:0 2px}
+  /* Master off state */
+  .al-sections-off .al-panel:not(.master),.al-sections-off .al-label{opacity:.35;pointer-events:none;filter:saturate(.6)}
+  .master .al-row-title{font-size:17px}
+  /* TEAL SPOT 2 of 3: live dot on the master row when notifications are on */
+  .al-live-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--al-teal);box-shadow:0 0 8px rgba(58,219,227,.8)}
+  .al-live-dot.off{background:#78859B;box-shadow:none}
+  .al-hours-chip{font-size:13px;font-weight:700;color:var(--al-gold);background:rgba(245,185,66,.12);
+    border:1px solid rgba(245,185,66,.35);border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .al-footnote{font-size:12px;color:#78859B;line-height:1.5;text-align:center;padding:6px 12px 0}
+  .al-footnote b{color:#A8B4C8}
+  .al-perm-note{display:none;margin:0 4px 14px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;
+    background:rgba(224,90,78,.12);border:1px solid rgba(224,90,78,.45);color:#f3c1bd}
+  .al-perm-note:not([hidden]){display:block}
+  /* Toast */
+  .al-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:rgba(6,12,26,.85);
+    backdrop-filter:blur(12px);border:1px solid rgba(245,185,66,.55);color:#F2F5F9;font-size:13px;font-weight:700;
+    padding:11px 18px;border-radius:999px;opacity:0;transition:transform .3s ease,opacity .3s ease;
+    pointer-events:none;z-index:10;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .al-toast.show{transform:translate(-50%,0);opacity:1}
+  /* TEAL SPOT 3 of 3: toast checkmark */
+  .al-toast .teal{color:var(--al-teal)}
+  /* Team picker sheet */
+  .al-sheet{position:fixed;inset:0;z-index:1200;background:rgba(3,6,12,.72);display:flex;align-items:flex-end;justify-content:center}
+  .al-sheet[hidden]{display:none}
+  .al-sheet-card{width:100%;max-width:560px;max-height:82vh;overflow:hidden;display:flex;flex-direction:column;
+    border-radius:22px 22px 0 0;padding:16px 16px 28px;
+    background:linear-gradient(155deg,rgba(26,44,80,.92),rgba(7,11,18,.96));
+    border:1px solid rgba(165,195,255,.22);border-bottom:none;
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35)}
+  .al-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .al-sheet-head h2{font-size:17px;font-weight:800}
+  .al-sheet-close{background:none;border:1px solid rgba(165,195,255,.3);color:#F2F5F9;border-radius:999px;
+    width:32px;height:32px;font-size:16px;cursor:pointer;flex:none}
+  .al-sheet-search{width:100%;padding:10px 14px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(165,195,255,.3);
+    background:rgba(6,12,26,.6);color:#F2F5F9;font:inherit;font-size:15px;outline:none}
+  .al-sheet-search:focus{border-color:var(--al-gold)}
+  .al-sheet-list{overflow-y:auto;display:flex;flex-direction:column}
+  .al-picker-item{display:flex;align-items:center;gap:12px;padding:10px 4px;background:none;border:none;
+    border-top:1px solid rgba(165,195,255,.10);color:#F2F5F9;font:inherit;font-size:15px;font-weight:600;
+    text-align:left;cursor:pointer;width:100%}
+  .al-picker-item img{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;object-fit:contain;padding:2px}
+  .al-picker-empty{color:#78859B;font-size:13px;padding:14px 4px;text-align:center}
+</style>
+</head>
+<body class="sport-glass">
+<div class="page-topbar">
+  <button class="top-nav-btn" type="button" data-sports-menu aria-label="Sports menu"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Sports</span></button>
+  <span class="topbar-label">Notifications</span>
+</div>
+
+<div class="al-wrap" id="phone">
+  <button class="al-back" type="button" onclick="location.href='index.html'">‹ Home</button>
+  <h1>Notifications</h1>
+  <div class="al-title-rule"></div>
+  <p class="al-lede">Pick what pings your phone. Nothing here changes the board — it only changes what we tap you about.</p>
+
+  <p class="al-perm-note" id="permNote" hidden></p>
+
+  <!-- MASTER -->
+  <div class="al-panel master">
+    <div class="al-row" id="masterRow">
+      <div class="al-row-icon">🔔</div>
+      <div class="al-row-text">
+        <div class="al-row-title">Push notifications</div>
+        <div class="al-row-sub">Turn everything off in one tap</div>
+      </div>
+      <div class="al-live-dot" id="liveDot"></div>
+      <div class="al-switch on" id="masterSwitch" role="switch" aria-checked="true"></div>
+    </div>
+  </div>
+
+  <!-- NHL -->
+  <div class="al-label"><span class="dot"></span>NHL · Goals</div>
+  <div class="al-panel">
+    <div class="al-choice selected" data-group="nhl" data-value="card">
+      <div class="al-radio"></div>
+      <div>
+        <div class="al-choice-title">Card goals only <span class="al-badge">Recommended</span></div>
+        <div class="al-choice-sub">A goal by any player on today’s Bueno card</div>
+      </div>
+    </div>
+    <div class="al-choice" data-group="nhl" data-value="all">
+      <div class="al-radio"></div>
+      <div>
+        <div class="al-choice-title">Every goal</div>
+        <div class="al-choice-sub">Every goal in every game, all night</div>
+      </div>
+    </div>
+    <div class="al-choice" data-group="nhl" data-value="team">
+      <div class="al-radio"></div>
+      <div>
+        <div class="al-choice-title">My team only</div>
+        <div class="al-choice-sub">Goals for and against your team</div>
+      </div>
+    </div>
+    <div class="al-team" id="nhlPicker">
+      <div class="al-team-logo"><img id="nhlLogo" src="https://a.espncdn.com/i/teamlogos/nhl/500/col.png" alt="Colorado Avalanche logo"></div>
+      <div class="al-row-text">
+        <div class="al-row-title" id="nhlTeamName">Colorado Avalanche</div>
+        <div class="al-row-sub">Tap to change your team</div>
+      </div>
+      <div class="chev">›</div>
+    </div>
+    <div class="al-hint">Applies when “My team only” is picked above.</div>
+  </div>
+
+  <!-- NFL -->
+  <div class="al-label"><span class="dot"></span>NFL · Touchdowns</div>
+  <div class="al-panel">
+    <div class="al-choice selected" data-group="nfl" data-value="card">
+      <div class="al-radio"></div>
+      <div>
+        <div class="al-choice-title">Card TDs only <span class="al-badge">Recommended</span></div>
+        <div class="al-choice-sub">A touchdown by any player on the week’s card</div>
+      </div>
+    </div>
+    <div class="al-choice" data-group="nfl" data-value="all">
+      <div class="al-radio"></div>
+      <div>
+        <div class="al-choice-title">Every TD</div>
+        <div class="al-choice-sub">Every touchdown in every game</div>
+      </div>
+    </div>
+    <div class="al-choice" data-group="nfl" data-value="team">
+      <div class="al-radio"></div>
+      <div>
+        <div class="al-choice-title">My team only</div>
+        <div class="al-choice-sub">Touchdowns for and against your team</div>
+      </div>
+    </div>
+    <div class="al-team" id="nflPicker">
+      <div class="al-team-logo"><img id="nflLogo" src="https://a.espncdn.com/i/teamlogos/nfl/500/kc.png" alt="Kansas City Chiefs logo"></div>
+      <div class="al-row-text">
+        <div class="al-row-title" id="nflTeamName">Kansas City Chiefs</div>
+        <div class="al-row-sub">Tap to change your team</div>
+      </div>
+      <div class="chev">›</div>
+    </div>
+    <div class="al-hint">Applies when “My team only” is picked above.</div>
+  </div>
+
+  <!-- NBA -->
+  <div class="al-label"><span class="dot"></span>NBA</div>
+  <div class="al-panel">
+    <div class="al-row" data-toggle="nbaFirstBasket">
+      <div class="al-row-icon">🏀</div>
+      <div class="al-row-text">
+        <div class="al-row-title">First-basket calls</div>
+        <div class="al-row-sub">When our first-basket pick scores first</div>
+      </div>
+      <div class="al-switch on" id="tglFirstBasket" role="switch" aria-checked="true"></div>
+    </div>
+    <div class="al-row" data-toggle="nbaFinals">
+      <div class="al-row-icon">📋</div>
+      <div class="al-row-text">
+        <div class="al-row-title">Game finals</div>
+        <div class="al-row-sub">Final score when a game ends</div>
+      </div>
+      <div class="al-switch" id="tglFinals" role="switch" aria-checked="false"></div>
+    </div>
+  </div>
+
+  <!-- SOCCER -->
+  <div class="al-label"><span class="dot"></span>Soccer · Goals</div>
+  <div class="al-panel">
+    <div class="al-row" data-toggle="soccerTeamGoals">
+      <div class="al-row-icon">⚽</div>
+      <div class="al-row-text">
+        <div class="al-row-title">Favorite team goals</div>
+        <div class="al-row-sub">Every goal for your club, all 7 leagues</div>
+      </div>
+      <div class="al-switch on" id="tglSoccer" role="switch" aria-checked="true"></div>
+    </div>
+    <div class="al-team" id="socPicker">
+      <div class="al-team-logo"><img id="socLogo" src="https://a.espncdn.com/i/teamlogos/soccer/500/18966.png" alt="LAFC logo"></div>
+      <div class="al-row-text">
+        <div class="al-row-title" id="socTeamName">LAFC</div>
+        <div class="al-row-sub">Tap to change your club</div>
+      </div>
+      <div class="chev">›</div>
+    </div>
+  </div>
+
+  <!-- QUIET ONES -->
+  <div class="al-label"><span class="dot"></span>Board &amp; Recaps</div>
+  <div class="al-panel">
+    <div class="al-row" data-toggle="boardReady">
+      <div class="al-row-icon">🌅</div>
+      <div class="al-row-text">
+        <div class="al-row-title">Morning board ready</div>
+        <div class="al-row-sub">When today’s prices are live, ~8:53 AM</div>
+      </div>
+      <div class="al-switch on" id="tglBoard" role="switch" aria-checked="true"></div>
+    </div>
+    <div class="al-row" data-toggle="recapReady">
+      <div class="al-row-icon">🌙</div>
+      <div class="al-row-text">
+        <div class="al-row-title">Nightly recap ready</div>
+        <div class="al-row-sub">Grades, Number of the Night, ~10:53 PM</div>
+      </div>
+      <div class="al-switch on" id="tglRecap" role="switch" aria-checked="true"></div>
+    </div>
+  </div>
+
+  <!-- QUIET HOURS -->
+  <div class="al-label"><span class="dot"></span>Quiet Hours</div>
+  <div class="al-panel">
+    <div class="al-row" data-toggle="quietHours">
+      <div class="al-row-icon">😴</div>
+      <div class="al-row-text">
+        <div class="al-row-title">Quiet hours</div>
+        <div class="al-row-sub">No pings while you sleep — goals wait till morning</div>
+      </div>
+      <div class="al-switch on" id="tglQuiet" role="switch" aria-checked="true"></div>
+    </div>
+    <div class="al-row" id="hoursRow">
+      <div class="al-row-text">
+        <div class="al-row-title" style="font-size:14px;font-weight:600;color:#A8B4C8;">Silence from</div>
+      </div>
+      <div class="al-hours-chip" id="hoursChip">11:00 PM – 7:00 AM</div>
+    </div>
+    <div class="al-hint">Tap the hours to try another window.</div>
+  </div>
+
+  <p class="al-footnote"><b>iPhone:</b> push works once Bueno is added to your Home Screen. Android works straight from the browser.</p>
+
+  <div class="al-toast" id="toast"><span class="teal">✓</span>&nbsp;<span class="toast-text">Preferences saved</span></div>
+</div>
+
+<!-- Team picker sheet -->
+<div class="al-sheet" id="pickerSheet" hidden>
+  <div class="al-sheet-card">
+    <div class="al-sheet-head">
+      <h2 id="pickerTitle">Pick your team</h2>
+      <button class="al-sheet-close" id="pickerClose" type="button" aria-label="Close">×</button>
+    </div>
+    <input class="al-sheet-search" id="pickerSearch" type="search" placeholder="Search teams…" autocomplete="off" aria-label="Search teams">
+    <div class="al-sheet-list" id="pickerList"></div>
+  </div>
+</div>
+
+<script src="sports-menu.js"></script>
+<script src="alerts.js"></script>
+<script src="assets/thanksgiving.js"></script>
+</body>
+</html>
