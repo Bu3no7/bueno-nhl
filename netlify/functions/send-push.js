@@ -25,6 +25,26 @@ const webpush = require('web-push');
 const STORE_NAME = 'push-subs';
 const VAPID_SUBJECT = 'mailto:bueno.ventures.sports@gmail.com';
 
+/* Netlify Functions run in Lambda compatibility mode, where the Blobs
+   context is NOT auto-injected: connectLambda(event) reads it from the
+   invocation event (event.blobs + x-nf-* headers). Without this call
+   every store operation throws MissingBlobsEnvironmentError. Guarded so
+   a local test harness (no blobs field, stubbed store) still works. */
+function connectStore(event) {
+  try {
+    if (
+      event &&
+      event.blobs &&
+      typeof blobs.connectLambda === 'function'
+    ) {
+      blobs.connectLambda(event);
+    }
+  } catch (e) {
+    // fall through: store calls will surface a clear error if the real
+    // context is also missing
+  }
+}
+
 /* Current minutes since midnight in America/Phoenix (the app's timezone:
    board/recap times and quiet hours are all Phoenix time). */
 function phoenixMinutes(now) {
@@ -148,6 +168,7 @@ exports.handler = async function (event) {
 
   webpush.setVapidDetails(VAPID_SUBJECT, pub, priv);
 
+  connectStore(event);
   var store = blobs.getStore(STORE_NAME);
   var list;
   try {

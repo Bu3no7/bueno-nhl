@@ -16,6 +16,26 @@ const blobs = require('@netlify/blobs');
 
 const STORE_NAME = 'push-subs';
 
+/* Netlify Functions run in Lambda compatibility mode, where the Blobs
+   context is NOT auto-injected: connectLambda(event) reads it from the
+   invocation event (event.blobs + x-nf-* headers). Without this call
+   every store operation throws MissingBlobsEnvironmentError. Guarded so
+   a local test harness (no blobs field, stubbed store) still works. */
+function connectStore(event) {
+  try {
+    if (
+      event &&
+      event.blobs &&
+      typeof blobs.connectLambda === 'function'
+    ) {
+      blobs.connectLambda(event);
+    }
+  } catch (e) {
+    // fall through: store calls will surface a clear error if the real
+    // context is also missing
+  }
+}
+
 function keyFor(endpoint) {
   return crypto.createHash('sha256').update(String(endpoint)).digest('hex');
 }
@@ -69,6 +89,7 @@ async function handleDelete(body) {
 }
 
 exports.handler = async function (event) {
+  connectStore(event);
   try {
     if (event.httpMethod === 'POST') {
       return await handlePost(JSON.parse(event.body || '{}'));
