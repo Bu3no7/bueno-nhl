@@ -1,1 +1,10 @@
-{"dependencies":{"@netlify/blobs":"11.1.12","web-push":"4.0.0"},"description":"Bueno Sports static site. Runtime dependencies for the Netlify push-notification functions (subscribe + send-push) — Netlify installs these at build time and bundles them into the functions. No build command; the site itself is plain static files.","name":"bueno-nhl","private":true,"version":"1.0.0"}
+{
+ "dependencies": {
+  "@netlify/blobs": "11.1.12",
+  "web-push": "3.6.7"
+ },
+ "description": "Bueno Sports static site. Runtime dependencies for the Netlify push-notification functions (subscribe + send-push) \u2014 Netlify installs these at build time and bundles them into the functions. No build command; the site itself is plain static files.",
+ "name": "bueno-nhl",
+ "private": true,
+ "version": "1.0.0"
+}

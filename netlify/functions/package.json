@@ -1,1 +1,10 @@
-{"dependencies":{"@netlify/blobs":"11.1.12","web-push":"4.0.0"},"description":"Bueno Sports push-notification functions (subscribe + send-push). Deps are installed by Netlify from this file at deploy time.","name":"bueno-push-functions","private":true,"version":"1.0.0"}
+{
+ "dependencies": {
+  "@netlify/blobs": "11.1.12",
+  "web-push": "3.6.7"
+ },
+ "description": "Bueno Sports push-notification functions (subscribe + send-push). Deps are installed by Netlify from this file at deploy time.",
+ "name": "bueno-push-functions",
+ "private": true,
+ "version": "1.0.0"
+}
