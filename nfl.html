@@ -37,7 +37,7 @@
   .weekline,.note,footer{text-shadow:0 1px 6px rgba(0,0,0,.85)}
   .weekline b{color:#fff}
   h2.sec span{letter-spacing:.02em;font-size:11px;color:var(--gold);font-weight:600}
-  .card{background:linear-gradient(155deg,rgba(130,170,255,.15),rgba(10,20,44,.52) 46%,rgba(6,12,26,.62));border:1px solid rgba(165,195,255,.24);border-radius:16px;margin:0 16px 12px;padding:14px;backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.25)}
+  .card{background:linear-gradient(155deg,rgba(130,170,255,.15),rgba(10,20,44,.52) 46%,rgba(6,12,26,.62));border:none;border-radius:16px;margin:0 16px 12px;padding:14px;backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.25)}
   .card.featured{background:linear-gradient(155deg,rgba(232,182,76,.16),rgba(10,20,44,.52) 46%,rgba(6,12,26,.62));border-top:2px solid rgba(232,182,76,.85)}
   .pick .num b{text-shadow:0 0 16px rgba(143,208,255,.35)}
   .team-score-row .score{text-shadow:0 0 18px rgba(232,182,76,.22)}
@@ -130,7 +130,7 @@
   .proj .box{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
   .proj .box b{display:block;font-size:16px}
   .proj .box i{font-style:normal;font-size:9px;letter-spacing:.12em;color:var(--mut)}
-  .field{background:linear-gradient(180deg,#0d2140,#0a1a33);border:1px solid var(--line);border-radius:12px;padding:10px 12px 2px;margin-top:10px;position:relative;overflow:hidden}
+  .field{background:linear-gradient(180deg,#0d2140,#0a1a33);border:none;border-radius:12px;padding:10px 12px 2px;margin-top:10px;position:relative;overflow:hidden}
   .field h4{font-size:11px;letter-spacing:.18em;color:var(--mut);margin-bottom:2px}
   .field p{font-size:11px;color:var(--mut);margin-bottom:2px}
   .ladder{display:flex;gap:6px;margin-top:10px}
@@ -220,7 +220,7 @@
   .sports-tag{color:#3adbe3;font-size:.8rem;font-weight:700}
   .sports-arrow{color:#8b96ab;font-size:1.25rem}
   /* usage · last 5 (display-only player-card section) */
-  .usg{margin-top:10px;background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.42));border:1px solid rgba(165,195,255,.2);border-radius:12px;padding:10px 10px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+  .usg{margin-top:10px;background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.42));border:none;border-radius:12px;padding:10px 10px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
   .usg-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .usg-title{font-size:12px;font-weight:800;letter-spacing:.14em;color:#eef3fb}
   .usg-sub{font-size:9px;font-weight:700;letter-spacing:.08em;color:#9db1d8;text-align:right}
@@ -253,11 +253,11 @@
   .pteam img{width:20px;height:20px;object-fit:contain;flex:none}
   .ppos{color:var(--mut);opacity:.7;font-weight:700;letter-spacing:.06em;font-size:11px}
   #view-player .pmatch{font-size:11px;color:var(--mut);letter-spacing:.08em;margin-top:3px}
-  .phero{margin-left:auto;text-align:center;background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.42));border:1px solid rgba(165,195,255,.2);border-radius:12px;padding:7px 12px 6px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+  .phero{margin-left:auto;text-align:center;background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.42));border:none;border-radius:12px;padding:7px 12px 6px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
   .phero b{display:block;font-size:23px;line-height:1.05;color:var(--gold)}
   .phero span{font-size:9px;letter-spacing:.13em;color:var(--mut);font-weight:700}
-  details.nfl-sec{border-top:1px solid rgba(165,195,255,.16);margin-top:12px}
-  details.nfl-sec:first-child{border-top:none;margin-top:0}
+  details.nfl-sec{border-top:none;margin-top:12px;background-image:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));background-size:calc(100% - 56px) 1px;background-repeat:no-repeat;background-position:right top}
+  details.nfl-sec:first-child{border-top:none;margin-top:0;background-image:none}
   details.nfl-sec summary{list-style:none;cursor:pointer;padding:8px 0 3px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
   details.nfl-sec summary::-webkit-details-marker{display:none}
   details.nfl-sec summary::before{content:'';width:4px;height:14px;border-radius:2px;background:var(--gold);flex:none}

@@ -35,19 +35,19 @@
     color:var(--al-gold);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;padding:0}
   /* Glass panel — the site's spec recipe, same as .mo-card */
   .al-panel{background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55));
-    border:1px solid rgba(165,195,255,.22);border-radius:20px;padding:16px;margin-bottom:14px;
+    border:none;border-radius:20px;padding:16px;margin-bottom:24px;
     backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
   .al-label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--al-gold);
-    margin:4px 4px 8px;display:flex;align-items:center;gap:8px}
+    margin:0 4px 8px;display:flex;align-items:center;gap:8px}
   .al-label .dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--al-gold);box-shadow:0 0 8px rgba(245,185,66,.7)}
   .al-row{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;user-select:none}
-  .al-row + .al-row{border-top:1px solid rgba(165,195,255,.12)}
+  .al-row + .al-row{border-top:none;background-image:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));background-size:calc(100% - 56px) 1px;background-repeat:no-repeat;background-position:right top}
   .al-row-text{flex:1;min-width:0}
   .al-row-title{font-size:15px;font-weight:700;line-height:1.25}
   .al-row-sub{font-size:12px;color:#A8B4C8;line-height:1.4;margin-top:2px}
   .al-row-icon{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;
-    font-size:17px;background:rgba(245,185,66,.10);border:1px solid rgba(245,185,66,.30)}
+    font-size:17px;background:rgba(245,185,66,.10);border:none}
   /* Toggle switch — gold when on */
   .al-switch{width:50px;height:30px;flex:none;border-radius:999px;background:rgba(120,133,155,.45);
     border:1px solid rgba(165,195,255,.25);position:relative;transition:background .2s ease;cursor:pointer}
@@ -57,7 +57,7 @@
   .al-switch.on::after{transform:translateX(20px)}
   /* Radio choices */
   .al-choice{display:flex;align-items:flex-start;gap:12px;padding:11px 2px;cursor:pointer;user-select:none}
-  .al-choice + .al-choice{border-top:1px solid rgba(165,195,255,.10)}
+  .al-choice + .al-choice{border-top:none;background-image:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));background-size:calc(100% - 56px) 1px;background-repeat:no-repeat;background-position:right top}
   .al-radio{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid rgba(165,195,255,.45);margin-top:1px;position:relative}
   .al-choice.selected .al-radio{border-color:var(--al-gold)}
   .al-choice.selected .al-radio::after{content:"";position:absolute;inset:3px;border-radius:50%;
@@ -68,7 +68,8 @@
     background:var(--al-gold);border-radius:999px;padding:3px 7px}
   /* Team picker — real logo + full name */
   .al-team{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px 12px;border-radius:14px;
-    background:rgba(245,185,66,.07);border:1px solid rgba(245,185,66,.30);cursor:pointer;user-select:none}
+    background:rgba(245,185,66,.10);border:none;cursor:pointer;user-select:none}
+  .al-team .chk{color:var(--al-gold);font-weight:700;margin-left:auto}
   .al-team-logo{width:42px;height:42px;flex:none;border-radius:50%;background:#FFFFFF;border:2px solid var(--al-gold);
     box-shadow:0 0 0 2px rgba(6,12,26,.6),0 0 12px rgba(245,185,66,.45);
     display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -102,7 +103,7 @@
   .al-sheet-card{width:100%;max-width:560px;max-height:82vh;overflow:hidden;display:flex;flex-direction:column;
     border-radius:22px 22px 0 0;padding:16px 16px 28px;
     background:linear-gradient(155deg,rgba(26,44,80,.92),rgba(7,11,18,.96));
-    border:1px solid rgba(165,195,255,.22);border-bottom:none;
+    border:none;
     backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35)}
   .al-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
   .al-sheet-head h2{font-size:17px;font-weight:800}
@@ -113,7 +114,7 @@
   .al-sheet-search:focus{border-color:var(--al-gold)}
   .al-sheet-list{overflow-y:auto;display:flex;flex-direction:column}
   .al-picker-item{display:flex;align-items:center;gap:12px;padding:10px 4px;background:none;border:none;
-    border-top:1px solid rgba(165,195,255,.10);color:#F2F5F9;font:inherit;font-size:15px;font-weight:600;
+    background-image:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));background-size:calc(100% - 56px) 1px;background-repeat:no-repeat;background-position:right top;color:#F2F5F9;font:inherit;font-size:15px;font-weight:600;
     text-align:left;cursor:pointer;width:100%}
   .al-picker-item img{width:34px;height:34px;flex:none;border-radius:50%;background:#fff;object-fit:contain;padding:2px}
   .al-picker-empty{color:#78859B;font-size:13px;padding:14px 4px;text-align:center}
@@ -176,6 +177,7 @@
         <div class="al-row-title" id="nhlTeamName">Colorado Avalanche</div>
         <div class="al-row-sub">Tap to change your team</div>
       </div>
+      <span class="chk">✓</span>
       <div class="chev">›</div>
     </div>
     <div class="al-hint">Applies when “My team only” is picked above.</div>
@@ -211,6 +213,7 @@
         <div class="al-row-title" id="nflTeamName">Kansas City Chiefs</div>
         <div class="al-row-sub">Tap to change your team</div>
       </div>
+      <span class="chk">✓</span>
       <div class="chev">›</div>
     </div>
     <div class="al-hint">Applies when “My team only” is picked above.</div>
@@ -254,6 +257,7 @@
         <div class="al-row-title" id="socTeamName">LAFC</div>
         <div class="al-row-sub">Tap to change your club</div>
       </div>
+      <span class="chk">✓</span>
       <div class="chev">›</div>
     </div>
   </div>

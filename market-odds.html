@@ -37,7 +37,7 @@
   .mo-sub{color:var(--mo-muted);margin:0 0 12px;max-width:900px;font-size:.92rem}
   .mo-wrap h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mo-gold);margin:26px 0 10px}
   .mo-card{background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55));
-    border:1px solid rgba(165,195,255,.22);border-radius:18px;padding:16px 18px;
+    border:none;border-radius:18px;padding:16px 18px;
     backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 14px 34px rgba(0,0,0,.32)}
   .mo-card p{margin:.35em 0}
@@ -45,7 +45,7 @@
   /* How to read it: the site's collapsible-card pattern (nhl.html
      .card-collapse) — one glass row, closed by default, tap to expand. */
   .mo-howto{margin:0 0 6px;background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55));
-    border:1px solid rgba(165,195,255,.22);border-radius:18px;
+    border:none;border-radius:18px;
     backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 14px 34px rgba(0,0,0,.32)}
   .mo-howto summary{list-style:none;cursor:pointer;padding:.9rem 1.1rem;font-size:1rem;font-weight:700;color:var(--mo-text)}
@@ -58,7 +58,7 @@
   /* Sport tabs: the site's underline-tab pattern (nba.html .fb-menu-item,
      styles.css .tab) — transparent, muted, active = gold text + gold rule. */
   .mo-sport-tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px;margin:4px 0 12px;
-    border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    border-bottom:1px solid rgba(255,255,255,.08)}
   .mo-sport-tabs::-webkit-scrollbar{display:none}
   .mo-sport-tab{flex:0 0 auto;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);
     padding:.7rem .65rem;font:inherit;font-size:.98rem;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -75,15 +75,15 @@
   .mo-wrap select{min-width:210px}
   .mo-meta-line{color:var(--mo-muted);font-size:13px;margin:0 0 10px}
   .mo-meta-line b{color:var(--mo-text)}
-  .mo-table-scroll{overflow:auto;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);
-    max-height:78vh;background:var(--panel)}
+  .mo-table-scroll{overflow:auto;border:none;border-radius:var(--radius);box-shadow:var(--shadow-sm);
+    max-height:78vh;background:var(--panel3)}
   .mo-table-scroll table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.9rem;
     background:linear-gradient(155deg,rgba(130,170,255,.13),rgba(6,12,26,.55))}
   .mo-table-scroll thead th{position:sticky;top:0;z-index:5;background:#101724;color:var(--muted);font-size:.74rem;
     font-weight:700;letter-spacing:.6px;text-transform:uppercase;text-align:left;padding:.6rem .75rem;
-    border-bottom:1px solid var(--border);white-space:nowrap}
+    border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
   .mo-table-scroll thead th.book{max-width:86px;overflow:hidden;text-overflow:ellipsis}
-  .mo-table-scroll tbody td{padding:.6rem .75rem;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+  .mo-table-scroll tbody td{padding:.6rem .75rem;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
   .mo-table-scroll tbody tr:hover td{background:rgba(58,219,227,.05)}
   .mo-table-scroll td.sticky, .mo-table-scroll th.sticky{position:sticky;left:0;z-index:4;
     background:linear-gradient(155deg,rgba(26,44,80,.82),rgba(7,11,18,.88));
@@ -106,7 +106,7 @@
   .mo-notes{font-size:14px}
   .mo-notes li{margin:.5em 0}
   .mo-notes b{color:var(--mo-gold)}
-  .mo-wrap footer{color:var(--mo-muted);font-size:12px;margin-top:30px;border-top:1px solid var(--mo-line);padding-top:14px}
+  .mo-wrap footer{color:var(--mo-muted);font-size:12px;margin-top:30px;border-top:1px solid rgba(255,255,255,.07);padding-top:14px}
   .mo-error{display:none;background:rgba(224,90,78,.12);border:1px solid rgba(224,90,78,.45);
     border-radius:12px;padding:14px 16px;margin:18px 0;color:#f3c1bd}
 </style>
