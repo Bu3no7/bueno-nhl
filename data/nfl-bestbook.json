@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-10T18:09:00Z",
+ "builtAt": "2026-12-10T23:15:33Z",
  "week": 14,
  "players": {
   "3042519": {
@@ -8,26 +8,50 @@
      {
       "id": "kalshi",
       "book": "Kalshi",
-      "odds": "+163",
-      "dec": 2.6316
+      "odds": "+178",
+      "dec": 2.7778
      },
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+163",
-      "dec": 2.6316
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+163",
-      "dec": 2.6316
+      "odds": "+178",
+      "dec": 2.7778
      },
      {
       "id": "px",
       "book": "ProphetX",
+      "odds": "+166",
+      "dec": 2.6603
+     },
+     {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+163",
+      "dec": 2.63
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
       "odds": "+160",
-      "dec": 2.6001
+      "dec": 2.6
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+160",
+      "dec": 2.6
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+160",
+      "dec": 2.6
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+160",
+      "dec": 2.6
      },
      {
       "id": "pb",
@@ -36,133 +60,115 @@
       "dec": 2.55
      },
      {
-      "id": "fd",
-      "book": "FanDuel",
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+152",
+      "dec": 2.52
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+152",
+      "dec": 2.52
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
       "odds": "+150",
       "dec": 2.5
      },
      {
       "id": "bwy",
       "book": "Betway",
-      "odds": "+145",
-      "dec": 2.45
+      "odds": "+150",
+      "dec": 2.5
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+145",
-      "dec": 2.45
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+145",
-      "dec": 2.45
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+150",
+      "dec": 2.5
      },
      {
       "id": "hr",
       "book": "Hard Rock",
-      "odds": "+145",
-      "dec": 2.45
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+145",
-      "dec": 2.45
+      "odds": "+150",
+      "dec": 2.5
      },
      {
       "id": "novigp",
       "book": "Novig",
-      "odds": "+141",
-      "dec": 2.4096
+      "odds": "+150",
+      "dec": 2.5
      },
      {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+140",
-      "dec": 2.4
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+140",
-      "dec": 2.4
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+140",
-      "dec": 2.4
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+150",
+      "dec": 2.5
      },
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+138",
-      "dec": 2.38
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+138",
-      "dec": 2.38
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+138",
-      "dec": 2.38
-     },
-     {
-      "id": "b105",
-      "book": "Bet105",
-      "odds": "+137",
-      "dec": 2.37
-     },
-     {
-      "id": "pin",
-      "book": "Pinnacle",
-      "odds": "+137",
-      "dec": 2.37
+      "odds": "+145",
+      "dec": 2.45
      },
      {
       "id": "bol",
       "book": "BetOnline",
-      "odds": "+135",
-      "dec": 2.35
+      "odds": "+145",
+      "dec": 2.45
      },
      {
-      "id": "fliff",
-      "book": "Fliff",
-      "odds": "+135",
-      "dec": 2.35
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+145",
+      "dec": 2.45
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+145",
+      "dec": 2.45
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+133",
-      "dec": 2.33
+      "odds": "+143",
+      "dec": 2.43
      },
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+133",
-      "dec": 2.33
+      "id": "fliff",
+      "book": "Fliff",
+      "odds": "+140",
+      "dec": 2.4
      },
      {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+118",
-      "dec": 2.18
+      "odds": "+129",
+      "dec": 2.29
      }
     ],
     "our": 0.2917,
     "book": "Kalshi",
-    "odds": "+163",
-    "dec": 2.6316
+    "odds": "+178",
+    "dec": 2.7778
    },
    "P2TD": {
     "pills": [
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+1200",
+      "dec": 13.0
+     },
      {
       "id": "kalshi",
       "book": "Kalshi",
@@ -172,12 +178,6 @@
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+1150",
-      "dec": 12.5
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
       "odds": "+1150",
       "dec": 12.5
      },
@@ -200,16 +200,16 @@
       "dec": 11.97
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+1000",
-      "dec": 11.0
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+1069",
+      "dec": 11.69
      },
      {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+1000",
-      "dec": 11.0
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+1050",
+      "dec": 11.5
      },
      {
       "id": "tsb",
@@ -220,20 +220,38 @@
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+900",
-      "dec": 10.0
+      "odds": "+950",
+      "dec": 10.5
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+950",
+      "dec": 10.5
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+900",
-      "dec": 10.0
+      "odds": "+950",
+      "dec": 10.5
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+900",
-      "dec": 10.0
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+950",
+      "dec": 10.5
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+950",
+      "dec": 10.5
+     },
+     {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+940",
+      "dec": 10.4
      },
      {
       "id": "pb",
@@ -242,58 +260,28 @@
       "dec": 10.0
      },
      {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
+      "id": "hr",
+      "book": "Hard Rock",
       "odds": "+850",
       "dec": 9.5
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+840",
-      "dec": 9.4
-     },
-     {
-      "id": "hr",
-      "book": "Hard Rock",
+      "id": "bwy",
+      "book": "Betway",
       "odds": "+800",
       "dec": 9.0
      },
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+755",
-      "dec": 8.55
-     },
-     {
-      "id": "bwy",
-      "book": "Betway",
-      "odds": "+750",
-      "dec": 8.5
-     },
-     {
       "id": "novigp",
       "book": "Novig",
-      "odds": "+733",
-      "dec": 8.3333
+      "odds": "+770",
+      "dec": 8.6957
      }
     ],
     "our": 0.0805,
-    "book": "Kalshi",
-    "odds": "+1150",
-    "dec": 12.5
+    "book": "Bovada",
+    "odds": "+1200",
+    "dec": 13.0
    }
   },
   "4569173": {
@@ -312,16 +300,16 @@
       "dec": 2.2222
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+122",
-      "dec": 2.2222
-     },
-     {
       "id": "px",
       "book": "ProphetX",
-      "odds": "+120",
-      "dec": 2.2002
+      "odds": "+115",
+      "dec": 2.1501
+     },
+     {
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+104",
+      "dec": 2.04
      },
      {
       "id": "dkp",
@@ -330,44 +318,38 @@
       "dec": 2.04
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+102",
-      "dec": 2.0202
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+104",
+      "dec": 2.04
      },
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+102",
-      "dec": 2.02
-     },
-     {
-      "id": "b105",
-      "book": "Bet105",
-      "odds": "+102",
-      "dec": 2.02
-     },
-     {
-      "id": "pin",
-      "book": "Pinnacle",
-      "odds": "+102",
-      "dec": 2.02
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+102",
-      "dec": 2.02
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+102",
-      "dec": 2.02
+      "odds": "+100",
+      "dec": 2.0
      },
      {
       "id": "mgm",
       "book": "BetMGM",
+      "odds": "+100",
+      "dec": 2.0
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+100",
+      "dec": 2.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+100",
+      "dec": 2.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
       "odds": "+100",
       "dec": 2.0
      },
@@ -378,16 +360,28 @@
       "dec": 2.0
      },
      {
-      "id": "tsb",
-      "book": "theScore",
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+100",
       "dec": 2.0
      },
      {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "-104",
-      "dec": 1.9615
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+100",
+      "dec": 2.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+100",
+      "dec": 2.0
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+100",
+      "dec": 2.0
      },
      {
       "id": "bol",
@@ -396,58 +390,46 @@
       "dec": 1.9524
      },
      {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "-105",
-      "dec": 1.9524
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "-105",
-      "dec": 1.9524
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "-105",
-      "dec": 1.9524
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "-105",
-      "dec": 1.9524
-     },
-     {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "-105",
-      "dec": 1.9524
-     },
-     {
       "id": "bwy",
       "book": "Betway",
-      "odds": "-110",
-      "dec": 1.9091
-     },
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "-110",
-      "dec": 1.9091
+      "odds": "-105",
+      "dec": 1.9524
      },
      {
       "id": "hr",
       "book": "Hard Rock",
+      "odds": "-105",
+      "dec": 1.9524
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "-106",
+      "dec": 1.9434
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
       "odds": "-110",
       "dec": 1.9091
      },
      {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "-110",
+      "dec": 1.9091
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "-113",
+      "dec": 1.8868
+     },
+     {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "-122",
-      "dec": 1.8197
+      "odds": "-121",
+      "dec": 1.8264
      }
     ],
     "our": 0.439,
@@ -464,32 +446,26 @@
       "dec": 8.3333
      },
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+733",
-      "dec": 8.3333
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+733",
-      "dec": 8.3333
-     },
-     {
       "id": "px",
       "book": "ProphetX",
       "odds": "+730",
       "dec": 8.2988
      },
      {
-      "id": "bally",
-      "book": "Bally Bet",
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+700",
+      "dec": 8.0
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
       "odds": "+650",
       "dec": 7.5
      },
      {
-      "id": "brs",
-      "book": "BetRivers",
+      "id": "dk",
+      "book": "DraftKings",
       "odds": "+650",
       "dec": 7.5
      },
@@ -500,44 +476,32 @@
       "dec": 7.5
      },
      {
-      "id": "ub",
-      "book": "Unibet",
+      "id": "onyx",
+      "book": "Onyx",
       "odds": "+650",
       "dec": 7.5
+     },
+     {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+600",
+      "dec": 7.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
       "odds": "+600",
       "dec": 7.0
      },
@@ -554,6 +518,24 @@
       "dec": 6.71
      },
      {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+550",
+      "dec": 6.5
+     },
+     {
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+550",
+      "dec": 6.5
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+550",
+      "dec": 6.5
+     },
+     {
       "id": "mgm",
       "book": "BetMGM",
       "odds": "+525",
@@ -566,22 +548,16 @@
       "dec": 6.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "hr",
+      "book": "Hard Rock",
       "odds": "+500",
       "dec": 6.0
      },
      {
-      "id": "hr",
-      "book": "Hard Rock",
-      "odds": "+475",
-      "dec": 5.75
-     },
-     {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+460",
-      "dec": 5.6
+      "odds": "+470",
+      "dec": 5.7
      }
     ],
     "our": 0.1212,
@@ -615,10 +591,16 @@
       "dec": 3.0303
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+203",
-      "dec": 3.0303
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+200",
+      "dec": 3.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+200",
+      "dec": 3.0
      },
      {
       "id": "fd",
@@ -627,8 +609,14 @@
       "dec": 3.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+200",
+      "dec": 3.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
       "odds": "+200",
       "dec": 3.0
      },
@@ -639,20 +627,14 @@
       "dec": 2.9603
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+190",
-      "dec": 2.9
-     },
-     {
       "id": "hr",
       "book": "Hard Rock",
-      "odds": "+190",
-      "dec": 2.9
+      "odds": "+195",
+      "dec": 2.95
      },
      {
-      "id": "onyx",
-      "book": "Onyx",
+      "id": "mgm",
+      "book": "BetMGM",
       "odds": "+190",
       "dec": 2.9
      },
@@ -663,14 +645,8 @@
       "dec": 2.85
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+185",
-      "dec": 2.85
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+185",
       "dec": 2.85
      },
@@ -679,6 +655,12 @@
       "book": "theScore",
       "odds": "+185",
       "dec": 2.85
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+182",
+      "dec": 2.8169
      },
      {
       "id": "b105",
@@ -693,14 +675,38 @@
       "dec": 2.8
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+178",
-      "dec": 2.7778
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+175",
+      "dec": 2.75
      },
      {
       "id": "bol",
       "book": "BetOnline",
+      "odds": "+175",
+      "dec": 2.75
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+175",
+      "dec": 2.75
+     },
+     {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+175",
+      "dec": 2.75
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+175",
+      "dec": 2.75
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
       "odds": "+175",
       "dec": 2.75
      },
@@ -715,42 +721,6 @@
       "book": "Fliff",
       "odds": "+170",
       "dec": 2.7
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+165",
-      "dec": 2.65
-     },
-     {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+163",
-      "dec": 2.63
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+163",
-      "dec": 2.63
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+163",
-      "dec": 2.63
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+163",
-      "dec": 2.63
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+154",
-      "dec": 2.54
      }
     ],
     "our": 0.375,
@@ -761,22 +731,22 @@
    "P2TD": {
     "pills": [
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+1601",
-      "dec": 17.0068
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+1718",
+      "dec": 18.1818
      },
      {
       "id": "fd",
       "book": "FanDuel",
-      "odds": "+1600",
-      "dec": 17.0
+      "odds": "+1700",
+      "dec": 18.0
      },
      {
       "id": "onyx",
       "book": "Onyx",
-      "odds": "+1596",
-      "dec": 16.96
+      "odds": "+1696",
+      "dec": 17.96
      },
      {
       "id": "kalshi",
@@ -785,28 +755,28 @@
       "dec": 16.6667
      },
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+1567",
-      "dec": 16.6667
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+1567",
-      "dec": 16.6667
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+1550",
+      "dec": 16.5017
      },
      {
       "id": "bov",
       "book": "Bovada",
-      "odds": "+1400",
-      "dec": 15.0
+      "odds": "+1500",
+      "dec": 16.0
      },
      {
       "id": "dk",
       "book": "DraftKings",
-      "odds": "+1400",
-      "dec": 15.0
+      "odds": "+1500",
+      "dec": 16.0
+     },
+     {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+1459",
+      "dec": 15.59
      },
      {
       "id": "fan",
@@ -815,40 +785,52 @@
       "dec": 15.0
      },
      {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+1400",
+      "dec": 15.0
+     },
+     {
       "id": "tsb",
       "book": "theScore",
       "odds": "+1400",
       "dec": 15.0
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1329",
-      "dec": 14.2857
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+1200",
-      "dec": 13.0
-     },
-     {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+1100",
-      "dec": 12.0
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+1100",
-      "dec": 12.0
+      "odds": "+1300",
+      "dec": 14.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+1100",
-      "dec": 12.0
+      "odds": "+1300",
+      "dec": 14.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+1300",
+      "dec": 14.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+1300",
+      "dec": 14.0
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+1233",
+      "dec": 13.3333
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+1150",
+      "dec": 12.5
      },
      {
       "id": "hr",
@@ -863,34 +845,16 @@
       "dec": 12.0
      },
      {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+1100",
-      "dec": 12.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+1100",
-      "dec": 12.0
-     },
-     {
       "id": "bwy",
       "book": "Betway",
       "odds": "+1000",
       "dec": 11.0
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+947",
-      "dec": 10.47
      }
     ],
     "our": 0.1035,
-    "book": "ProphetX",
-    "odds": "+1601",
-    "dec": 17.0068
+    "book": "Novig",
+    "odds": "+1718",
+    "dec": 18.1818
    }
   },
   "4262921": {
@@ -899,86 +863,62 @@
      {
       "id": "kalshi",
       "book": "Kalshi",
-      "odds": "+144",
-      "dec": 2.439
-     },
-     {
-      "id": "b105",
-      "book": "Bet105",
-      "odds": "+143",
-      "dec": 2.43
-     },
-     {
-      "id": "pin",
-      "book": "Pinnacle",
-      "odds": "+143",
-      "dec": 2.43
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+142",
-      "dec": 2.4201
+      "odds": "+133",
+      "dec": 2.3256
      },
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+141",
-      "dec": 2.4096
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+138",
-      "dec": 2.381
+      "odds": "+133",
+      "dec": 2.3256
      },
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+135",
-      "dec": 2.35
+      "odds": "+130",
+      "dec": 2.3
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+135",
-      "dec": 2.35
+      "odds": "+130",
+      "dec": 2.3
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+135",
-      "dec": 2.35
+      "odds": "+130",
+      "dec": 2.3
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+126",
+      "dec": 2.2599
      },
      {
       "id": "mgm",
       "book": "BetMGM",
-      "odds": "+130",
-      "dec": 2.3
-     },
-     {
-      "id": "bol",
-      "book": "BetOnline",
-      "odds": "+130",
-      "dec": 2.3
+      "odds": "+125",
+      "dec": 2.25
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+130",
-      "dec": 2.3
-     },
-     {
-      "id": "fliff",
-      "book": "Fliff",
       "odds": "+125",
       "dec": 2.25
      },
      {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+125",
-      "dec": 2.25
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+123",
+      "dec": 2.23
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+123",
+      "dec": 2.23
      },
      {
       "id": "pb",
@@ -987,14 +927,32 @@
       "dec": 2.2
      },
      {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+120",
+      "dec": 2.2
+     },
+     {
       "id": "novigp",
       "book": "Novig",
-      "odds": "+120",
-      "dec": 2.1978
+      "odds": "+117",
+      "dec": 2.1739
      },
      {
       "id": "bwy",
       "book": "Betway",
+      "odds": "+115",
+      "dec": 2.15
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+115",
+      "dec": 2.15
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
       "odds": "+115",
       "dec": 2.15
      },
@@ -1005,8 +963,8 @@
       "dec": 2.15
      },
      {
-      "id": "hr",
-      "book": "Hard Rock",
+      "id": "fliff",
+      "book": "Fliff",
       "odds": "+115",
       "dec": 2.15
      },
@@ -1017,20 +975,14 @@
       "dec": 2.13
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+110",
-      "dec": 2.1
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+110",
-      "dec": 2.1
-     },
-     {
       "id": "fan",
       "book": "Fanatics",
+      "odds": "+110",
+      "dec": 2.1
+     },
+     {
+      "id": "hr",
+      "book": "Hard Rock",
       "odds": "+110",
       "dec": 2.1
      },
@@ -1041,114 +993,108 @@
       "dec": 2.1
      },
      {
+      "id": "bol",
+      "book": "BetOnline",
+      "odds": "+105",
+      "dec": 2.05
+     },
+     {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+100",
-      "dec": 2.0
+      "odds": "+101",
+      "dec": 2.01
      }
     ],
     "our": 0.4046,
     "book": "Kalshi",
-    "odds": "+144",
-    "dec": 2.439
+    "odds": "+133",
+    "dec": 2.3256
    },
    "P2TD": {
     "pills": [
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+950",
-      "dec": 10.5
+      "odds": "+900",
+      "dec": 10.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+950",
-      "dec": 10.5
+      "odds": "+900",
+      "dec": 10.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+950",
-      "dec": 10.5
+      "odds": "+900",
+      "dec": 10.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+950",
-      "dec": 10.5
-     },
-     {
-      "id": "kalshi",
-      "book": "Kalshi",
       "odds": "+900",
       "dec": 10.0
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+852",
-      "dec": 9.5238
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+810",
-      "dec": 9.0992
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+800",
-      "dec": 9.0
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+775",
-      "dec": 8.75
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+750",
-      "dec": 8.5
-     },
-     {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+750",
-      "dec": 8.5
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+750",
-      "dec": 8.5
      },
      {
       "id": "bov",
       "book": "Bovada",
-      "odds": "+700",
-      "dec": 8.0
+      "odds": "+850",
+      "dec": 9.5
      },
      {
       "id": "dk",
       "book": "DraftKings",
-      "odds": "+700",
-      "dec": 8.0
+      "odds": "+850",
+      "dec": 9.5
+     },
+     {
+      "id": "kalshi",
+      "book": "Kalshi",
+      "odds": "+809",
+      "dec": 9.0909
+     },
+     {
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+809",
+      "dec": 9.0909
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+800",
+      "dec": 9.0
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+800",
+      "dec": 9.0
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+750",
+      "dec": 8.5034
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+750",
+      "dec": 8.5
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+750",
+      "dec": 8.5
      },
      {
       "id": "onyx",
       "book": "Onyx",
-      "odds": "+700",
-      "dec": 8.0
+      "odds": "+746",
+      "dec": 8.46
      },
      {
       "id": "dkp",
@@ -1163,48 +1109,42 @@
       "dec": 7.6923
      },
      {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+660",
+      "dec": 7.6
+     },
+     {
       "id": "hr",
       "book": "Hard Rock",
       "odds": "+650",
       "dec": 7.5
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+650",
       "dec": 7.5
      },
      {
       "id": "bwy",
       "book": "Betway",
-      "odds": "+550",
-      "dec": 6.5
+      "odds": "+600",
+      "dec": 7.0
      }
     ],
     "our": 0.0649,
     "book": "Bally Bet",
-    "odds": "+950",
-    "dec": 10.5
+    "odds": "+900",
+    "dec": 10.0
    }
   },
   "4036133": {
    "ATD": {
     "pills": [
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+277",
-      "dec": 3.7736
-     },
-     {
       "id": "kalshi",
       "book": "Kalshi",
-      "odds": "+270",
-      "dec": 3.7037
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
       "odds": "+270",
       "dec": 3.7037
      },
@@ -1215,40 +1155,28 @@
       "dec": 3.6
      },
      {
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+257",
+      "dec": 3.5714
+     },
+     {
       "id": "bov",
       "book": "Bovada",
-      "odds": "+260",
-      "dec": 3.6
+      "odds": "+255",
+      "dec": 3.55
      },
      {
       "id": "dk",
       "book": "DraftKings",
-      "odds": "+260",
-      "dec": 3.6
-     },
-     {
-      "id": "hr",
-      "book": "Hard Rock",
-      "odds": "+260",
-      "dec": 3.6
+      "odds": "+255",
+      "dec": 3.55
      },
      {
       "id": "px",
       "book": "ProphetX",
-      "odds": "+255",
-      "dec": 3.5499
-     },
-     {
-      "id": "bally",
-      "book": "Bally Bet",
       "odds": "+250",
-      "dec": 3.5
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+250",
-      "dec": 3.5
+      "dec": 3.5002
      },
      {
       "id": "bwy",
@@ -1263,34 +1191,34 @@
       "dec": 3.5
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
+      "id": "hr",
+      "book": "Hard Rock",
       "odds": "+250",
       "dec": 3.5
+     },
+     {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+240",
+      "dec": 3.4
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+240",
+      "dec": 3.4
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+240",
+      "dec": 3.4
      },
      {
       "id": "onyx",
       "book": "Onyx",
-      "odds": "+250",
-      "dec": 3.5
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+250",
-      "dec": 3.5
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+250",
-      "dec": 3.5
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+250",
-      "dec": 3.5
+      "odds": "+240",
+      "dec": 3.4
      },
      {
       "id": "pb",
@@ -1299,28 +1227,34 @@
       "dec": 3.4
      },
      {
-      "id": "fliff",
-      "book": "Fliff",
-      "odds": "+230",
-      "dec": 3.3
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+240",
+      "dec": 3.4
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+240",
+      "dec": 3.4
      },
      {
       "id": "b105",
       "book": "Bet105",
-      "odds": "+228",
-      "dec": 3.28
+      "odds": "+231",
+      "dec": 3.31
      },
      {
       "id": "pin",
       "book": "Pinnacle",
-      "odds": "+228",
-      "dec": 3.28
+      "odds": "+231",
+      "dec": 3.31
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+228",
-      "dec": 3.2787
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+225",
+      "dec": 3.25
      },
      {
       "id": "dkp",
@@ -1329,55 +1263,37 @@
       "dec": 3.24
      },
      {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+222",
+      "dec": 3.22
+     },
+     {
       "id": "bol",
       "book": "BetOnline",
       "odds": "+220",
       "dec": 3.2
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+218",
-      "dec": 3.18
+      "id": "fliff",
+      "book": "Fliff",
+      "odds": "+220",
+      "dec": 3.2
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+217",
+      "dec": 3.1746
      }
     ],
     "our": 0.3265,
-    "book": "Novig",
-    "odds": "+277",
-    "dec": 3.7736
+    "book": "Kalshi",
+    "odds": "+270",
+    "dec": 3.7037
    },
    "P2TD": {
     "pills": [
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+2500",
-      "dec": 26.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+2500",
-      "dec": 26.0
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+2500",
-      "dec": 26.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+2500",
-      "dec": 26.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+2497",
-      "dec": 25.974
-     },
      {
       "id": "kalshi",
       "book": "Kalshi",
@@ -1391,8 +1307,8 @@
       "dec": 25.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
+      "id": "px",
+      "book": "ProphetX",
       "odds": "+2400",
       "dec": 25.0
      },
@@ -1403,14 +1319,14 @@
       "dec": 23.5
      },
      {
-      "id": "bally",
-      "book": "Bally Bet",
+      "id": "bov",
+      "book": "Bovada",
       "odds": "+2200",
       "dec": 23.0
      },
      {
-      "id": "brs",
-      "book": "BetRivers",
+      "id": "dk",
+      "book": "DraftKings",
       "odds": "+2200",
       "dec": 23.0
      },
@@ -1421,20 +1337,44 @@
       "dec": 23.0
      },
      {
-      "id": "ub",
-      "book": "Unibet",
+      "id": "fan",
+      "book": "Fanatics",
       "odds": "+2200",
       "dec": 23.0
      },
      {
-      "id": "parx",
-      "book": "betPARX",
+      "id": "onyx",
+      "book": "Onyx",
       "odds": "+2200",
       "dec": 23.0
      },
      {
       "id": "rebet",
       "book": "Rebet",
+      "odds": "+2100",
+      "dec": 22.0
+     },
+     {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+2000",
+      "dec": 21.0
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+2000",
+      "dec": 21.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+2000",
+      "dec": 21.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
       "odds": "+2000",
       "dec": 21.0
      },
@@ -1453,20 +1393,14 @@
      {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+1500",
-      "dec": 16.0
+      "odds": "+1600",
+      "dec": 17.0
      },
      {
       "id": "dkp",
       "book": "DK Predictions",
       "odds": "+1459",
       "dec": 15.59
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1329",
-      "dec": 14.2857
      },
      {
       "id": "bwy",
@@ -1476,9 +1410,9 @@
      }
     ],
     "our": 0.0527,
-    "book": "Bovada",
-    "odds": "+2500",
-    "dec": 26.0
+    "book": "Kalshi",
+    "odds": "+2400",
+    "dec": 25.0
    },
    "REC": {
     "line": 4.5,
@@ -1500,16 +1434,22 @@
    "ATD": {
     "pills": [
      {
-      "id": "bov",
-      "book": "Bovada",
+      "id": "fd",
+      "book": "FanDuel",
       "odds": "+700",
       "dec": 8.0
      },
      {
-      "id": "dk",
-      "book": "DraftKings",
+      "id": "onyx",
+      "book": "Onyx",
       "odds": "+700",
       "dec": 8.0
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+680",
+      "dec": 7.8003
      },
      {
       "id": "kalshi",
@@ -1518,50 +1458,38 @@
       "dec": 7.6923
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
+      "id": "novig",
+      "book": "Novig",
       "odds": "+669",
       "dec": 7.6923
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+650",
-      "dec": 7.5019
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
+      "id": "fan",
+      "book": "Fanatics",
       "odds": "+650",
       "dec": 7.5
      },
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+641",
-      "dec": 7.4074
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+650",
+      "dec": 7.5
+     },
+     {
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+608",
+      "dec": 7.08
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+608",
+      "dec": 7.08
      },
      {
       "id": "mgm",
       "book": "BetMGM",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "pb",
-      "book": "PointsBet",
       "odds": "+600",
       "dec": 7.0
      },
@@ -1578,10 +1506,16 @@
       "dec": 6.75
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+567",
-      "dec": 6.6667
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+550",
+      "dec": 6.5
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+525",
+      "dec": 6.25
      },
      {
       "id": "dkp",
@@ -1596,16 +1530,22 @@
       "dec": 6.1
      },
      {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+510",
+      "dec": 6.1
+     },
+     {
       "id": "bwy",
       "book": "Betway",
       "odds": "+500",
       "dec": 6.0
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+450",
-      "dec": 5.5
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+471",
+      "dec": 5.7143
      },
      {
       "id": "bally",
@@ -1633,7 +1573,7 @@
      }
     ],
     "our": 0.165,
-    "book": "Bovada",
+    "book": "FanDuel",
     "odds": "+700",
     "dec": 8.0
    },
@@ -1646,22 +1586,10 @@
       "dec": 101.0
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+9000",
-      "dec": 91.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+9000",
-      "dec": 91.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+9000",
-      "dec": 91.0
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+9369",
+      "dec": 94.69
      },
      {
       "id": "fan",
@@ -1670,22 +1598,34 @@
       "dec": 81.0
      },
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+6150",
-      "dec": 62.5
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+6000",
-      "dec": 61.0
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+7000",
+      "dec": 71.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+5400",
-      "dec": 55.0
+      "odds": "+6400",
+      "dec": 65.0
+     },
+     {
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+5000",
+      "dec": 51.0
      },
      {
       "id": "kalshi",
@@ -1694,8 +1634,8 @@
       "dec": 50.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
+      "id": "novig",
+      "book": "Novig",
       "odds": "+4900",
       "dec": 50.0
      },
@@ -1736,12 +1676,6 @@
       "dec": 33.0033
      },
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+3004",
-      "dec": 31.04
-     },
-     {
       "id": "bwy",
       "book": "Betway",
       "odds": "+1800",
@@ -1773,52 +1707,16 @@
    "ATD": {
     "pills": [
      {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+575",
-      "dec": 6.75
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+575",
-      "dec": 6.75
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+575",
-      "dec": 6.75
-     },
-     {
       "id": "kalshi",
       "book": "Kalshi",
       "odds": "+567",
       "dec": 6.6667
      },
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+567",
-      "dec": 6.6667
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+567",
-      "dec": 6.6667
-     },
-     {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+550",
-      "dec": 6.5
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+550",
-      "dec": 6.5
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+560",
+      "dec": 6.6007
      },
      {
       "id": "dk",
@@ -1827,22 +1725,28 @@
       "dec": 6.5
      },
      {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+550",
-      "dec": 6.5
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+545",
+      "dec": 6.4516
      },
      {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+550",
-      "dec": 6.5
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+525",
+      "dec": 6.25
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+530",
-      "dec": 6.3012
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+525",
+      "dec": 6.25
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+525",
+      "dec": 6.25
      },
      {
       "id": "bov",
@@ -1851,8 +1755,50 @@
       "dec": 6.25
      },
      {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+525",
+      "dec": 6.25
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+525",
+      "dec": 6.25
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+525",
+      "dec": 6.25
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+525",
+      "dec": 6.25
+     },
+     {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+521",
+      "dec": 6.21
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+507",
+      "dec": 6.07
+     },
+     {
       "id": "fd",
       "book": "FanDuel",
+      "odds": "+500",
+      "dec": 6.0
+     },
+     {
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+500",
       "dec": 6.0
      },
@@ -1863,14 +1809,14 @@
       "dec": 6.0
      },
      {
-      "id": "hr",
-      "book": "Hard Rock",
-      "odds": "+475",
-      "dec": 5.75
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+486",
+      "dec": 5.86
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "hr",
+      "book": "Hard Rock",
       "odds": "+475",
       "dec": 5.75
      },
@@ -1887,12 +1833,6 @@
       "dec": 5.45
      },
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+420",
-      "dec": 5.2
-     },
-     {
       "id": "rebet",
       "book": "Rebet",
       "odds": "+410",
@@ -1906,77 +1846,65 @@
      }
     ],
     "our": 0.2598,
-    "book": "BetMGM",
-    "odds": "+575",
-    "dec": 6.75
+    "book": "Kalshi",
+    "odds": "+567",
+    "dec": 6.6667
    },
    "P2TD": {
     "pills": [
      {
       "id": "fan",
       "book": "Fanatics",
-      "odds": "+9000",
-      "dec": 91.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "bov",
       "book": "Bovada",
-      "odds": "+7000",
-      "dec": 71.0
+      "odds": "+6500",
+      "dec": 66.0
      },
      {
       "id": "dk",
       "book": "DraftKings",
-      "odds": "+7000",
-      "dec": 71.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+7000",
-      "dec": 71.0
+      "odds": "+6500",
+      "dec": 66.0
      },
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+6600",
-      "dec": 67.0
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+6600",
-      "dec": 67.0
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+6600",
-      "dec": 67.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+6600",
-      "dec": 67.0
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
       "odds": "+6000",
       "dec": 61.0
      },
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+5782",
-      "dec": 58.8235
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+6000",
+      "dec": 61.0
      },
      {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+5000",
-      "dec": 51.0
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+5500",
+      "dec": 56.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+5497",
+      "dec": 55.97
      },
      {
       "id": "kalshi",
@@ -1985,10 +1913,16 @@
       "dec": 50.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
+      "id": "novig",
+      "book": "Novig",
       "odds": "+4900",
       "dec": 50.0
+     },
+     {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+4600",
+      "dec": 47.0
      },
      {
       "id": "dkp",
@@ -1997,20 +1931,14 @@
       "dec": 46.32
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+4405",
-      "dec": 45.045
-     },
-     {
       "id": "mgm",
       "book": "BetMGM",
+      "odds": "+4000",
+      "dec": 41.0
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
       "odds": "+4000",
       "dec": 41.0
      },
@@ -2021,10 +1949,10 @@
       "dec": 36.0
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+2173",
-      "dec": 22.7273
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+3095",
+      "dec": 31.9489
      },
      {
       "id": "bwy",
@@ -2035,8 +1963,8 @@
     ],
     "our": 0.042,
     "book": "Fanatics",
-    "odds": "+9000",
-    "dec": 91.0
+    "odds": "+7000",
+    "dec": 71.0
    },
    "REC": {
     "line": 2.5,
@@ -2082,10 +2010,16 @@
       "dec": 5.7013
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+456",
-      "dec": 5.5556
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+460",
+      "dec": 5.6
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+460",
+      "dec": 5.6
      },
      {
       "id": "dk",
@@ -2100,10 +2034,16 @@
       "dec": 5.5
      },
      {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+450",
-      "dec": 5.5
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+440",
+      "dec": 5.4
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+440",
+      "dec": 5.4
      },
      {
       "id": "bov",
@@ -2112,8 +2052,14 @@
       "dec": 5.4
      },
      {
-      "id": "fd",
-      "book": "FanDuel",
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+440",
+      "dec": 5.4
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
       "odds": "+440",
       "dec": 5.4
      },
@@ -2130,34 +2076,16 @@
       "dec": 5.36
      },
      {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+430",
-      "dec": 5.3
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+430",
-      "dec": 5.3
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+430",
-      "dec": 5.3
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+430",
-      "dec": 5.3
-     },
-     {
       "id": "tsb",
       "book": "theScore",
       "odds": "+425",
       "dec": 5.25
+     },
+     {
+      "id": "bwy",
+      "book": "Betway",
+      "odds": "+400",
+      "dec": 5.0
      },
      {
       "id": "hr",
@@ -2190,22 +2118,16 @@
       "dec": 4.8
      },
      {
-      "id": "bwy",
-      "book": "Betway",
-      "odds": "+375",
-      "dec": 4.75
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+370",
+      "dec": 4.7
      },
      {
       "id": "bol",
       "book": "BetOnline",
-      "odds": "+350",
-      "dec": 4.5
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+320",
-      "dec": 4.2
+      "odds": "+335",
+      "dec": 4.35
      }
     ],
     "our": 0.334,
@@ -2228,6 +2150,54 @@
       "dec": 61.0
      },
      {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+5500",
+      "dec": 56.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+5500",
+      "dec": 56.0
+     },
+     {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+5000",
+      "dec": 51.0
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+5000",
+      "dec": 51.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+5000",
+      "dec": 51.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+5000",
+      "dec": 51.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+5000",
+      "dec": 51.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+4996",
+      "dec": 50.96
+     },
+     {
       "id": "kalshi",
       "book": "Kalshi",
       "odds": "+4900",
@@ -2246,52 +2216,10 @@
       "dec": 46.32
      },
      {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+4500",
-      "dec": 46.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+4500",
-      "dec": 46.0
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+3700",
+      "dec": 38.0
      },
      {
       "id": "mgm",
@@ -2308,32 +2236,14 @@
      {
       "id": "px",
       "book": "ProphetX",
-      "odds": "+3301",
-      "dec": 34.0136
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+3233",
-      "dec": 33.3333
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
       "odds": "+3200",
-      "dec": 33.0
+      "dec": 33.0033
      },
      {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+2800",
-      "dec": 29.0
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+2122",
-      "dec": 22.2222
+      "odds": "+3000",
+      "dec": 31.0
      },
      {
       "id": "bwy",
@@ -2363,24 +2273,78 @@
      {
       "id": "kalshi",
       "book": "Kalshi",
-      "odds": "+614",
-      "dec": 7.1429
+      "odds": "+669",
+      "dec": 7.6923
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+660",
+      "dec": 7.5988
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+650",
+      "dec": 7.5
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+650",
+      "dec": 7.5
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+650",
+      "dec": 7.5
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+650",
+      "dec": 7.5
      },
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+614",
-      "dec": 7.1429
+      "odds": "+641",
+      "dec": 7.4074
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+614",
-      "dec": 7.1429
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+625",
+      "dec": 7.25
+     },
+     {
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+605",
+      "dec": 7.05
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+605",
+      "dec": 7.05
      },
      {
       "id": "bally",
       "book": "Bally Bet",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
+      "id": "bol",
+      "book": "BetOnline",
       "odds": "+600",
       "dec": 7.0
      },
@@ -2391,20 +2355,8 @@
       "dec": 7.0
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+600",
-      "dec": 7.0
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+600",
       "dec": 7.0
      },
@@ -2427,28 +2379,16 @@
       "dec": 7.0
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+600",
-      "dec": 6.9979
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+575",
-      "dec": 6.75
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+575",
-      "dec": 6.75
-     },
-     {
       "id": "dkp",
       "book": "DK Predictions",
       "odds": "+571",
       "dec": 6.71
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+567",
+      "dec": 6.6667
      },
      {
       "id": "hr",
@@ -2457,16 +2397,10 @@
       "dec": 6.5
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+550",
-      "dec": 6.5
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+545",
-      "dec": 6.4516
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+510",
+      "dec": 6.1
      },
      {
       "id": "fliff",
@@ -2475,28 +2409,16 @@
       "dec": 6.05
      },
      {
-      "id": "bol",
-      "book": "BetOnline",
-      "odds": "+500",
-      "dec": 6.0
-     },
-     {
       "id": "bwy",
       "book": "Betway",
-      "odds": "+500",
-      "dec": 6.0
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
       "odds": "+500",
       "dec": 6.0
      }
     ],
     "our": 0.198,
     "book": "Kalshi",
-    "odds": "+614",
-    "dec": 7.1429
+    "odds": "+669",
+    "dec": 7.6923
    },
    "P2TD": {
     "pills": [
@@ -2507,16 +2429,10 @@
       "dec": 101.0
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+8000",
-      "dec": 81.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+8000",
-      "dec": 81.0
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+9000",
+      "dec": 91.0
      },
      {
       "id": "fd",
@@ -2525,40 +2441,46 @@
       "dec": 81.0
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+8000",
-      "dec": 81.0
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+7500",
+      "dec": 76.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+7500",
+      "dec": 76.0
      },
      {
       "id": "onyx",
       "book": "Onyx",
-      "odds": "+8000",
-      "dec": 81.0
+      "odds": "+7500",
+      "dec": 76.0
      },
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "rebet",
@@ -2567,26 +2489,20 @@
       "dec": 65.0
      },
      {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
       "id": "novig",
       "book": "Novig",
       "odds": "+5782",
       "dec": 58.8235
      },
      {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+5000",
-      "dec": 51.0
-     },
-     {
       "id": "kalshi",
       "book": "Kalshi",
-      "odds": "+4900",
-      "dec": 50.0
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
       "odds": "+4900",
       "dec": 50.0
      },
@@ -2597,16 +2513,16 @@
       "dec": 46.32
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+3500",
-      "dec": 36.0
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+4000",
+      "dec": 41.0
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+3025",
-      "dec": 31.25
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+4000",
+      "dec": 41.0
      },
      {
       "id": "bwy",
@@ -2640,16 +2556,10 @@
    "ATD": {
     "pills": [
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+575",
-      "dec": 6.75
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+575",
-      "dec": 6.75
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+550",
+      "dec": 6.5
      },
      {
       "id": "kalshi",
@@ -2658,16 +2568,28 @@
       "dec": 6.25
      },
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+525",
-      "dec": 6.25
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+520",
+      "dec": 6.1996
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+525",
-      "dec": 6.25
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+507",
+      "dec": 6.07
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+507",
+      "dec": 6.07
+     },
+     {
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+506",
+      "dec": 6.0606
      },
      {
       "id": "bov",
@@ -2688,16 +2610,22 @@
       "dec": 6.0
      },
      {
-      "id": "tsb",
-      "book": "theScore",
+      "id": "fan",
+      "book": "Fanatics",
       "odds": "+500",
       "dec": 6.0
      },
      {
-      "id": "px",
-      "book": "ProphetX",
+      "id": "onyx",
+      "book": "Onyx",
       "odds": "+500",
-      "dec": 5.9988
+      "dec": 6.0
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+500",
+      "dec": 6.0
      },
      {
       "id": "mgm",
@@ -2706,16 +2634,10 @@
       "dec": 5.75
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "hr",
+      "book": "Hard Rock",
       "odds": "+475",
       "dec": 5.75
-     },
-     {
-      "id": "fliff",
-      "book": "Fliff",
-      "odds": "+460",
-      "dec": 5.6
      },
      {
       "id": "novigp",
@@ -2724,8 +2646,8 @@
       "dec": 5.5556
      },
      {
-      "id": "hr",
-      "book": "Hard Rock",
+      "id": "fliff",
+      "book": "Fliff",
       "odds": "+450",
       "dec": 5.5
      },
@@ -2748,48 +2670,48 @@
       "dec": 5.1
      },
      {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+400",
+      "dec": 5.0
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+400",
+      "dec": 5.0
+     },
+     {
       "id": "bwy",
       "book": "Betway",
       "odds": "+400",
       "dec": 5.0
      },
      {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+390",
-      "dec": 4.9
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+390",
-      "dec": 4.9
-     },
-     {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+390",
-      "dec": 4.9
+      "odds": "+400",
+      "dec": 5.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+390",
-      "dec": 4.9
+      "odds": "+400",
+      "dec": 5.0
      }
     ],
     "our": 0.3205,
-    "book": "Fanatics",
-    "odds": "+575",
-    "dec": 6.75
+    "book": "PointsBet",
+    "odds": "+550",
+    "dec": 6.5
    },
    "P2TD": {
     "pills": [
      {
       "id": "fan",
       "book": "Fanatics",
-      "odds": "+8000",
-      "dec": 81.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "novig",
@@ -2798,28 +2720,34 @@
       "dec": 66.6667
      },
      {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
       "id": "bov",
       "book": "Bovada",
-      "odds": "+6500",
-      "dec": 66.0
+      "odds": "+5500",
+      "dec": 56.0
      },
      {
       "id": "dk",
       "book": "DraftKings",
-      "odds": "+6500",
-      "dec": 66.0
+      "odds": "+5500",
+      "dec": 56.0
      },
      {
       "id": "onyx",
       "book": "Onyx",
-      "odds": "+6500",
-      "dec": 66.0
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
       "odds": "+5500",
       "dec": 56.0
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+5000",
+      "dec": 51.0
      },
      {
       "id": "kalshi",
@@ -2828,10 +2756,10 @@
       "dec": 50.0
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+4900",
-      "dec": 50.0
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+4600",
+      "dec": 47.0
      },
      {
       "id": "dkp",
@@ -2840,10 +2768,10 @@
       "dec": 46.32
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+4500",
-      "dec": 46.0
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+4305",
+      "dec": 44.0529
      },
      {
       "id": "bally",
@@ -2866,12 +2794,6 @@
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+4000",
-      "dec": 41.0
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
       "odds": "+4000",
       "dec": 41.0
      },
@@ -2888,10 +2810,10 @@
       "dec": 36.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+3233",
-      "dec": 33.3333
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+3025",
+      "dec": 31.25
      },
      {
       "id": "bwy",
@@ -2902,8 +2824,8 @@
     ],
     "our": 0.0514,
     "book": "Fanatics",
-    "odds": "+8000",
-    "dec": 81.0
+    "odds": "+7000",
+    "dec": 71.0
    },
    "REC": {
     "line": 2.5,
@@ -2919,16 +2841,28 @@
    "ATD": {
     "pills": [
      {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+2678",
-      "dec": 27.7778
-     },
-     {
       "id": "fd",
       "book": "FanDuel",
-      "odds": "+2500",
-      "dec": 26.0
+      "odds": "+3000",
+      "dec": 31.0
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+3000",
+      "dec": 31.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+3000",
+      "dec": 31.0
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+2903",
+      "dec": 30.03
      },
      {
       "id": "hr",
@@ -2937,22 +2871,16 @@
       "dec": 26.0
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+2400",
-      "dec": 25.0
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+2464",
+      "dec": 25.641
      },
      {
       "id": "fliff",
       "book": "Fliff",
-      "odds": "+2330",
-      "dec": 24.3
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+2222",
-      "dec": 23.22
+      "odds": "+2245",
+      "dec": 23.45
      },
      {
       "id": "bov",
@@ -2967,14 +2895,8 @@
       "dec": 23.0
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+2200",
-      "dec": 23.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+2200",
       "dec": 23.0
      },
@@ -2985,22 +2907,22 @@
       "dec": 21.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+2000",
-      "dec": 21.0
-     },
-     {
       "id": "tsb",
       "book": "theScore",
       "odds": "+2000",
       "dec": 21.0
      },
      {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+1784",
+      "dec": 18.84
+     },
+     {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+1550",
-      "dec": 16.5
+      "odds": "+1575",
+      "dec": 16.75
      },
      {
       "id": "bally",
@@ -3027,22 +2949,22 @@
       "dec": 16.0
      },
      {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+1438",
+      "dec": 15.3846
+     },
+     {
       "id": "bwy",
       "book": "Betway",
       "odds": "+1200",
       "dec": 13.0
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1076",
-      "dec": 11.7647
      }
     ],
     "our": 0.1672,
-    "book": "Novig",
-    "odds": "+2678",
-    "dec": 27.7778
+    "book": "FanDuel",
+    "odds": "+3000",
+    "dec": 31.0
    },
    "P2TD": {
     "pills": [
@@ -3081,20 +3003,20 @@
    "ATD": {
     "pills": [
      {
-      "id": "kalshi",
-      "book": "Kalshi",
-      "odds": "+1567",
-      "dec": 16.6667
-     },
-     {
       "id": "novig",
       "book": "Novig",
-      "odds": "+1567",
-      "dec": 16.6667
+      "odds": "+1718",
+      "dec": 18.1818
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+1601",
+      "dec": 17.0068
+     },
+     {
+      "id": "kalshi",
+      "book": "Kalshi",
       "odds": "+1567",
       "dec": 16.6667
      },
@@ -3105,56 +3027,56 @@
       "dec": 16.0
      },
      {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+1400",
-      "dec": 15.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+1349",
-      "dec": 14.4928
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+1459",
+      "dec": 15.59
      },
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+1300",
-      "dec": 14.0
+      "odds": "+1400",
+      "dec": 15.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+1300",
-      "dec": 14.0
+      "odds": "+1400",
+      "dec": 15.0
      },
      {
       "id": "bov",
       "book": "Bovada",
-      "odds": "+1300",
-      "dec": 14.0
+      "odds": "+1400",
+      "dec": 15.0
      },
      {
       "id": "dk",
       "book": "DraftKings",
+      "odds": "+1400",
+      "dec": 15.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+1400",
+      "dec": 15.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+1400",
+      "dec": 15.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
       "odds": "+1300",
       "dec": 14.0
      },
      {
       "id": "onyx",
       "book": "Onyx",
-      "odds": "+1300",
-      "dec": 14.0
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+1300",
-      "dec": 14.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
       "odds": "+1300",
       "dec": 14.0
      },
@@ -3167,20 +3089,8 @@
      {
       "id": "fliff",
       "book": "Fliff",
-      "odds": "+1265",
-      "dec": 13.65
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+1249",
-      "dec": 13.49
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1233",
-      "dec": 13.3333
+      "odds": "+1205",
+      "dec": 13.05
      },
      {
       "id": "mgm",
@@ -3197,14 +3107,20 @@
      {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+1000",
-      "dec": 11.0
+      "odds": "+1100",
+      "dec": 12.0
      },
      {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+1000",
-      "dec": 11.0
+      "odds": "+1025",
+      "dec": 11.25
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+953",
+      "dec": 10.5263
      },
      {
       "id": "bwy",
@@ -3214,17 +3130,17 @@
      }
     ],
     "our": 0.1575,
-    "book": "Kalshi",
-    "odds": "+1567",
-    "dec": 16.6667
+    "book": "Novig",
+    "odds": "+1718",
+    "dec": 18.1818
    },
    "P2TD": {
     "pills": [
      {
       "id": "tsb",
       "book": "theScore",
-      "odds": "+6000",
-      "dec": 61.0
+      "odds": "+7500",
+      "dec": 76.0
      },
      {
       "id": "mgm",
@@ -3247,8 +3163,8 @@
     ],
     "our": 0.0121,
     "book": "theScore",
-    "odds": "+6000",
-    "dec": 61.0
+    "odds": "+7500",
+    "dec": 76.0
    }
   },
   "4698253": {
@@ -3257,8 +3173,8 @@
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+3233",
-      "dec": 33.3333
+      "odds": "+3604",
+      "dec": 37.037
      },
      {
       "id": "fliff",
@@ -3267,16 +3183,34 @@
       "dec": 32.35
      },
      {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+3004",
+      "dec": 31.04
+     },
+     {
       "id": "bov",
       "book": "Bovada",
-      "odds": "+2500",
-      "dec": 26.0
+      "odds": "+2800",
+      "dec": 29.0
      },
      {
       "id": "dk",
       "book": "DraftKings",
-      "odds": "+2500",
-      "dec": 26.0
+      "odds": "+2800",
+      "dec": 29.0
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+2800",
+      "dec": 29.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+2800",
+      "dec": 29.0
      },
      {
       "id": "fd",
@@ -3285,14 +3219,8 @@
       "dec": 26.0
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+2500",
-      "dec": 26.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
+      "id": "tsb",
+      "book": "theScore",
       "odds": "+2500",
       "dec": 26.0
      },
@@ -3309,46 +3237,22 @@
       "dec": 23.5
      },
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+2222",
-      "dec": 23.22
-     },
-     {
       "id": "mgm",
       "book": "BetMGM",
       "odds": "+2200",
       "dec": 23.0
      },
      {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+2200",
-      "dec": 23.0
-     },
-     {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+1900",
-      "dec": 20.0
+      "odds": "+1800",
+      "dec": 19.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+1900",
-      "dec": 20.0
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+1900",
-      "dec": 20.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+1900",
-      "dec": 20.0
+      "odds": "+1800",
+      "dec": 19.0
      },
      {
       "id": "pb",
@@ -3357,28 +3261,40 @@
       "dec": 19.0
      },
      {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+1800",
+      "dec": 19.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+1800",
+      "dec": 19.0
+     },
+     {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+1550",
-      "dec": 16.5
+      "odds": "+1750",
+      "dec": 18.5
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+1438",
+      "dec": 15.3846
      },
      {
       "id": "bwy",
       "book": "Betway",
       "odds": "+1200",
       "dec": 13.0
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1076",
-      "dec": 11.7647
      }
     ],
     "our": 0.0949,
     "book": "Novig",
-    "odds": "+3233",
-    "dec": 33.3333
+    "odds": "+3604",
+    "dec": 37.037
    },
    "P2TD": {
     "pills": [
@@ -3397,8 +3313,8 @@
      {
       "id": "px",
       "book": "ProphetX",
-      "odds": "+3998",
-      "dec": 40.9836
+      "odds": "+4102",
+      "dec": 42.0168
      },
      {
       "id": "dkp",
@@ -3417,70 +3333,22 @@
    "ATD": {
     "pills": [
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+1400",
-      "dec": 15.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+1400",
-      "dec": 15.0
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+1400",
-      "dec": 15.0
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+1400",
-      "dec": 15.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+1349",
-      "dec": 14.4928
-     },
-     {
       "id": "kalshi",
       "book": "Kalshi",
       "odds": "+1329",
       "dec": 14.2857
      },
      {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+1301",
+      "dec": 14.0056
+     },
+     {
       "id": "novig",
       "book": "Novig",
-      "odds": "+1329",
-      "dec": 14.2857
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+1329",
-      "dec": 14.2857
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+1300",
-      "dec": 14.0
-     },
-     {
-      "id": "hr",
-      "book": "Hard Rock",
-      "odds": "+1300",
-      "dec": 14.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+1300",
-      "dec": 14.0
+      "odds": "+1233",
+      "dec": 13.3333
      },
      {
       "id": "mgm",
@@ -3489,16 +3357,76 @@
       "dec": 13.0
      },
      {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "hr",
+      "book": "Hard Rock",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+1200",
+      "dec": 13.0
+     },
+     {
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+1150",
+      "dec": 12.5
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+1150",
+      "dec": 12.5
+     },
+     {
       "id": "pb",
       "book": "PointsBet",
       "odds": "+1100",
       "dec": 12.0
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1076",
-      "dec": 11.7647
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+1025",
+      "dec": 11.25
+     },
+     {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+1000",
+      "dec": 11.0
      },
      {
       "id": "bol",
@@ -3507,10 +3435,28 @@
       "dec": 11.0
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
+      "id": "brs",
+      "book": "BetRivers",
       "odds": "+1000",
       "dec": 11.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+1000",
+      "dec": 11.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+1000",
+      "dec": 11.0
+     },
+     {
+      "id": "fliff",
+      "book": "Fliff",
+      "odds": "+990",
+      "dec": 10.9
      },
      {
       "id": "dkp",
@@ -3519,32 +3465,8 @@
       "dec": 10.47
      },
      {
-      "id": "fliff",
-      "book": "Fliff",
-      "odds": "+945",
-      "dec": 10.45
-     },
-     {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
+      "id": "novigp",
+      "book": "Novig",
       "odds": "+900",
       "dec": 10.0
      },
@@ -3556,9 +3478,9 @@
      }
     ],
     "our": 0.05,
-    "book": "Bovada",
-    "odds": "+1400",
-    "dec": 15.0
+    "book": "Kalshi",
+    "odds": "+1329",
+    "dec": 14.2857
    },
    "P2TD": {
     "pills": [
@@ -3589,20 +3511,20 @@
      {
       "id": "tsb",
       "book": "theScore",
-      "odds": "+7500",
-      "dec": 76.0
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+5002",
+      "dec": 51.0204
      },
      {
       "id": "mgm",
       "book": "BetMGM",
       "odds": "+5000",
       "dec": 51.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+4900",
-      "dec": 50.0
      },
      {
       "id": "dkp",
@@ -3623,92 +3545,68 @@
      {
       "id": "kalshi",
       "book": "Kalshi",
-      "odds": "+335",
-      "dec": 4.3478
+      "odds": "+317",
+      "dec": 4.1667
      },
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+335",
-      "dec": 4.3478
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+335",
-      "dec": 4.3478
+      "odds": "+308",
+      "dec": 4.0816
      },
      {
       "id": "b105",
       "book": "Bet105",
-      "odds": "+328",
-      "dec": 4.28
+      "odds": "+308",
+      "dec": 4.08
      },
      {
       "id": "pin",
       "book": "Pinnacle",
-      "odds": "+328",
-      "dec": 4.28
+      "odds": "+308",
+      "dec": 4.08
      },
      {
       "id": "px",
       "book": "ProphetX",
-      "odds": "+320",
-      "dec": 4.1999
+      "odds": "+305",
+      "dec": 4.0502
      },
      {
-      "id": "tsb",
-      "book": "theScore",
+      "id": "bol",
+      "book": "BetOnline",
       "odds": "+300",
       "dec": 4.0
      },
      {
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+290",
+      "dec": 3.9
+     },
+     {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+295",
-      "dec": 3.95
+      "odds": "+285",
+      "dec": 3.85
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+295",
-      "dec": 3.95
+      "odds": "+285",
+      "dec": 3.85
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+295",
-      "dec": 3.95
+      "odds": "+285",
+      "dec": 3.85
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+295",
-      "dec": 3.95
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+290",
-      "dec": 3.9
-     },
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+290",
-      "dec": 3.9
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+290",
-      "dec": 3.9
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+290",
-      "dec": 3.9
+      "odds": "+285",
+      "dec": 3.85
      },
      {
       "id": "fd",
@@ -3717,28 +3615,34 @@
       "dec": 3.8
      },
      {
-      "id": "fliff",
-      "book": "Fliff",
-      "odds": "+280",
-      "dec": 3.8
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+277",
-      "dec": 3.7736
-     },
-     {
-      "id": "bol",
-      "book": "BetOnline",
-      "odds": "+275",
-      "dec": 3.75
-     },
-     {
       "id": "hr",
       "book": "Hard Rock",
       "odds": "+275",
       "dec": 3.75
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+275",
+      "dec": 3.75
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+270",
+      "dec": 3.7
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+270",
+      "dec": 3.7
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+270",
+      "dec": 3.7
      },
      {
       "id": "fan",
@@ -3747,10 +3651,22 @@
       "dec": 3.7
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "fliff",
+      "book": "Fliff",
       "odds": "+270",
       "dec": 3.7
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+270",
+      "dec": 3.7
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+264",
+      "dec": 3.6364
      },
      {
       "id": "dkp",
@@ -3761,29 +3677,23 @@
      {
       "id": "bwy",
       "book": "Betway",
-      "odds": "+260",
-      "dec": 3.6
+      "odds": "+250",
+      "dec": 3.5
      },
      {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+255",
-      "dec": 3.55
+      "odds": "+248",
+      "dec": 3.48
      }
     ],
     "our": 0.3102,
     "book": "Kalshi",
-    "odds": "+335",
-    "dec": 4.3478
+    "odds": "+317",
+    "dec": 4.1667
    },
    "P2TD": {
     "pills": [
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+4102",
-      "dec": 42.0168
-     },
      {
       "id": "bet365",
       "book": "bet365",
@@ -3791,46 +3701,16 @@
       "dec": 41.0
      },
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+3004",
-      "dec": 31.04
-     },
-     {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+2800",
-      "dec": 29.0
+      "odds": "+2500",
+      "dec": 26.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+2800",
-      "dec": 29.0
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+2800",
-      "dec": 29.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+2800",
-      "dec": 29.0
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+2700",
-      "dec": 28.0
-     },
-     {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+2532",
-      "dec": 26.3158
+      "odds": "+2500",
+      "dec": 26.0
      },
      {
       "id": "bov",
@@ -3845,16 +3725,28 @@
       "dec": 26.0
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+2500",
+      "dec": 26.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+2500",
+      "dec": 26.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
       "odds": "+2500",
       "dec": 26.0
      },
      {
       "id": "onyx",
       "book": "Onyx",
-      "odds": "+2500",
-      "dec": 26.0
+      "odds": "+2498",
+      "dec": 25.98
      },
      {
       "id": "kalshi",
@@ -3863,34 +3755,52 @@
       "dec": 25.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
+      "id": "novig",
+      "book": "Novig",
+      "odds": "+2400",
+      "dec": 25.0
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
       "odds": "+2400",
       "dec": 25.0
      },
      {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+2400",
-      "dec": 25.0
+      "odds": "+2300",
+      "dec": 24.0
      },
      {
-      "id": "hr",
-      "book": "Hard Rock",
-      "odds": "+2250",
-      "dec": 23.5
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+2222",
+      "dec": 23.22
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+2200",
+      "dec": 23.0
      },
      {
       "id": "mgm",
       "book": "BetMGM",
-      "odds": "+2200",
-      "dec": 23.0
+      "odds": "+2000",
+      "dec": 21.0
+     },
+     {
+      "id": "hr",
+      "book": "Hard Rock",
+      "odds": "+2000",
+      "dec": 21.0
      },
      {
       "id": "tsb",
       "book": "theScore",
-      "odds": "+2200",
-      "dec": 23.0
+      "odds": "+2000",
+      "dec": 21.0
      },
      {
       "id": "pb",
@@ -3912,9 +3822,9 @@
      }
     ],
     "our": 0.0497,
-    "book": "ProphetX",
-    "odds": "+4102",
-    "dec": 42.0168
+    "book": "bet365",
+    "odds": "+4000",
+    "dec": 41.0
    },
    "REC": {
     "line": 2.5,
@@ -3938,8 +3848,8 @@
      {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+800",
-      "dec": 9.0
+      "odds": "+850",
+      "dec": 9.5
      }
     ],
     "our": 0.1159,
@@ -3952,14 +3862,14 @@
      {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+8000",
-      "dec": 81.0
+      "odds": "+7000",
+      "dec": 71.0
      }
     ],
     "our": 0.0089,
     "book": "PointsBet",
-    "odds": "+8000",
-    "dec": 81.0
+    "odds": "+7000",
+    "dec": 71.0
    }
   },
   "4431431": {
@@ -3972,34 +3882,28 @@
       "dec": 9.0909
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+770",
-      "dec": 8.7032
-     },
-     {
       "id": "novig",
       "book": "Novig",
-      "odds": "+770",
-      "dec": 8.6957
+      "odds": "+809",
+      "dec": 9.0909
      },
      {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+750",
-      "dec": 8.5
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+800",
+      "dec": 9.0009
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+750",
-      "dec": 8.5
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+761",
+      "dec": 8.61
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+733",
-      "dec": 8.3333
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+761",
+      "dec": 8.61
      },
      {
       "id": "bov",
@@ -4014,14 +3918,20 @@
       "dec": 8.0
      },
      {
-      "id": "onyx",
-      "book": "Onyx",
+      "id": "fd",
+      "book": "FanDuel",
       "odds": "+700",
       "dec": 8.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+700",
+      "dec": 8.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
       "odds": "+700",
       "dec": 8.0
      },
@@ -4030,6 +3940,12 @@
       "book": "theScore",
       "odds": "+700",
       "dec": 8.0
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+669",
+      "dec": 7.6923
      },
      {
       "id": "mgm",
@@ -4050,12 +3966,6 @@
       "dec": 7.19
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+614",
-      "dec": 7.1429
-     },
-     {
       "id": "bally",
       "book": "Bally Bet",
       "odds": "+600",
@@ -4074,6 +3984,18 @@
       "dec": 7.0
      },
      {
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
       "id": "ub",
       "book": "Unibet",
       "odds": "+600",
@@ -4084,12 +4006,6 @@
       "book": "betPARX",
       "odds": "+600",
       "dec": 7.0
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+590",
-      "dec": 6.9
      },
      {
       "id": "bwy",
@@ -4118,6 +4034,12 @@
       "dec": 101.0
      },
      {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+10000",
+      "dec": 101.0
+     },
+     {
       "id": "kalshi",
       "book": "Kalshi",
       "odds": "+9900",
@@ -4128,6 +4050,12 @@
       "book": "Novig",
       "odds": "+9900",
       "dec": 100.0
+     },
+     {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+9369",
+      "dec": 94.69
      },
      {
       "id": "rebet",
@@ -4156,26 +4084,26 @@
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "pb",
@@ -4190,22 +4118,16 @@
       "dec": 51.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+4900",
-      "dec": 50.0
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+4532",
-      "dec": 46.32
-     },
-     {
       "id": "mgm",
       "book": "BetMGM",
       "odds": "+4500",
       "dec": 46.0
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+3025",
+      "dec": 31.25
      },
      {
       "id": "bwy",
@@ -4232,32 +4154,8 @@
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+1150",
-      "dec": 12.5
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+1150",
-      "dec": 12.5
-     },
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+1100",
-      "dec": 12.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+1100",
-      "dec": 12.0
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+1069",
-      "dec": 11.69
+      "odds": "+1076",
+      "dec": 11.7647
      },
      {
       "id": "bally",
@@ -4290,10 +4188,22 @@
       "dec": 11.4943
      },
      {
-      "id": "fliff",
-      "book": "Fliff",
-      "odds": "+1035",
-      "dec": 11.35
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+1000",
+      "dec": 11.0
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+1000",
+      "dec": 11.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+1000",
+      "dec": 11.0
      },
      {
       "id": "tsb",
@@ -4302,32 +4212,32 @@
       "dec": 11.0
      },
      {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+953",
-      "dec": 10.5263
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+950",
-      "dec": 10.5
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+950",
-      "dec": 10.5
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+950",
-      "dec": 10.5
+      "id": "fliff",
+      "book": "Fliff",
+      "odds": "+970",
+      "dec": 10.7
      },
      {
       "id": "fd",
       "book": "FanDuel",
+      "odds": "+950",
+      "dec": 10.5
+     },
+     {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+947",
+      "dec": 10.47
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+900",
+      "dec": 10.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
       "odds": "+900",
       "dec": 10.0
      },
@@ -4340,8 +4250,14 @@
      {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+820",
-      "dec": 9.2
+      "odds": "+830",
+      "dec": 9.3
+     },
+     {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+809",
+      "dec": 9.0909
      },
      {
       "id": "hr",
@@ -4370,10 +4286,22 @@
       "dec": 100.0
      },
      {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+9369",
+      "dec": 94.69
+     },
+     {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+7000",
-      "dec": 71.0
+      "odds": "+8000",
+      "dec": 81.0
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+6000",
+      "dec": 61.0
      },
      {
       "id": "tsb",
@@ -4382,28 +4310,10 @@
       "dec": 61.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+4900",
-      "dec": 50.0
-     },
-     {
       "id": "px",
       "book": "ProphetX",
-      "odds": "+4802",
-      "dec": 49.0196
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+4532",
-      "dec": 46.32
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+4000",
-      "dec": 41.0
+      "odds": "+4900",
+      "dec": 50.0
      }
     ],
     "our": 0.0261,
@@ -4424,14 +4334,56 @@
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+953",
-      "dec": 10.5263
+      "odds": "+1011",
+      "dec": 11.1111
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+1000",
+      "dec": 11.0011
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+1000",
+      "dec": 11.0
      },
      {
       "id": "dk",
       "book": "DraftKings",
+      "odds": "+1000",
+      "dec": 11.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
       "odds": "+950",
       "dec": 10.5
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+950",
+      "dec": 10.5
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+950",
+      "dec": 10.5
+     },
+     {
+      "id": "b105",
+      "book": "Bet105",
+      "odds": "+912",
+      "dec": 10.12
+     },
+     {
+      "id": "pin",
+      "book": "Pinnacle",
+      "odds": "+912",
+      "dec": 10.12
      },
      {
       "id": "mgm",
@@ -4440,20 +4392,8 @@
       "dec": 10.0
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+900",
-      "dec": 10.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+900",
       "dec": 10.0
      },
@@ -4464,16 +4404,10 @@
       "dec": 10.0
      },
      {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+850",
-      "dec": 9.5
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+800",
-      "dec": 9.0
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+809",
+      "dec": 9.0909
      },
      {
       "id": "hr",
@@ -4482,28 +4416,16 @@
       "dec": 9.0
      },
      {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+800",
-      "dec": 9.0
-     },
-     {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+800",
-      "dec": 9.0
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+770",
-      "dec": 8.6957
-     },
-     {
       "id": "fliff",
       "book": "Fliff",
       "odds": "+755",
       "dec": 8.55
+     },
+     {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+740",
+      "dec": 8.4
      },
      {
       "id": "dkp",
@@ -4512,40 +4434,34 @@
       "dec": 7.75
      },
      {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
       "id": "bwy",
       "book": "Betway",
       "odds": "+650",
       "dec": 7.5
      },
      {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+650",
-      "dec": 7.5
+      "odds": "+600",
+      "dec": 7.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+540",
-      "dec": 6.4
+      "odds": "+600",
+      "dec": 7.0
      }
     ],
     "our": 0.1408,
@@ -4568,46 +4484,58 @@
       "dec": 101.0
      },
      {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+9998",
+      "dec": 100.98
+     },
+     {
+      "id": "kalshi",
+      "book": "Kalshi",
+      "odds": "+9900",
+      "dec": 100.0
+     },
+     {
       "id": "novig",
       "book": "Novig",
-      "odds": "+7592",
-      "dec": 76.9231
+      "odds": "+9900",
+      "dec": 100.0
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+7500",
-      "dec": 76.0
-     },
-     {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+7000",
-      "dec": 71.0
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+7000",
-      "dec": 71.0
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+9369",
+      "dec": 94.69
      },
      {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+7000",
-      "dec": 71.0
+      "odds": "+8000",
+      "dec": 81.0
+     },
+     {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+6600",
+      "dec": 67.0
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+6600",
+      "dec": 67.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+7000",
-      "dec": 71.0
+      "odds": "+6600",
+      "dec": 67.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+7000",
-      "dec": 71.0
+      "odds": "+6600",
+      "dec": 67.0
      },
      {
       "id": "mgm",
@@ -4616,34 +4544,22 @@
       "dec": 56.0
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+5487",
-      "dec": 55.8659
-     },
-     {
       "id": "tsb",
       "book": "theScore",
       "odds": "+5000",
       "dec": 51.0
      },
      {
-      "id": "kalshi",
-      "book": "Kalshi",
+      "id": "px",
+      "book": "ProphetX",
       "odds": "+4900",
       "dec": 50.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+4900",
-      "dec": 50.0
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+4532",
-      "dec": 46.32
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+3025",
+      "dec": 31.25
      },
      {
       "id": "bwy",
@@ -4677,44 +4593,32 @@
    "ATD": {
     "pills": [
      {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+3500",
-      "dec": 36.0
-     },
-     {
       "id": "novig",
       "book": "Novig",
       "odds": "+3471",
       "dec": 35.7143
      },
      {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+3301",
+      "dec": 34.0136
+     },
+     {
       "id": "fd",
       "book": "FanDuel",
-      "odds": "+3300",
-      "dec": 34.0
+      "odds": "+3000",
+      "dec": 31.0
      },
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+3004",
-      "dec": 31.04
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
+      "id": "fan",
+      "book": "Fanatics",
       "odds": "+3000",
       "dec": 31.0
      },
      {
       "id": "hr",
       "book": "Hard Rock",
-      "odds": "+3000",
-      "dec": 31.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
       "odds": "+3000",
       "dec": 31.0
      },
@@ -4731,6 +4635,18 @@
       "dec": 29.0
      },
      {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+2800",
+      "dec": 29.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+2800",
+      "dec": 29.0
+     },
+     {
       "id": "tsb",
       "book": "theScore",
       "odds": "+2500",
@@ -4743,10 +4659,10 @@
       "dec": 25.7
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+2200",
-      "dec": 23.0
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+2222",
+      "dec": 23.22
      },
      {
       "id": "rebet",
@@ -4757,44 +4673,50 @@
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+1600",
-      "dec": 17.0
+      "odds": "+2000",
+      "dec": 21.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+1600",
-      "dec": 17.0
+      "odds": "+2000",
+      "dec": 21.0
+     },
+     {
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+2000",
+      "dec": 21.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+1600",
-      "dec": 17.0
+      "odds": "+2000",
+      "dec": 21.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+1600",
-      "dec": 17.0
-     },
-     {
-      "id": "bwy",
-      "book": "Betway",
-      "odds": "+1400",
-      "dec": 15.0
+      "odds": "+2000",
+      "dec": 21.0
      },
      {
       "id": "novigp",
       "book": "Novig",
-      "odds": "+1150",
-      "dec": 12.5
+      "odds": "+1567",
+      "dec": 16.6667
+     },
+     {
+      "id": "bwy",
+      "book": "Betway",
+      "odds": "+1200",
+      "dec": 13.0
      }
     ],
     "our": 0.0747,
-    "book": "Fanatics",
-    "odds": "+3500",
-    "dec": 36.0
+    "book": "Novig",
+    "odds": "+3471",
+    "dec": 35.7143
    },
    "P2TD": {
     "pills": [
@@ -4827,16 +4749,34 @@
    "ATD": {
     "pills": [
      {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+4532",
-      "dec": 46.32
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+4500",
+      "dec": 46.0
      },
      {
       "id": "fd",
       "book": "FanDuel",
       "odds": "+4500",
       "dec": 46.0
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+4000",
+      "dec": 41.0
      },
      {
       "id": "hr",
@@ -4847,8 +4787,14 @@
      {
       "id": "novig",
       "book": "Novig",
-      "odds": "+3348",
-      "dec": 34.4828
+      "odds": "+3746",
+      "dec": 38.4615
+     },
+     {
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+3500",
+      "dec": 36.0
      },
      {
       "id": "fliff",
@@ -4857,94 +4803,76 @@
       "dec": 34.2
      },
      {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+3100",
+      "dec": 32.0
+     },
+     {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+3004",
+      "dec": 31.04
+     },
+     {
       "id": "mgm",
       "book": "BetMGM",
       "odds": "+3000",
       "dec": 31.0
      },
      {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+3000",
-      "dec": 31.0
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+3000",
-      "dec": 31.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+3000",
-      "dec": 31.0
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+3000",
-      "dec": 31.0
-     },
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+2800",
-      "dec": 29.0
-     },
-     {
       "id": "pb",
       "book": "PointsBet",
-      "odds": "+2800",
-      "dec": 29.0
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+2200",
-      "dec": 23.0
-     },
-     {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+1700",
-      "dec": 18.0
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+1700",
-      "dec": 18.0
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+1700",
-      "dec": 18.0
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+1700",
-      "dec": 18.0
-     },
-     {
-      "id": "bwy",
-      "book": "Betway",
-      "odds": "+1400",
-      "dec": 15.0
+      "odds": "+3000",
+      "dec": 31.0
      },
      {
       "id": "novigp",
       "book": "Novig",
-      "odds": "+1233",
-      "dec": 13.3333
+      "odds": "+1718",
+      "dec": 18.1818
+     },
+     {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+1600",
+      "dec": 17.0
+     },
+     {
+      "id": "brs",
+      "book": "BetRivers",
+      "odds": "+1600",
+      "dec": 17.0
+     },
+     {
+      "id": "bwy",
+      "book": "Betway",
+      "odds": "+1600",
+      "dec": 17.0
+     },
+     {
+      "id": "ub",
+      "book": "Unibet",
+      "odds": "+1600",
+      "dec": 17.0
+     },
+     {
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+1600",
+      "dec": 17.0
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+1049",
+      "dec": 11.4943
      }
     ],
     "our": 0.1374,
-    "book": "DK Predictions",
-    "odds": "+4532",
-    "dec": 46.32
+    "book": "Fanatics",
+    "odds": "+6000",
+    "dec": 61.0
    },
    "P2TD": {
     "pills": [
@@ -4977,16 +4905,10 @@
    "ATD": {
     "pills": [
      {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+2700",
-      "dec": 28.0
-     },
-     {
       "id": "px",
       "book": "ProphetX",
-      "odds": "+2603",
-      "dec": 27.027
+      "odds": "+2749",
+      "dec": 28.49
      },
      {
       "id": "novig",
@@ -4995,16 +4917,40 @@
       "dec": 25.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+2400",
-      "dec": 25.0
-     },
-     {
       "id": "dkp",
       "book": "DK Predictions",
       "odds": "+2222",
       "dec": 23.22
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+2200",
+      "dec": 23.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+2200",
+      "dec": 23.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+2200",
+      "dec": 23.0
+     },
+     {
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+2200",
+      "dec": 23.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+2200",
+      "dec": 23.0
      },
      {
       "id": "fliff",
@@ -5019,96 +4965,72 @@
       "dec": 21.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
-      "odds": "+2000",
-      "dec": 21.0
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+2000",
-      "dec": 21.0
-     },
-     {
       "id": "mgm",
       "book": "BetMGM",
       "odds": "+1900",
       "dec": 20.0
      },
      {
-      "id": "fan",
-      "book": "Fanatics",
+      "id": "pb",
+      "book": "PointsBet",
       "odds": "+1900",
       "dec": 20.0
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+1800",
-      "dec": 19.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+1800",
-      "dec": 19.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
+      "id": "tsb",
+      "book": "theScore",
       "odds": "+1800",
       "dec": 19.0
      },
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+1600",
-      "dec": 17.0
+      "odds": "+1500",
+      "dec": 16.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+1600",
-      "dec": 17.0
+      "odds": "+1500",
+      "dec": 16.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+1600",
-      "dec": 17.0
+      "odds": "+1500",
+      "dec": 16.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+1600",
-      "dec": 17.0
-     },
-     {
-      "id": "bwy",
-      "book": "Betway",
-      "odds": "+1200",
-      "dec": 13.0
+      "odds": "+1500",
+      "dec": 16.0
      },
      {
       "id": "novigp",
       "book": "Novig",
-      "odds": "+1076",
-      "dec": 11.7647
+      "odds": "+1329",
+      "dec": 14.2857
+     },
+     {
+      "id": "bwy",
+      "book": "Betway",
+      "odds": "+1100",
+      "dec": 12.0
      }
     ],
     "our": 0.159,
-    "book": "FanDuel",
-    "odds": "+2700",
-    "dec": 28.0
+    "book": "ProphetX",
+    "odds": "+2749",
+    "dec": 28.49
    },
    "P2TD": {
     "pills": [
      {
       "id": "tsb",
       "book": "theScore",
-      "odds": "+10000",
-      "dec": 101.0
+      "odds": "+7500",
+      "dec": 76.0
      },
      {
       "id": "mgm",
@@ -5131,8 +5053,8 @@
     ],
     "our": 0.0104,
     "book": "theScore",
-    "odds": "+10000",
-    "dec": 101.0
+    "odds": "+7500",
+    "dec": 76.0
    }
   },
   "4039505": {
@@ -5153,38 +5075,44 @@
    "ATD": {
     "pills": [
      {
-      "id": "hr",
-      "book": "Hard Rock",
-      "odds": "+7500",
-      "dec": 76.0
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+7000",
-      "dec": 71.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+7000",
-      "dec": 71.0
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+7253",
+      "dec": 73.5294
      },
      {
       "id": "fd",
       "book": "FanDuel",
-      "odds": "+6500",
-      "dec": 66.0
+      "odds": "+6000",
+      "dec": 61.0
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+5000",
-      "dec": 51.0
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
+      "id": "hr",
+      "book": "Hard Rock",
+      "odds": "+6000",
+      "dec": 61.0
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+6000",
+      "dec": 61.0
      },
      {
       "id": "dk",
       "book": "DraftKings",
+      "odds": "+5500",
+      "dec": 56.0
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
       "odds": "+5000",
       "dec": 51.0
      },
@@ -5201,8 +5129,8 @@
       "dec": 41.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "mgm",
+      "book": "BetMGM",
       "odds": "+3500",
       "dec": 36.0
      },
@@ -5219,58 +5147,84 @@
       "dec": 31.04
      },
      {
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+2800",
+      "dec": 29.0
+     },
+     {
       "id": "fliff",
       "book": "Fliff",
       "odds": "+2470",
       "dec": 25.7
      },
      {
+      "id": "novigp",
+      "book": "Novig",
+      "odds": "+2226",
+      "dec": 23.2558
+     },
+     {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+2000",
-      "dec": 21.0
+      "odds": "+1800",
+      "dec": 19.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+2000",
-      "dec": 21.0
+      "odds": "+1800",
+      "dec": 19.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+2000",
-      "dec": 21.0
+      "odds": "+1800",
+      "dec": 19.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+2000",
-      "dec": 21.0
+      "odds": "+1800",
+      "dec": 19.0
      },
      {
       "id": "bwy",
       "book": "Betway",
       "odds": "+1600",
       "dec": 17.0
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1438",
-      "dec": 15.3846
      }
     ],
     "our": 0.0671,
-    "book": "Hard Rock",
-    "odds": "+7500",
-    "dec": 76.0
+    "book": "ProphetX",
+    "odds": "+7253",
+    "dec": 73.5294
    },
    "P2TD": {
-    "book": "draftkings",
-    "odds": "+25000",
-    "dec": 251,
-    "our": 0.0052
+    "pills": [
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+6600",
+      "dec": 67.0
+     },
+     {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+4102",
+      "dec": 42.0168
+     },
+     {
+      "id": "dkp",
+      "book": "DK Predictions",
+      "odds": "+3004",
+      "dec": 31.04
+     }
+    ],
+    "our": 0.0052,
+    "book": "BetMGM",
+    "odds": "+6600",
+    "dec": 67.0
    }
   },
   "4240391": {
@@ -5289,22 +5243,46 @@
       "dec": 9.0909
      },
      {
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+800",
+      "dec": 9.0009
+     },
+     {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+800",
+      "dec": 9.0
+     },
+     {
+      "id": "dk",
+      "book": "DraftKings",
+      "odds": "+800",
+      "dec": 9.0
+     },
+     {
       "id": "dkp",
       "book": "DK Predictions",
       "odds": "+755",
       "dec": 8.55
      },
      {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+740",
-      "dec": 8.4034
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+750",
+      "dec": 8.5
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+733",
-      "dec": 8.3333
+      "id": "fan",
+      "book": "Fanatics",
+      "odds": "+750",
+      "dec": 8.5
+     },
+     {
+      "id": "onyx",
+      "book": "Onyx",
+      "odds": "+750",
+      "dec": 8.5
      },
      {
       "id": "b105",
@@ -5319,76 +5297,34 @@
       "dec": 8.17
      },
      {
-      "id": "mgm",
-      "book": "BetMGM",
+      "id": "tsb",
+      "book": "theScore",
       "odds": "+700",
       "dec": 8.0
      },
      {
-      "id": "bally",
-      "book": "Bally Bet",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "brs",
-      "book": "BetRivers",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "ub",
-      "book": "Unibet",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "parx",
-      "book": "betPARX",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+650",
-      "dec": 7.5
-     },
-     {
       "id": "novigp",
       "book": "Novig",
-      "odds": "+641",
-      "dec": 7.4074
+      "odds": "+669",
+      "dec": 7.6923
      },
      {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+625",
-      "dec": 7.25
+      "id": "hr",
+      "book": "Hard Rock",
+      "odds": "+650",
+      "dec": 7.5
+     },
+     {
+      "id": "pb",
+      "book": "PointsBet",
+      "odds": "+650",
+      "dec": 7.5
+     },
+     {
+      "id": "rebet",
+      "book": "Rebet",
+      "odds": "+640",
+      "dec": 7.4
      },
      {
       "id": "fliff",
@@ -5397,34 +5333,46 @@
       "dec": 7.15
      },
      {
+      "id": "bally",
+      "book": "Bally Bet",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+600",
+      "dec": 7.0
+     },
+     {
       "id": "bol",
       "book": "BetOnline",
       "odds": "+600",
       "dec": 7.0
      },
      {
-      "id": "hr",
-      "book": "Hard Rock",
+      "id": "brs",
+      "book": "BetRivers",
       "odds": "+600",
       "dec": 7.0
      },
      {
-      "id": "pb",
-      "book": "PointsBet",
+      "id": "ub",
+      "book": "Unibet",
       "odds": "+600",
       "dec": 7.0
      },
      {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+590",
-      "dec": 6.9
+      "id": "parx",
+      "book": "betPARX",
+      "odds": "+600",
+      "dec": 7.0
      },
      {
       "id": "bwy",
       "book": "Betway",
-      "odds": "+500",
-      "dec": 6.0
+      "odds": "+550",
+      "dec": 6.5
      }
     ],
     "our": 0.087,
@@ -5441,6 +5389,18 @@
       "dec": 126.0
      },
      {
+      "id": "bov",
+      "book": "Bovada",
+      "odds": "+10000",
+      "dec": 101.0
+     },
+     {
+      "id": "fd",
+      "book": "FanDuel",
+      "odds": "+10000",
+      "dec": 101.0
+     },
+     {
       "id": "kalshi",
       "book": "Kalshi",
       "odds": "+9900",
@@ -5449,38 +5409,8 @@
      {
       "id": "rebet",
       "book": "Rebet",
-      "odds": "+8500",
-      "dec": 86.0
-     },
-     {
-      "id": "bov",
-      "book": "Bovada",
-      "odds": "+8000",
-      "dec": 81.0
-     },
-     {
-      "id": "dk",
-      "book": "DraftKings",
-      "odds": "+8000",
-      "dec": 81.0
-     },
-     {
-      "id": "fd",
-      "book": "FanDuel",
-      "odds": "+8000",
-      "dec": 81.0
-     },
-     {
-      "id": "fan",
-      "book": "Fanatics",
-      "odds": "+8000",
-      "dec": 81.0
-     },
-     {
-      "id": "onyx",
-      "book": "Onyx",
-      "odds": "+8000",
-      "dec": 81.0
+      "odds": "+9500",
+      "dec": 96.0
      },
      {
       "id": "novig",
@@ -5491,38 +5421,32 @@
      {
       "id": "bally",
       "book": "Bally Bet",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "brs",
       "book": "BetRivers",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "ub",
       "book": "Unibet",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
       "id": "parx",
       "book": "betPARX",
-      "odds": "+6600",
-      "dec": 67.0
+      "odds": "+7000",
+      "dec": 71.0
      },
      {
-      "id": "tsb",
-      "book": "theScore",
-      "odds": "+6000",
-      "dec": 61.0
-     },
-     {
-      "id": "mgm",
-      "book": "BetMGM",
-      "odds": "+5000",
-      "dec": 51.0
+      "id": "px",
+      "book": "ProphetX",
+      "odds": "+5002",
+      "dec": 51.0204
      },
      {
       "id": "pb",
@@ -5531,22 +5455,22 @@
       "dec": 51.0
      },
      {
-      "id": "polymarket",
-      "book": "Polymarket",
-      "odds": "+4900",
-      "dec": 50.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+4802",
-      "dec": 49.0196
+      "id": "tsb",
+      "book": "theScore",
+      "odds": "+5000",
+      "dec": 51.0
      },
      {
       "id": "dkp",
       "book": "DK Predictions",
       "odds": "+4532",
       "dec": 46.32
+     },
+     {
+      "id": "mgm",
+      "book": "BetMGM",
+      "odds": "+4500",
+      "dec": 46.0
      },
      {
       "id": "bwy",
