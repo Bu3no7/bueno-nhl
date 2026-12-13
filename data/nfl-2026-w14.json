@@ -2533,7 +2533,9 @@
       "role": null
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": null
   },
   {
    "key": "p4431465",
@@ -44429,5 +44431,5 @@
    "injury": "shoulder"
   }
  ],
- "statusUpdatedAt": "2026-12-13T15:44:26Z"
+ "statusUpdatedAt": "2026-12-13T16:36:03Z"
 }
