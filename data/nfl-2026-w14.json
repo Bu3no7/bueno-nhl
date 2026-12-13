@@ -5842,7 +5842,9 @@
       "role": 0.15
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "foot"
   },
   {
    "key": "p4249624",
@@ -9392,7 +9394,9 @@
       "role": 0.515
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "ankle"
   },
   {
    "key": "p4430027",
@@ -10467,7 +10471,9 @@
       "role": null
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": null
   },
   {
    "key": "p3044720",
@@ -10662,7 +10668,9 @@
       "role": 0.444
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "knee"
   },
   {
    "key": "p4426386",
@@ -16683,104 +16691,6 @@
    }
   },
   {
-   "key": "p4686468",
-   "espnId": "4686468",
-   "name": "Seth McGowan",
-   "team": "IND",
-   "pos": "RB",
-   "game": "IND@PHI",
-   "td": {
-    "any": 0.2209,
-    "two": 0.0368,
-    "first": 0.037
-   },
-   "pass": null,
-   "rush": {
-    "med": 28.8,
-    "q": [
-     1.3,
-     13.4,
-     28.8,
-     43.4,
-     67.6
-    ],
-    "p50": 0.2167,
-    "p75": 0.0664,
-    "p100": 0.0202
-   },
-   "rec": null,
-   "scr": {
-    "med": 32.3,
-    "q": [
-     0.0,
-     17.3,
-     32.3,
-     52.5,
-     79.3
-    ],
-    "p75": 0.1152,
-    "p100": 0.0567,
-    "p125": 0.0203
-   },
-   "metrics": [
-    [
-     "26%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.8",
-     "Red-zone touches per game"
-    ],
-    [
-     "5.8",
-     "Touches per game"
-    ],
-    [
-     "11%",
-     "Share of team TDs"
-    ],
-    [
-     "1.32x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.225,
-    "games": [
-     {
-      "wk": 7,
-      "opp": "MIN",
-      "snap": 0.33,
-      "role": 0.333
-     },
-     {
-      "wk": 8,
-      "opp": "JAX",
-      "snap": 0.25,
-      "role": 0.192
-     },
-     {
-      "wk": 9,
-      "opp": "DAL",
-      "snap": 0.31,
-      "role": 0.261
-     },
-     {
-      "wk": 10,
-      "opp": "MIA",
-      "snap": 0.29,
-      "role": 0.353
-     },
-     {
-      "wk": 11,
-      "opp": "HOU",
-      "snap": 0.18,
-      "role": 0.176
-     }
-    ]
-   }
-  },
-  {
    "key": "p3051889",
    "espnId": "3051889",
    "name": "Laquon Treadwell",
@@ -17350,7 +17260,9 @@
      "5": 0.002,
      "6": 0.0003
     }
-   }
+   },
+   "status": "Questionable",
+   "injury": "knee"
   },
   {
    "key": "p4061956",
@@ -20487,7 +20399,9 @@
       "role": 0.132
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "shoulder"
   },
   {
    "key": "p4362504",
@@ -20623,100 +20537,6 @@
       "opp": "CLE",
       "snap": 0.22,
       "role": 0.042
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4430681",
-   "espnId": "4430681",
-   "name": "Jared Wayne",
-   "team": "HOU",
-   "pos": "WR",
-   "game": "HOU@WSH",
-   "td": {
-    "any": 0.0973,
-    "two": 0.0075,
-    "first": 0.0152
-   },
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 27.4,
-    "q": [
-     5.5,
-     16.4,
-     27.4,
-     45.2,
-     53.5
-    ],
-    "p50": 0.1302,
-    "p75": 0.0362,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 23.3,
-    "q": [
-     7.1,
-     14.0,
-     23.3,
-     37.8,
-     46.0
-    ],
-    "p75": 0.0294,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "49%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.5",
-     "Touches per game"
-    ],
-    [
-     "0.92x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.408,
-    "games": [
-     {
-      "wk": 1,
-      "opp": "BUF",
-      "snap": 0.32,
-      "role": 0.027
-     },
-     {
-      "wk": 2,
-      "opp": "CIN",
-      "snap": 0.5,
-      "role": 0.14
-     },
-     {
-      "wk": 3,
-      "opp": "IND",
-      "snap": 0.61,
-      "role": 0.16
-     },
-     {
-      "wk": 4,
-      "opp": "DAL",
-      "snap": 0.29,
-      "role": null
-     },
-     {
-      "wk": 5,
-      "opp": "TEN",
-      "snap": 0.32,
-      "role": null
      }
     ]
    }
@@ -24436,7 +24256,9 @@
       "role": 0.083
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "knee"
   },
   {
    "key": "p4683243",
@@ -25574,7 +25396,9 @@
       "role": 0.2
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": null
   },
   {
    "key": "p4243331",
@@ -28593,7 +28417,9 @@
       "role": 0.111
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "back"
   },
   {
    "key": "p4596334",
@@ -29556,7 +29382,9 @@
       "role": 0.074
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "ankle"
   },
   {
    "key": "p4428718",
@@ -32253,7 +32081,9 @@
       "role": 0.229
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "shoulder"
   },
   {
    "key": "p16737",
@@ -32363,7 +32193,9 @@
       "role": 0.182
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "Achilles"
   },
   {
    "key": "p15818",
@@ -37822,7 +37654,9 @@
       "role": 0.692
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "finger/ankle"
   },
   {
    "key": "p4572680",
@@ -39684,7 +39518,9 @@
       "role": 0.071
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "concussion/illness"
   },
   {
    "key": "p4430802",
@@ -40903,7 +40739,9 @@
       "role": 0.556
      }
     ]
-   }
+   },
+   "status": "Questionable",
+   "injury": "ankle/foot"
   },
   {
    "key": "p3916433",
@@ -41011,116 +40849,6 @@
       "opp": "CHI",
       "snap": 0.92,
       "role": 0.405
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4432620",
-   "espnId": "4432620",
-   "name": "Parker Washington",
-   "team": "JAX",
-   "pos": "WR",
-   "game": "PIT@JAX",
-   "td": {
-    "any": 0.3278,
-    "two": 0.0526,
-    "first": 0.0526
-   },
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 85.0,
-    "q": [
-     22.3,
-     53.8,
-     85.0,
-     121.2,
-     162.4
-    ],
-    "p50": 0.7576,
-    "p75": 0.601,
-    "p100": 0.3848
-   },
-   "scr": {
-    "med": 79.7,
-    "q": [
-     25.9,
-     51.7,
-     79.7,
-     112.6,
-     143.9
-    ],
-    "p75": 0.55,
-    "p100": 0.3368,
-    "p125": 0.1931
-   },
-   "metrics": [
-    [
-     "77%",
-     "Snap share (last 3)"
-    ],
-    [
-     "1.1",
-     "Red-zone touches per game"
-    ],
-    [
-     "4.2",
-     "Touches per game"
-    ],
-    [
-     "15%",
-     "Share of team TDs"
-    ],
-    [
-     "1.36x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 4.918,
-    "med": 5,
-    "line": 4.5,
-    "p": {
-     "2": 0.94,
-     "3": 0.8399,
-     "4": 0.6941,
-     "5": 0.528,
-     "6": 0.3704
-    }
-   },
-   "usage": {
-    "avg": 0.752,
-    "games": [
-     {
-      "wk": 6,
-      "opp": "HOU",
-      "snap": 0.73,
-      "role": 0.268
-     },
-     {
-      "wk": 8,
-      "opp": "IND",
-      "snap": 0.67,
-      "role": 0.118
-     },
-     {
-      "wk": 9,
-      "opp": "BAL",
-      "snap": 0.68,
-      "role": 0.269
-     },
-     {
-      "wk": 10,
-      "opp": "TEN",
-      "snap": 0.77,
-      "role": 0.265
-     },
-     {
-      "wk": 11,
-      "opp": "NYG",
-      "snap": 0.82,
-      "role": 0.37
      }
     ]
    }
@@ -43498,7 +43226,9 @@
      "11",
      "Games in model history"
     ]
-   ]
+   ],
+   "status": "Questionable",
+   "injury": "hip"
   },
   {
    "key": "p4568263",
@@ -44669,5 +44399,35 @@
    "name": "Dallas Cowboys",
    "ret": "Sun Dec 20 \u00b7 at Los Angeles Rams"
   }
- ]
+ ],
+ "inactives": [
+  {
+   "name": "Jared Wayne",
+   "team": "HOU",
+   "pos": "WR",
+   "game": "HOU@WSH",
+   "espnId": "4430681",
+   "status": "Out",
+   "injury": null
+  },
+  {
+   "name": "Seth McGowan",
+   "team": "IND",
+   "pos": "RB",
+   "game": "IND@PHI",
+   "espnId": "4686468",
+   "status": "Out",
+   "injury": "hamstring"
+  },
+  {
+   "name": "Parker Washington",
+   "team": "JAX",
+   "pos": "WR",
+   "game": "PIT@JAX",
+   "espnId": "4432620",
+   "status": "Out",
+   "injury": "shoulder"
+  }
+ ],
+ "statusUpdatedAt": "2026-12-13T15:44:26Z"
 }

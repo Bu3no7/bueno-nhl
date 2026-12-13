@@ -497,6 +497,26 @@ function logoImg(abbr, cls){ return '<img class="'+(cls||"game-logo")+'" src="ht
 function slug(key){ return key.replace("@","-").toLowerCase(); }
 function fmtKick(iso){ try { return new Date(iso).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit",timeZone:"America/Phoenix"}).toUpperCase(); } catch(e){ return ""; } }
 function fmtDay(iso){ try { return new Date(iso).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"America/Phoenix"}); } catch(e){ return ""; } }
+/* ---------- injury status (Alex, 2026-12-13): bundle players carry
+   status/injury; Out names are stripped into B.inactives by the Sunday
+   refresh and never render as playable looks. ---------- */
+function isOutStatus(st){ return /^(out|doubtful|injured reserve|inactive)$/i.test(st||""); }
+function statusBadge(pl){
+  if(!pl || !pl.status) return "";
+  var out = isOutStatus(pl.status);
+  var label = out ? "OUT" : "QUESTIONABLE";
+  if(pl.injury) label += " · " + String(pl.injury).toUpperCase();
+  return ' <span class="st-badge '+(out?"st-out":"st-q")+'">'+label+'</span>';
+}
+(function(){
+  var css = ".st-badge{display:inline-block;vertical-align:1px;font-size:.58rem;font-weight:900;letter-spacing:.08em;padding:.14rem .42rem;border-radius:999px;white-space:nowrap}"
+    + ".st-out{color:#ffb3ab;background:rgba(255,90,80,.16);border:1px solid rgba(255,120,110,.5)}"
+    + ".st-q{color:#ffd98a;background:rgba(232,182,76,.14);border:1px solid rgba(232,182,76,.5)}"
+    + ".inact-row{display:flex;align-items:center;gap:.55rem;padding:.5rem .15rem}"
+    + ".inact-row .who{flex:1;min-width:0}.inact-row .who b{display:block;font-size:.95rem}"
+    + ".inact-row .who span{display:block;font-size:.72rem;color:#8b96ab;letter-spacing:.04em}";
+  var el = document.createElement("style"); el.textContent = css; document.head.appendChild(el);
+})();
 /* ---------- weather strip (display-only; Open-Meteo, keyless; no model numbers change) ---------- */
 var STADIUMS = {
 ARI:{n:"State Farm Stadium",c:"Glendale",roof:"retractable",lat:33.5276,lon:-112.2626},
@@ -646,7 +666,7 @@ function faceHtml(key, name, gold){
 }
 function pickRow(r){
   var attr = r.p ? ' data-p="'+r.p+'"' : (r.k ? ' data-k="'+r.k+'"' : "");
-  return '<div class="pick"'+attr+'>'+faceHtml(r.p||r.k, r.name, r.gold)+'<div class="who"><b>'+r.name+'</b><span>'+r.label+'</span></div><div class="num"><b>'+r.big+'</b><span>'+r.small+'</span></div><div class="chev">›</div></div>';
+  return '<div class="pick"'+attr+'>'+faceHtml(r.p||r.k, r.name, r.gold)+'<div class="who"><b>'+r.name+(r.badge||"")+'</b><span>'+r.label+'</span></div><div class="num"><b>'+r.big+'</b><span>'+r.small+'</span></div><div class="chev">›</div></div>';
 }
 /* ---------- build page objects from the model bundle ---------- */
 function gameOf(key){ return B.games.filter(function(g){ return g.key===key; })[0]; }
@@ -713,21 +733,21 @@ function buildObjects(){
   function rowsFor(fn){ return B.players.map(fn).filter(Boolean); }
   BOARDS = {
     td: { cols:["1+ TD","2+ TD","1ST TD"], note:"Quarterbacks are priced on touchdowns they score themselves. Pass TD is its own market on every quarterback's card.", rows:
-      rowsFor(function(pl){ return pl.td && pl.td.any>=0.02 ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, cells: [[pct(pl.td.any), fmtOdds(pl.td.any)], pct(pl.td.two), pct(pl.td.first)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
+      rowsFor(function(pl){ return pl.td && pl.td.any>=0.02 ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, badge: statusBadge(pl), cells: [[pct(pl.td.any), fmtOdds(pl.td.any)], pct(pl.td.two), pct(pl.td.first)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
     rush: { cols:["MEDIAN","75+","100+"], note:"Median is the fair line. Tap a player for the full distribution and line prices.", rows:
-      rowsFor(function(pl){ return pl.rush ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, cells: [[String(pl.rush.med), "o/u "+(pl.rush.med-0.5).toFixed(1)], pct(pl.rush.p75), pct(pl.rush.p100)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
+      rowsFor(function(pl){ return pl.rush ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, badge: statusBadge(pl), cells: [[String(pl.rush.med), "o/u "+(pl.rush.med-0.5).toFixed(1)], pct(pl.rush.p75), pct(pl.rush.p100)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
     rec: { cols:["MEDIAN","75+","100+"], note:"Median is the fair line. Tap a player for the full distribution and line prices.", rows:
-      rowsFor(function(pl){ return pl.rec ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, cells: [[String(pl.rec.med), "o/u "+(pl.rec.med-0.5).toFixed(1)], pct(pl.rec.p75), pct(pl.rec.p100)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
+      rowsFor(function(pl){ return pl.rec ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, badge: statusBadge(pl), cells: [[String(pl.rec.med), "o/u "+(pl.rec.med-0.5).toFixed(1)], pct(pl.rec.p75), pct(pl.rec.p100)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
     pass: { cols:["MEDIAN","300+","400+"], note:"Pass TD is its own market on every quarterback's card. Tap a quarterback for his passing card.", rows:
-      rowsFor(function(pl){ return pl.pass ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, cells: [[String(pl.pass.med), "o/u "+(pl.pass.med-0.5).toFixed(1)], pct(pl.pass.p300), pct(pl.pass.p400)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
+      rowsFor(function(pl){ return pl.pass ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, badge: statusBadge(pl), cells: [[String(pl.pass.med), "o/u "+(pl.pass.med-0.5).toFixed(1)], pct(pl.pass.p300), pct(pl.pass.p400)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
     scr: { cols:["MEDIAN","100+","125+"], note:"Rushing+Receiving is priced from the game-by-game sum of rushing and receiving, never by adding the two medians.", rows:
-      rowsFor(function(pl){ return pl.scr ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, cells: [[String(pl.scr.med), "o/u "+(pl.scr.med-0.5).toFixed(1)], pct(pl.scr.p100), pct(pl.scr.p125)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
+      rowsFor(function(pl){ return pl.scr ? { p: pl.key, name: pl.name, sub: pl.pos+" · "+pl.team, badge: statusBadge(pl), cells: [[String(pl.scr.med), "o/u "+(pl.scr.med-0.5).toFixed(1)], pct(pl.scr.p100), pct(pl.scr.p125)] } : null; }).sort(function(a,b){ return parseFloat(b.cells[0][0])-parseFloat(a.cells[0][0]); }) },
     kick: { cols:["FG MADE","PATS","KICKER PTS"], note:"Kicker points = 3 per field goal + 1 per PAT. Priced from the game and the kicker's scoring rate; his accuracy is context only, it tested as noise. Longest FG sits on the card as a reference number, not a price.", rows:
-      (B.kickers||[]).map(function(kk){ return { k: kk.key, name: kk.name, sub: "K · "+kk.team, cells: [["o 1.5", fmtOdds(kk.fg2)],["o 2.5", fmtOdds(kk.pat3)],["o 7.5", fmtOdds(kk.o75)]] }; }) }
+      (B.kickers||[]).map(function(kk){ return { k: kk.key, name: kk.name, sub: "K · "+kk.team, badge: statusBadge(kk), cells: [["o 1.5", fmtOdds(kk.fg2)],["o 2.5", fmtOdds(kk.pat3)],["o 7.5", fmtOdds(kk.o75)]] }; }) }
   };
   (B.standings||[]).forEach(function(dv){ dv.teams.forEach(function(t){ TEAMINFO[t.abbr] = { rec: t.W+"–"+t.L+(t.T? "–"+t.T : ""), div: dv.conf+" "+dv.div.toUpperCase() }; }); });
   SEARCH_ITEMS = [];
-  B.players.forEach(function(pl){ SEARCH_ITEMS.push({ t: pl.name, s: pl.pos+" · "+pl.team+" · PRICED MARKETS", p: pl.key }); });
+  B.players.forEach(function(pl){ SEARCH_ITEMS.push({ t: pl.name, s: pl.pos+" · "+pl.team+" · PRICED MARKETS"+(pl.status? " · "+pl.status.toUpperCase()+(pl.injury? " ("+pl.injury+")" : "") : ""), p: pl.key }); });
   (B.kickers||[]).forEach(function(kk){ SEARCH_ITEMS.push({ t: kk.name, s: "K · "+kk.team+" · FIELD GOALS + KICKER POINTS", k: kk.key }); });
   B.games.forEach(function(g){ SEARCH_ITEMS.push({ t: TEAMNAME[g.away]+" at "+TEAMNAME[g.home], s: "GAME SHEET · WEEK "+B.week, g: slug(g.key) }); });
   SEARCH_ITEMS.push({ t:"Top Touchdown Looks", s:"SECTION · FOOTBALL HOME", v:"view-football" });
@@ -739,9 +759,9 @@ function buildObjects(){
   SEARCH_ITEMS.push({ t:"Standings", s:"SECTION · SLATE · BY DIVISION", v:"view-slate" });
 }
 function topLooks(team, gameKey){
-  var ps = B.players.filter(function(pl){ return pl.team===team && pl.game===gameKey; });
+  var ps = B.players.filter(function(pl){ return pl.team===team && pl.game===gameKey && !isOutStatus(pl.status); });
   var out = [], used = {};
-  function add(pl, label, big, small, gold){ if(!pl) return; var k = pl.key+label; if(used[k]) return; used[k] = 1; out.push({ p: pl.key, name: pl.name, label: label, big: big, small: small, gold: gold?1:0 }); }
+  function add(pl, label, big, small, gold){ if(!pl) return; var k = pl.key+label; if(used[k]) return; used[k] = 1; out.push({ p: pl.key, name: pl.name, badge: statusBadge(pl), label: label, big: big, small: small, gold: gold?1:0 }); }
   var byTd = ps.filter(function(p){ return p.td; }).sort(function(a,b){ return b.td.any-a.td.any; });
   add(byTd[0], "ANYTIME TD", byTd[0]? pct(byTd[0].td.any):"", byTd[0]? fmtOdds(byTd[0].td.any):"", 1);
   var qb = ps.filter(function(p){ return p.pass; }).sort(function(a,b){ return b.pass.med-a.pass.med; })[0];
@@ -765,7 +785,7 @@ function openPlayer(key){
   $("pName").textContent = d.name;
   $("pTeam").textContent = d.teamName; $("pPos").textContent = "· " + d.pos;
   var lg = $("pTeamLogo"); lg.style.visibility = ""; lg.src = "https://a.espncdn.com/i/teamlogos/nfl/500/" + String(d.teamAbbr).toLowerCase() + ".png";
-  $("pMatch").textContent = d.matchLine;
+  $("pMatch").textContent = d.matchLine + (d.raw && d.raw.status ? " · " + d.raw.status.toUpperCase() + (d.raw.injury ? " (" + d.raw.injury + ")" : "") : "");
   $("pHeroNum").textContent = d.heroP!=null ? pct(d.heroP) : "—";
   if(d.q){
     $("pDistTitle").textContent = d.market + " YARDS · THE FIELD VIEW";
@@ -861,7 +881,7 @@ function renderBoard(key){
     var attr = r.p ? ' data-p="'+r.p+'"' : (r.k ? ' data-k="'+r.k+'"' : "");
     var fk = r.p || r.k;
     var fimg = fk && FACES[fk] ? '<img class="bface" style="border-color:'+(TEAMCOLOR[fk]||"#2b3d66")+';box-shadow:0 0 9px '+(TEAMCOLOR[fk]||"#2b3d66")+'80" src="https://a.espncdn.com/i/headshots/nfl/players/full/'+FACES[fk]+'.png" alt="" onerror="this.remove()">' : "";
-    h += '<tr'+attr+'><td>'+fimg+'<b>'+r.name+'</b><span class="sub">'+r.sub+'</span></td>';
+    h += '<tr'+attr+'><td>'+fimg+'<b>'+r.name+(r.badge||"")+'</b><span class="sub">'+r.sub+'</span></td>';
     r.cells.forEach(function(c, i){
       if(i===0){ h += '<td class="r line"><b>'+c[0]+'</b><span>'+c[1]+'</span></td>'; }
       else if(Array.isArray(c)){ h += '<td class="r"><b>'+c[0]+'</b><span class="sub">'+c[1]+'</span></td>'; }
@@ -877,18 +897,40 @@ function renderBoard(key){
 function renderHome(){
   var g0 = B.games[0], gL = B.games[B.games.length-1];
   $("heroBand").innerHTML = '<div class="hero-main"><span class="hero-tag">WEEK '+B.week+'</span><b>Thursday night through Monday</b><span>'+fmtDay(g0.kickoff)+' – '+fmtDay(gL.kickoff)+' · '+B.games.length+' games · every player priced</span></div><div class="hero-game"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/'+logoFile(g0.away)+'.png" alt=""><span>at</span><img src="https://a.espncdn.com/i/teamlogos/nfl/500/'+logoFile(g0.home)+'.png" alt=""><i>'+fmtKick(g0.kickoff)+'</i></div>';
-  var td = B.players.filter(function(p){ return p.td; }).sort(function(a,b){ return b.td.any-a.td.any; }).slice(0,5);
-  $("tdLooks").innerHTML = td.map(function(pl, i){ return pickRow({ p: pl.key, name: pl.name, gold: i<3?1:0, label: "ANYTIME TD · "+pl.team+" "+(pl.team===gameOf(pl.game).away? "AT ":"VS ")+gameOf(pl.game)[pl.team===gameOf(pl.game).away? "home":"away"], big: pct(pl.td.any), small: fmtOdds(pl.td.any) }); }).join("");
+  var td = B.players.filter(function(p){ return p.td && !isOutStatus(p.status); }).sort(function(a,b){ return b.td.any-a.td.any; }).slice(0,5);
+  $("tdLooks").innerHTML = td.map(function(pl, i){ return pickRow({ p: pl.key, name: pl.name, gold: i<3?1:0, badge: statusBadge(pl), label: "ANYTIME TD · "+pl.team+" "+(pl.team===gameOf(pl.game).away? "AT ":"VS ")+gameOf(pl.game)[pl.team===gameOf(pl.game).away? "home":"away"], big: pct(pl.td.any), small: fmtOdds(pl.td.any) }); }).join("");
   var yl = [];
-  var qb = B.players.filter(function(p){ return p.pass; }).sort(function(a,b){ return b.pass.med-a.pass.med; })[0];
-  if(qb) yl.push({ p: qb.key, name: qb.name, label: "PASSING MEDIAN · "+qb.team, big: String(qb.pass.med), small: "o/u "+(qb.pass.med-0.5).toFixed(1) });
-  B.players.filter(function(p){ return p.scr; }).sort(function(a,b){ return b.scr.med-a.scr.med; }).slice(0,2).forEach(function(pl){ yl.push({ p: pl.key, name: pl.name, label: "RUSHING+RECEIVING MEDIAN · "+pl.team, big: String(pl.scr.med), small: "o/u "+(pl.scr.med-0.5).toFixed(1) }); });
-  var wr = B.players.filter(function(p){ return p.rec; }).sort(function(a,b){ return b.rec.med-a.rec.med; })[0];
-  if(wr) yl.push({ p: wr.key, name: wr.name, label: "RECEIVING MEDIAN · "+wr.team, big: String(wr.rec.med), small: "o/u "+(wr.rec.med-0.5).toFixed(1) });
+  var qb = B.players.filter(function(p){ return p.pass && !isOutStatus(p.status); }).sort(function(a,b){ return b.pass.med-a.pass.med; })[0];
+  if(qb) yl.push({ p: qb.key, name: qb.name, badge: statusBadge(qb), label: "PASSING MEDIAN · "+qb.team, big: String(qb.pass.med), small: "o/u "+(qb.pass.med-0.5).toFixed(1) });
+  B.players.filter(function(p){ return p.scr && !isOutStatus(p.status); }).sort(function(a,b){ return b.scr.med-a.scr.med; }).slice(0,2).forEach(function(pl){ yl.push({ p: pl.key, name: pl.name, badge: statusBadge(pl), label: "RUSHING+RECEIVING MEDIAN · "+pl.team, big: String(pl.scr.med), small: "o/u "+(pl.scr.med-0.5).toFixed(1) }); });
+  var wr = B.players.filter(function(p){ return p.rec && !isOutStatus(p.status); }).sort(function(a,b){ return b.rec.med-a.rec.med; })[0];
+  if(wr) yl.push({ p: wr.key, name: wr.name, badge: statusBadge(wr), label: "RECEIVING MEDIAN · "+wr.team, big: String(wr.rec.med), small: "o/u "+(wr.rec.med-0.5).toFixed(1) });
   $("yardLooks").innerHTML = yl.map(pickRow).join("");
   $("byeWrap").innerHTML = (B.byes||[]).map(function(b2){
     return '<div class="pick" style="cursor:default"><div class="bye-logo"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/'+logoFile(b2.abbr)+'.png" alt="'+b2.name+' logo"></div><div class="who"><b>'+b2.name+'</b><span>'+b2.ret.toUpperCase()+'</span></div><div class="bye-tag">ON BYE</div></div>';
   }).join("");
+  renderInactives();
+}
+function renderInactives(){
+  var host = $("yardLooks"); if(!host || !host.parentNode) return;
+  var wrap = $("inactivesWrap");
+  if(!wrap){
+    wrap = document.createElement("div"); wrap.id = "inactivesWrap";
+    host.parentNode.insertBefore(wrap, host.nextSibling);
+  }
+  var outs = (B.inactives || []).slice();
+  var qs = B.players.concat(B.kickers || []).filter(function(p){ return p.status === "Questionable"; })
+    .map(function(p){ return { name: p.name, team: p.team, pos: p.pos || "K", game: p.game, status: p.status, injury: p.injury }; });
+  if(!outs.length && !qs.length){ wrap.innerHTML = ""; return; }
+  function row(p){
+    var g = gameOf(p.game);
+    var sub = (p.pos || "") + " · " + TEAMNAME[p.team].toUpperCase() + (g ? " · " + fmtKick(g.kickoff) : "");
+    return '<div class="inact-row"><div class="who"><b>' + p.name + statusBadge(p) + '</b><span>' + sub + '</span></div></div>';
+  }
+  var h = '<h2 class="sec">INACTIVES &amp; QUESTIONABLE <span>updated Sunday, before kickoff</span></h2><div class="card">';
+  if(outs.length) h += outs.map(row).join("");
+  if(qs.length) h += qs.map(row).join("");
+  wrap.innerHTML = h + "</div>";
 }
 function teamScoreRow(abbr, score, win){
   var ti = TEAMINFO[abbr] || {};
