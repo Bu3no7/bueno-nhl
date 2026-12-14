@@ -93,6 +93,7 @@ const TEAM_COLORS = {
 // run fn over items with at most n in flight
 const pct1 = (p) => (p * 100).toFixed(1) + '%';
 function fairOdds(p) {
+  if (!(p > 0.0005) || !(p < 0.9995)) return '–';
   if (p >= 0.5) return '−' + Math.round(100 * p / (1 - p));
   return '+' + Math.round(100 * (1 - p) / p);
 }

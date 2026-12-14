@@ -30,6 +30,7 @@
   }
   function fairFromP(p) {
     if (p === null || p === undefined) return '';
+    if (!(p > 0.0005) || !(p < 0.9995)) return '';
     if (p < 0.5) return '+' + Math.round(100 * (1 - p) / p);
     return '-' + Math.round(100 * p / (1 - p));
   }
