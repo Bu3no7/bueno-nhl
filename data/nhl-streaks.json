@@ -1,11 +1,11 @@
 {
- "builtAt": "2026-12-15T17:56:32Z",
+ "builtAt": "2026-12-15T23:00:50Z",
  "bundleDate": "2026-12-15",
  "season": "20262027",
  "source": "NHL API game logs (api-web.nhle.com), scored-in rates - display only, not a price input",
  "universe": 510,
- "covered": 490,
- "failed": 7,
+ "covered": 496,
+ "failed": 0,
  "players": {
   "8477493": {
    "name": "Aleksander Barkov",
@@ -21375,6 +21375,100 @@
     false
    ]
   },
+  "8479385": {
+   "name": "Jordan Kyrou",
+   "team": "WSH",
+   "pos": "R",
+   "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8479385.png",
+   "gp": 21,
+   "scored": 4,
+   "windows": {
+    "season": {
+     "gp": 21,
+     "scored": 4,
+     "pct": 19.0
+    },
+    "l20": {
+     "gp": 20,
+     "scored": 4,
+     "pct": 20.0
+    },
+    "l10": {
+     "gp": 10,
+     "scored": 1,
+     "pct": 10.0
+    },
+    "l5": {
+     "gp": 5,
+     "scored": 0,
+     "pct": 0.0
+    },
+    "home": {
+     "gp": 13,
+     "scored": 4,
+     "pct": 30.8
+    },
+    "away": {
+     "gp": 8,
+     "scored": 0,
+     "pct": 0.0
+    }
+   },
+   "form": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "8484186": {
+   "name": "Ryan Leonard",
+   "team": "WSH",
+   "pos": "R",
+   "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8484186.png",
+   "gp": 30,
+   "scored": 12,
+   "windows": {
+    "season": {
+     "gp": 30,
+     "scored": 12,
+     "pct": 40.0
+    },
+    "l20": {
+     "gp": 20,
+     "scored": 8,
+     "pct": 40.0
+    },
+    "l10": {
+     "gp": 10,
+     "scored": 3,
+     "pct": 30.0
+    },
+    "l5": {
+     "gp": 5,
+     "scored": 2,
+     "pct": 40.0
+    },
+    "home": {
+     "gp": 16,
+     "scored": 7,
+     "pct": 43.8
+    },
+    "away": {
+     "gp": 14,
+     "scored": 5,
+     "pct": 35.7
+    }
+   },
+   "form": [
+    false,
+    true,
+    true,
+    false,
+    false
+   ]
+  },
   "8483491": {
    "name": "Ivan Miroshnichenko",
    "team": "WSH",
@@ -21417,6 +21511,53 @@
    "form": [
     true,
     false,
+    false,
+    false,
+    false
+   ]
+  },
+  "8471214": {
+   "name": "Alex Ovechkin",
+   "team": "WSH",
+   "pos": "L",
+   "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8471214.png",
+   "gp": 30,
+   "scored": 2,
+   "windows": {
+    "season": {
+     "gp": 30,
+     "scored": 2,
+     "pct": 6.7
+    },
+    "l20": {
+     "gp": 20,
+     "scored": 1,
+     "pct": 5.0
+    },
+    "l10": {
+     "gp": 10,
+     "scored": 1,
+     "pct": 10.0
+    },
+    "l5": {
+     "gp": 5,
+     "scored": 1,
+     "pct": 20.0
+    },
+    "home": {
+     "gp": 16,
+     "scored": 1,
+     "pct": 6.3
+    },
+    "away": {
+     "gp": 14,
+     "scored": 1,
+     "pct": 7.1
+    }
+   },
+   "form": [
+    false,
+    true,
     false,
     false,
     false
@@ -21561,6 +21702,147 @@
     true,
     false,
     false
+   ]
+  },
+  "8478440": {
+   "name": "Dylan Strome",
+   "team": "WSH",
+   "pos": "C",
+   "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8478440.png",
+   "gp": 30,
+   "scored": 5,
+   "windows": {
+    "season": {
+     "gp": 30,
+     "scored": 5,
+     "pct": 16.7
+    },
+    "l20": {
+     "gp": 20,
+     "scored": 3,
+     "pct": 15.0
+    },
+    "l10": {
+     "gp": 10,
+     "scored": 3,
+     "pct": 30.0
+    },
+    "l5": {
+     "gp": 5,
+     "scored": 1,
+     "pct": 20.0
+    },
+    "home": {
+     "gp": 16,
+     "scored": 3,
+     "pct": 18.8
+    },
+    "away": {
+     "gp": 14,
+     "scored": 2,
+     "pct": 14.3
+    }
+   },
+   "form": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  "8477949": {
+   "name": "Alex Tuch",
+   "team": "WSH",
+   "pos": "R",
+   "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8477949.png",
+   "gp": 30,
+   "scored": 12,
+   "windows": {
+    "season": {
+     "gp": 30,
+     "scored": 12,
+     "pct": 40.0
+    },
+    "l20": {
+     "gp": 20,
+     "scored": 8,
+     "pct": 40.0
+    },
+    "l10": {
+     "gp": 10,
+     "scored": 3,
+     "pct": 30.0
+    },
+    "l5": {
+     "gp": 5,
+     "scored": 1,
+     "pct": 20.0
+    },
+    "home": {
+     "gp": 16,
+     "scored": 7,
+     "pct": 43.8
+    },
+    "away": {
+     "gp": 14,
+     "scored": 5,
+     "pct": 35.7
+    }
+   },
+   "form": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "8476880": {
+   "name": "Tom Wilson",
+   "team": "WSH",
+   "pos": "R",
+   "headshot": "https://assets.nhle.com/mugs/nhl/20262027/WSH/8476880.png",
+   "gp": 30,
+   "scored": 5,
+   "windows": {
+    "season": {
+     "gp": 30,
+     "scored": 5,
+     "pct": 16.7
+    },
+    "l20": {
+     "gp": 20,
+     "scored": 3,
+     "pct": 15.0
+    },
+    "l10": {
+     "gp": 10,
+     "scored": 3,
+     "pct": 30.0
+    },
+    "l5": {
+     "gp": 5,
+     "scored": 2,
+     "pct": 40.0
+    },
+    "home": {
+     "gp": 16,
+     "scored": 2,
+     "pct": 12.5
+    },
+    "away": {
+     "gp": 14,
+     "scored": 3,
+     "pct": 21.4
+    }
+   },
+   "form": [
+    false,
+    true,
+    false,
+    false,
+    true
    ]
   },
   "8479345": {
