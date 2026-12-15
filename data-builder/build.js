@@ -368,7 +368,7 @@ async function main() {
       state: g.gameState, startUTC: g.startTimeUTC,
     })),
     pbps: {}, rosters: {}, recentIds: {}, zonePbps: {}, zoneShots: {},
-    players: {}, goalieSv: {}, standings: {}, lines: {},
+    players: {}, goalieSv: {}, goalies: {}, standings: {}, lines: {},
   };
   if (!games.length) {
     write(out);
@@ -545,24 +545,37 @@ async function main() {
     const slim = goalieId ? out.players[String(goalieId)] : null;
     return (slim && slim.sub.savePctg) || null;
   };
-  const projectedStarterId = (team) => {
+  const projectedStarter = (team) => {
     const zid = (out.recentIds[team] || [])[0];
     const zp = zid ? out.zonePbps[String(zid)] : null;
     if (!zp) return null;
     const st = zp._starters || {};
-    if (zp.homeTeam && zp.homeTeam.abbrev === team) return (st.home || {}).id || null;
-    if (zp.awayTeam && zp.awayTeam.abbrev === team) return (st.away || {}).id || null;
+    if (zp.homeTeam && zp.homeTeam.abbrev === team) return st.home || null;
+    if (zp.awayTeam && zp.awayTeam.abbrev === team) return st.away || null;
     return null;
   };
   games.forEach((g, i) => {
     const gid = String(g.id);
     const st = (pbps[i] && pbps[i]._starters) || {};
-    const awayId = (st.away || {}).id || projectedStarterId(g.awayTeam.abbrev);
-    const homeId = (st.home || {}).id || projectedStarterId(g.homeTeam.abbrev);
+    const awaySt = (st.away && st.away.id) ? st.away : projectedStarter(g.awayTeam.abbrev);
+    const homeSt = (st.home && st.home.id) ? st.home : projectedStarter(g.homeTeam.abbrev);
+    const awayId = awaySt && awaySt.id, homeId = homeSt && homeSt.id;
     const awaySv = svOf(awayId), homeSv = svOf(homeId);
     out.goalieSv[gid] = {
       away: awaySv != null ? awaySv : (homeSv != null ? homeSv : 0.900),
       home: homeSv != null ? homeSv : (awaySv != null ? awaySv : 0.900),
+    };
+    // goalie identity/status for the Tonight's goalies strip + matchup
+    // panels (panelGoalie reads bundle.goalies). Pregame entries are the
+    // projected starter, tag Projected; a confirmed-goalie update pushed
+    // later MUST edit this alongside goalieSv (name/id/sv/tag Confirmed)
+    // or the strip keeps showing the projection.
+    const entry = (s, sv, started) => (s && s.id)
+      ? { id: s.id, name: s.name || '', sv: sv != null ? sv : 0.900, tag: started ? 'Confirmed' : 'Projected' }
+      : null;
+    out.goalies[gid] = {
+      away: entry(awaySt, out.goalieSv[gid].away, !!(st.away && st.away.id)),
+      home: entry(homeSt, out.goalieSv[gid].home, !!(st.home && st.home.id)),
     };
   });
 

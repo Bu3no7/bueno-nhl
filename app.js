@@ -352,6 +352,16 @@ async function ctxFromPrecomputed(dateStr) {
   state.zonePbps = zonePbps;
   state.zoneShots = pre.zoneShots || {};
   state.recentIds = recentIds;
+  // bundle goalie identity/status for the Tonight's goalies strip +
+  // matchup panels (panelGoalie); seed the sv cache so the strip prints
+  // the priced save % without a fetch. Confirmed-goalie updates MUST
+  // edit bundle.goalies alongside goalieSv or the strip goes stale.
+  state.bundleGoalies = pre.goalies || {};
+  for (const sides of Object.values(state.bundleGoalies)) {
+    for (const e of Object.values(sides || {})) {
+      if (e && e.id && e.sv != null) goalieSvCache[e.id] = e.sv;
+    }
+  }
   return { games, pbps, rosterMap, recentIds, zonePbps, zoneShots: pre.zoneShots || {}, goalieSv: pre.goalieSv || {}, lines: pre.lines || {},
            seasonStart: pre.seasonStart || null, teamForm: pre.teamForm || {}, leagueLam: pre.leagueLam != null ? pre.leagueLam : null };
 }

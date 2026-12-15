@@ -38,12 +38,17 @@ function goalieStarter(pbp, teamAbbrev) {
   return null;
 }
 function panelGoalie(g, teamAbbrev) {
-  // tonight's starter when the game has begun, else the most recent starter
+  // tonight's starter when the game has begun, else the bundle's goalie
+  // entry (builder projection, or a confirmed-goalie update pushed into
+  // bundle.goalies), else the most recent starter
   const pbp = g.pbp;
   if (pbp && (pbp.plays || []).length) {
     const s = goalieStarter(pbp, teamAbbrev);
     if (s) return { ...s, tag: 'Confirmed' };
   }
+  const bg = ((state.bundleGoalies || {})[String(g.id)] || {})[
+    teamAbbrev === g.away ? 'away' : teamAbbrev === g.home ? 'home' : ''];
+  if (bg && bg.id) return { id: bg.id, name: bg.name, tag: bg.tag || 'Projected' };
   const ids = (state.recentIds || {})[teamAbbrev] || [];
   for (const id of ids) {
     const s = goalieStarter((state.zonePbps || {})[id], teamAbbrev);
