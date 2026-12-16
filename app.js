@@ -1559,8 +1559,7 @@ async function renderSlate() {
   // model odds: ML, puck line (-1.5), total — from Poisson team totals
   const oddsHtml = (g) => {
     try {
-      const lamA = simUnits(state.skaters, g.id, g.away).total;
-      const lamB = simUnits(state.skaters, g.id, g.home).total;
+      const { a: lamA, b: lamB } = displayLams(g);
       if (!lamA || !lamB) return '';
       const wp = matchupWinProb(lamA, lamB);
       const mlA = fairOdds(wp.a), mlB = fairOdds(wp.b);
@@ -1618,8 +1617,8 @@ async function renderSlate() {
     }));
 }
 /* ---------------- matchup card (tale of the tape) ----------------
-   Win probability is computed on tap from the sims' own team λ values
-   (sum of simLambda(sk.p) per team) via an exact Poisson race — no full
+   Win probability is computed on tap from the display team rates
+   (displayLams: dressed-18, recalibrated, shrunk) via an exact Poisson race — no full
    sims run, nothing precomputed upfront. Regulation ties are split
    evenly between the teams for the two-way display. */
 const FACT = [1];
@@ -1628,6 +1627,43 @@ function poissonPmf(k, lam) {
   if (!(lam > 0)) return k === 0 ? 1 : 0;
   if (k < 0 || k > 20) return 0;
   return Math.exp(-lam) * Math.pow(lam, k) / FACT[k];
+}
+/* Display team rates (totals fix A, shipped 2026-12-16, Alex approved):
+   dressed-18 only (top 12F + 6D by lambda per team), then the game total
+   is recalibrated and shrunk toward the league mean:
+     total = MU + SHRINK * (SCALE * dressed18Total - MU)
+   Final-fit params on all 428 season games (Oct 16-Dec 15;
+   ~/workspace/logo-work/totals-season-2026-12-16.md and
+   ~/workspace/proactivity/totals-mlpl-2026-12-16/report.md):
+   SCALE 1.03, SHRINK 0.05, MU 6.29. Held-out 278: totals Brier 6.5
+   .2479 vs current .2643; win Brier .2371, puck-line .1997, both best
+   under this scaling. The shrunk total is split by each team's
+   dressed-18 share, so ONE scaled lambda pair feeds ML, puck line,
+   Total, projected score and win % together (never total-only).
+   Tonight VAN@ANA: 10.6 -> 6.5, ANA ML -193, ANA -1.5 +136.
+   Player anytime probabilities/fairs are UNCHANGED. */
+const DISPLAY_TOTAL_SCALE = 1.03;
+const DISPLAY_TOTAL_SHRINK = 0.05;
+const DISPLAY_TOTAL_MU = 6.29;
+function dressed18Lam(skaters, gameId, team) {
+  const fwd = [], dmen = [];
+  for (const sk of skaters || []) {
+    if (String(sk.gameId) !== String(gameId) || sk.team !== team) continue;
+    const lam = simLambda(sk.p);
+    if (!(lam > 0)) continue;
+    (sk.pos === 'D' ? dmen : fwd).push(lam);
+  }
+  const top = (arr, n) => arr.sort((a, b) => b - a).slice(0, n).reduce((s, x) => s + x, 0);
+  return top(fwd, 12) + top(dmen, 6);
+}
+function displayLams(g) {
+  const rawA = dressed18Lam(state.skaters, g.id, g.away);
+  const rawB = dressed18Lam(state.skaters, g.id, g.home);
+  const rawTotal = rawA + rawB;
+  if (!(rawTotal > 0)) return { a: 0, b: 0 };
+  const total = DISPLAY_TOTAL_MU
+    + DISPLAY_TOTAL_SHRINK * (DISPLAY_TOTAL_SCALE * rawTotal - DISPLAY_TOTAL_MU);
+  return { a: total * (rawA / rawTotal), b: total * (rawB / rawTotal) };
 }
 function matchupWinProb(lamA, lamB) {
   const KMAX = 15;
@@ -2367,8 +2403,7 @@ async function openMatchup(gameId) {
   const g = state.games.find((gg) => String(gg.id) === String(gameId));
   if (!g) return;
   sheetOpenGameId = g.id;
-  const lamA = simUnits(state.skaters, g.id, g.away).total;
-  const lamB = simUnits(state.skaters, g.id, g.home).total;
+  const { a: lamA, b: lamB } = displayLams(g);
   const wp = matchupWinProb(lamA, lamB);
   // show win prob + projection immediately; fill in standings when they arrive
   renderMatchupBody(g, lamA, lamB, wp, null);
@@ -2390,8 +2425,7 @@ async function refreshOpenSheet() {
     if (!sheetOpenGameId || $('matchupModal').classList.contains('hidden')) return;
     const g = state.games.find((gg) => String(gg.id) === String(sheetOpenGameId));
     if (!g) return;
-    const lamA = simUnits(state.skaters, g.id, g.away).total;
-    const lamB = simUnits(state.skaters, g.id, g.home).total;
+    const { a: lamA, b: lamB } = displayLams(g);
     const wp = matchupWinProb(lamA, lamB);
     let st = sheetStandings;
     try { st = await getStandings(); sheetStandings = st; } catch (e) { /* keep last standings */ }
