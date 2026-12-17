@@ -4495,6 +4495,100 @@ async function ensureBestBook(r) {
   const html = bbSidecar ? pcBbHtml(r) : '';
   if (html) slot.outerHTML = html; else slot.remove();
 }
+/* ---------------- milestones best-book + Zone+PP tag ----------------
+   Milestones fold (expanded 2026-12-16, Alex approved the mock):
+   Points 1+/2+/3+, Assists 1+/2+, Goals 1+/2+ rungs, each with
+   model % · fair · best book where the Market Odds sidecar lists
+   that exact line (points/assists line t-0.5, anytime goal for 1+ G;
+   higher goal rungs have no market row and show —). Edge chip when
+   model p beats best implied by >= 1pp. Betway is not Alex's book:
+   the next-best price is shown as best; Betway only appears, labeled
+   "not your book", when it is the sole price. Zone+PP tag (sidecar
+   data/nhl-zonepp.json, built daily fail-soft) adds a pill and a
+   variant line under Points/Assists — headline p x 1.063 / 1.065,
+   the backtest tag-vs-pool relative uplift, shown, never baked in.
+   Stale sidecars (date != slate date) are ignored; missing sidecars
+   leave the plain ladder. Display only. */
+let msMo = null, msTag = null, msPromise = null;
+function loadMilestoneSidecars() {
+  if (!msPromise) {
+    const grab = (path) => dataFetch(path, { headers: { 'Accept': 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    msPromise = Promise.all([grab('data/market-odds.json'), grab('data/nhl-zonepp.json')])
+      .then(([mo, tag]) => {
+        msMo = (mo && mo.date === state.date && mo.sports && mo.sports.nhl) ? mo : null;
+        msTag = (tag && tag.date === state.date && tag.players) ? tag : null;
+        return true;
+      });
+  }
+  return msPromise;
+}
+const msNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
+function msBest(r, market, line) {
+  if (!msMo) return null;
+  const mkt = msMo.sports.nhl.markets && msMo.sports.nhl.markets[market];
+  if (!mkt || !Array.isArray(mkt.rows)) return null;
+  const row = mkt.rows.find((x) => msNorm(x.name) === msNorm(r.name)
+    && (x.gameId == null || String(x.gameId) === String(r.gameId))
+    && (line == null || x.line === line));
+  if (!row || !row.prices) return null;
+  const names = {};
+  for (const b of msMo.books || []) names[b.code] = b.name;
+  const priced = Object.entries(row.prices).map(([code, odds]) => {
+    const o = parseInt(odds, 10);
+    if (!Number.isFinite(o) || o === 0) return null;
+    return { code, book: names[code] || code, odds: (o > 0 ? '+' : '') + o, implied: o > 0 ? 100 / (100 + o) : (-o) / (100 - o) };
+  }).filter(Boolean).sort((a, b) => a.implied - b.implied);
+  if (!priced.length) return null;
+  const usable = priced.find((p) => p.code !== 'bwy');
+  if (usable) return usable;
+  return { ...priced[0], notHis: true };
+}
+function msRungHtml(t, unit, p, best) {
+  let bestHtml = '<span class="ms-best">—</span>';
+  if (best) {
+    const edge = (p - best.implied) * 100;
+    bestHtml = `<span class="ms-best">${esc(best.book)} ${esc(best.odds)}`
+      + (best.notHis ? ' <span class="ms-nothis">not your book</span>' : '')
+      + (edge >= 1 ? `<span class="ms-edge">+${edge.toFixed(1)}pp</span>` : '')
+      + '</span>';
+  }
+  return `<div class="ms-rung"><b>${t}+ ${unit}</b><span class="ms-p">${Math.round(p * 100)}%</span><span class="ms-fair">${fairOddsSafe(p)} fair</span>${bestHtml}</div>`;
+}
+function msBodyHtml(r, tpP) {
+  const lamOf = (kind) => (r.markets && r.markets[kind] && r.markets[kind][0]) ? r.markets[kind][0].lam : null;
+  const tagged = !!(msTag && msTag.players[String(r.pid)]);
+  const group = (label, kind, unit, thresholds, uplift) => {
+    const lam = lamOf(kind);
+    if (!(lam > 0)) return '';
+    const rungs = thresholds
+      .map((t) => ({ t, p: pOverLine(lam, t - 1) }))
+      .filter((x) => x.p >= 0.005)
+      .map((x) => msRungHtml(x.t, unit, x.p, msBest(r, kind, x.t - 0.5)));
+    if (!rungs.length) return '';
+    let adj = '';
+    if (tagged && uplift) {
+      const p1 = Math.min(pOverLine(lam, 0) * uplift, 0.99);
+      adj = `<div class="ms-adj">Zone+PP tag variant: 1+ at ${Math.round(p1 * 100)}% (${fairOddsSafe(p1)} fair) — shown, not baked in</div>`;
+    }
+    return `<div class="ms-ladder-label">${label} <span class="ms-lam">λ ${lam.toFixed(2)}/g</span></div>${rungs.join('')}${adj}`;
+  };
+  const goalRungs = [
+    ...(r.p >= 0.005 ? [msRungHtml(1, 'G', r.p, msBest(r, 'anytime_goal', null))] : []),
+    ...(tpP >= 0.005 ? [msRungHtml(2, 'G', tpP, null)] : []),
+  ];
+  return (tagged ? '<span class="ms-tag">ZONE+PP TAG</span>' : '')
+    + group('Points', 'points', 'PTS', [1, 2, 3], 1.063)
+    + group('Assists', 'assists', 'A', [1, 2], 1.065)
+    + (goalRungs.length ? `<div class="ms-ladder-label">Goals</div>${goalRungs.join('')}` : '');
+}
+async function ensureMilestones(r, tpP) {
+  await loadMilestoneSidecars();
+  const body = $('modalBody');
+  if (!body) return;
+  const slot = body.querySelector(`[data-ms-slot="${esc(String(r.pid))}"]`);
+  if (slot) slot.innerHTML = msBodyHtml(r, tpP);
+}
 /* Model vs Market view: tonight's slate ranked by the gap between
    our anytime-goal probability and the best book's implied
    probability. Biggest positive gaps first (top 15), then a short
@@ -4966,33 +5060,12 @@ function openPlayer(pid, gameId) {
     + `<div class="pc-lines">${lineRow('Anytime goal', r.p, r.fair)}${lineRow('Brace · 2+ goals', tpP, fairOddsSafe(tpP))}${lineRow('First goal', fgP, fairOddsSafe(fgP))}</div>`
     + pcStreaksSlotHtml(r)
     + `<div class="sec-title" style="margin-top:.7rem">Poisson over/under</div>${marketsHtml}`;
-  // Milestones ladder (NBA chip pattern; display-only). Rungs come from
-  // the SAME lambdas as Tonight's lines: goals from r.lam (1+ is the
-  // anytime price itself, 2+ the brace math above), shots / assists /
-  // points from the computeMarkets lambdas through the same pOverLine
-  // Poisson survival. Rungs that would print as 0% are dropped; a group
-  // with no rungs hides, and pcAccSec hides the section if all are gone.
-  const msChip = (t, unit, p) => `<span class="ms-chip"><b>${t}+</b> ${unit} · <span class="p">${Math.round(p * 100)}%</span></span>`;
-  const msGroup = (label, chips) => chips.length ? `<div class="ms-ladder-label">${label}</div><div class="ms-ladder">${chips.join('')}</div>` : '';
-  const msFromLam = (lam, unit, thresholds) => {
-    if (!(lam > 0)) return [];
-    return thresholds
-      .map((t) => ({ t, p: pOverLine(lam, t - 1) }))
-      .filter((x) => x.p >= 0.005)
-      .map((x) => msChip(x.t, unit, x.p));
-  };
-  const msLam = (kind) => (r.markets && r.markets[kind] && r.markets[kind][0]) ? r.markets[kind][0].lam : null;
-  const goalChips = [
-    ...(r.p >= 0.005 ? [msChip(1, 'G', r.p)] : []),
-    ...(tpP >= 0.005 ? [msChip(2, 'G', tpP)] : []),
-    ...msFromLam(lamPos, 'G', [3]),
-  ];
-  const milesBody = [
-    msGroup('Goals', goalChips),
-    msGroup(MARKET_META.shots.label, msFromLam(msLam('shots'), 'SOG', [2, 3, 4, 5, 6])),
-    msGroup(MARKET_META.assists.label, msFromLam(msLam('assists'), 'A', [1, 2, 3])),
-    msGroup(MARKET_META.points.label, msFromLam(msLam('points'), 'PTS', [2, 3, 4])),
-  ].join('');
+  // Milestones ladder (expanded 2026-12-16 per approved mock):
+  // Points 1+/2+/3+, Assists 1+/2+, Goals 1+/2+ from the SAME
+  // lambdas as Tonight's lines, each rung % · fair · best book.
+  // Rendered plain first; ensureMilestones refills the slot once the
+  // market-odds + Zone+PP sidecars land (see msBodyHtml).
+  const milesBody = `<div data-ms-slot="${esc(String(r.pid))}">${msBodyHtml(r, tpP)}</div>`;
   const minN = minSidecarState === 'ok' ? minGamesFor(r).length : 0;
   const chemEnt = (chemSidecarState === 'ok' && chemSidecar && chemSidecar.players) ? chemSidecar.players[String(r.pid)] : null;
   const vsBody = `${vsGoalieEdgeHtml(r, g)}${vsGoalieHtml(r, g)}`;
@@ -5048,6 +5121,7 @@ function openPlayer(pid, gameId) {
   wireMinutes(r);
   ensureStreaks(r);
   ensureBestBook(r);
+  ensureMilestones(r, tpP);
   // Lazy sidecars (minutes/chem/finish): their sections start folded, so
   // the fetch fires on the section's first open rather than at card open.
   // If a card is re-opened with the sidecar already cached, the slot html

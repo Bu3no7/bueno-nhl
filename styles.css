@@ -1644,12 +1644,24 @@ body.sport-glass .ls-card.heat-edge-cold, .ls-card.heat-edge-cold { border: 1px 
 #modalBody details.pcacc > summary .chev { margin-left: auto; color: var(--teal); letter-spacing: 0; transition: transform .15s ease; }
 #modalBody details.pcacc[open] > summary .chev { transform: rotate(90deg); }
 #modalBody .pcacc-body { padding: .3rem 0 .4rem; }
-/* milestones ladder (NBA chip pattern, NHL teal accent) — player card only */
-#modalBody .ms-ladder { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .55rem; }
-#modalBody .ms-chip { background: linear-gradient(155deg, rgba(130,170,255,.16), rgba(6,12,26,.5)); border: 1px solid rgba(165,195,255,.28); border-radius: 999px; padding: .26rem .6rem; font-size: .76rem; font-weight: 600; color: var(--muted); }
-#modalBody .ms-chip b { color: var(--text); }
-#modalBody .ms-chip .p { color: var(--teal); font-weight: 800; }
-#modalBody .ms-ladder-label { font-size: .77rem; font-weight: 700; color: var(--muted); margin-top: .35rem; }
+/* milestones ladder (expanded 2026-12-16: rung rows % · fair · best
+   book, Zone+PP tag pill/variant) — player card only */
+#modalBody .ms-ladder-label { font-size: .77rem; font-weight: 700; color: var(--text); margin: .85rem 0 .35rem; }
+#modalBody .ms-ladder-label .ms-lam { color: var(--muted); font-weight: 600; }
+#modalBody .ms-tag { display: inline-block; margin-top: .4rem; font-size: .62rem; font-weight: 800; letter-spacing: .07em; color: #0a1a38; background: #f5b942; border-radius: 999px; padding: .18rem .55rem; }
+#modalBody .ms-rung { display: grid; grid-template-columns: 54px 38px 68px 1fr; gap: 6px; align-items: center; background: linear-gradient(155deg, rgba(130,170,255,.16), rgba(6,12,26,.5)); border: 1px solid rgba(165,195,255,.28); border-radius: 999px; padding: .34rem .65rem; margin: .3rem 0; font-size: .76rem; white-space: nowrap; }
+#modalBody .ms-rung b { color: var(--text); }
+#modalBody .ms-p { color: var(--teal); font-weight: 800; }
+#modalBody .ms-fair { color: var(--muted); }
+#modalBody .ms-best { color: #f5b942; font-weight: 700; text-align: right; font-size: .72rem; }
+#modalBody .ms-edge { color: #34d399; font-weight: 800; margin-left: 5px; }
+#modalBody .ms-nothis { color: var(--muted); font-weight: 600; }
+#modalBody .ms-adj { color: var(--muted); font-size: .7rem; margin: .3rem .4rem 0; line-height: 1.4; }
+@media (max-width: 350px) {
+  #modalBody .ms-rung { grid-template-columns: 48px 34px 62px 1fr; font-size: .68rem; padding: .32rem .45rem; gap: 4px; }
+  #modalBody .ms-best { font-size: .64rem; }
+  #modalBody .ms-edge { margin-left: 3px; }
+}
 #modalBody .pcacc-hint { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: .74rem; color: var(--muted); }
 /* header composition (NBA pattern) */
 .pc-head-main { min-width: 0; }
