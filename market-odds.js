@@ -37,7 +37,10 @@
 
   function marketList(sport) {
     var m = DATA.sports[sport].markets;
-    var list = Object.keys(m).map(function (k) { return { key: k, label: m[k].label }; });
+    // hidden markets (e.g. NHL 2+ goals) feed the player-card
+    // Milestones fold only — never a board tab.
+    var list = Object.keys(m).filter(function (k) { return !m[k].hidden; })
+      .map(function (k) { return { key: k, label: m[k].label }; });
     list.push({ key: '__moneyline__', label: DATA.sports[sport].moneyline.label });
     return list;
   }
@@ -77,7 +80,8 @@
     if (state.market === '__moneyline__') {
       rows = sp.moneyline.rows; isML = true; modelKey = 'modelWinPct';
     } else {
-      rows = sp.markets[state.market].rows;
+      // alt-line rows feed Milestones only; board shows main lines.
+      rows = sp.markets[state.market].rows.filter(function (r) { return !r.alt; });
     }
     if (state.game !== 'all') rows = rows.filter(function (r) { return String(r.gameId) === state.game; });
     return { rows: rows, isML: isML, modelKey: modelKey };
@@ -138,7 +142,8 @@
 
     var total = (state.market === '__moneyline__')
       ? DATA.sports[state.sport].moneyline.rows.length
-      : DATA.sports[state.sport].markets[state.market].rows.length;
+      : DATA.sports[state.sport].markets[state.market].rows
+          .filter(function (r) { return !r.alt; }).length;
     var mLabel = state.market === '__moneyline__'
       ? DATA.sports[state.sport].moneyline.label
       : DATA.sports[state.sport].markets[state.market].label;

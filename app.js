@@ -4499,8 +4499,9 @@ async function ensureBestBook(r) {
    Milestones fold (expanded 2026-12-16, Alex approved the mock):
    Points 1+/2+/3+, Assists 1+/2+, Goals 1+/2+ rungs, each with
    model % · fair · best book where the Market Odds sidecar lists
-   that exact line (points/assists line t-0.5, anytime goal for 1+ G;
-   higher goal rungs have no market row and show —). Edge chip when
+   that exact line (points/assists line t-0.5 incl. alt lines,
+   anytime goal for 1+ G, hidden two_plus_goals market for 2+ G).
+   Edge chip when
    model p beats best implied by >= 1pp. Betway is not Alex's book:
    the next-best price is shown as best; Betway only appears, labeled
    "not your book", when it is the sole price. Zone+PP tag (sidecar
@@ -4575,7 +4576,7 @@ function msBodyHtml(r, tpP) {
   };
   const goalRungs = [
     ...(r.p >= 0.005 ? [msRungHtml(1, 'G', r.p, msBest(r, 'anytime_goal', null))] : []),
-    ...(tpP >= 0.005 ? [msRungHtml(2, 'G', tpP, null)] : []),
+    ...(tpP >= 0.005 ? [msRungHtml(2, 'G', tpP, msBest(r, 'two_plus_goals', 1.5))] : []),
   ];
   return (tagged ? '<span class="ms-tag">ZONE+PP TAG</span>' : '')
     + group('Points', 'points', 'PTS', [1, 2, 3], 1.063)
