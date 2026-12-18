@@ -212,8 +212,10 @@ function isHighDanger(x, y) {
    in localStorage (date-stamped, per player) so return visits skip ~220
    network fetches. Data cache only — no identifiers, no cross-site use,
    consistent with the site's no-tracking stance. */
-const LS_PLAYER_PREFIX = 'bueno-pl-v1-';
-const LS_SWEEP_KEY = 'bueno-pl-v1-sweep';
+// v2: v1 slim cache stripped goalie record/GAA/shots, so goalie cards
+// rendered 0-0-0 / 0.00 / blank from cache. Bump invalidates those entries.
+const LS_PLAYER_PREFIX = 'bueno-pl-v2-';
+const LS_SWEEP_KEY = 'bueno-pl-v2-sweep';
 // Remembered Markets pick: localStorage only, same local-only pattern as
 // the parlay — nothing leaves the browser.
 const LS_MARKET_KEY = 'bueno-nhl-market-v1';
@@ -221,9 +223,25 @@ function lsToday() {
   const n = new Date();
   return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
 }
+/* Goalie season line: featuredStats subSeason carries record/GAA/save%
+   but NOT shotsAgainst — that lives on the current-season NHL row of
+   seasonTotals (goalies with AHL time have extra rows; NHL row only).
+   Merge both so the goalie card shows real numbers fresh AND from cache. */
+function goalieSeasonStats(d) {
+  const sub = (d && d.featuredStats && d.featuredStats.regularSeason
+    && d.featuredStats.regularSeason.subSeason) || null;
+  if (!sub) return null;
+  if (sub.shotsAgainst != null) return sub; // already merged (slim cache)
+  const nhlRows = ((d && d.seasonTotals) || [])
+    .filter((t) => t.gameTypeId === 2 && t.leagueAbbrev === 'NHL' && t.shotsAgainst != null)
+    .sort((a, b) => (b.season || 0) - (a.season || 0));
+  return { ...sub, shotsAgainst: nhlRows.length ? nhlRows[0].shotsAgainst : null };
+}
 function slimLanding(d) {
-  // keep exactly what skaterSeason() and the goalie save-pct lookup consume
+  // keep exactly what skaterSeason(), the goalie save-pct lookup, and the
+  // goalie card (record / GAA / shots against) consume
   const sub = (d.featuredStats && d.featuredStats.regularSeason && d.featuredStats.regularSeason.subSeason) || {};
+  const gseason = goalieSeasonStats(d) || {};
   return {
     sub: {
       gamesPlayed: sub.gamesPlayed || 0,
@@ -234,6 +252,12 @@ function slimLanding(d) {
       powerPlayGoals: sub.powerPlayGoals || 0,
       powerPlayPoints: sub.powerPlayPoints || 0,
       savePctg: sub.savePctg || 0,
+      wins: sub.wins != null ? sub.wins : null,
+      losses: sub.losses != null ? sub.losses : null,
+      otLosses: sub.otLosses != null ? sub.otLosses : null,
+      goalsAgainstAvg: sub.goalsAgainstAvg != null ? sub.goalsAgainstAvg : null,
+      shutouts: sub.shutouts != null ? sub.shutouts : null,
+      shotsAgainst: gseason.shotsAgainst != null ? gseason.shotsAgainst : null,
     },
     totals: (d.seasonTotals || [])
       .filter((t) => t.gameTypeId === 2 && t.avgToi)
@@ -5329,15 +5353,14 @@ async function openGoalie(goalieId, teamAbbrev, gameId) {
   // season stats from the landing (same fetch the projection code uses)
   let season = null;
   try {
-    const gl = await getPlayer(goalieId);
-    const sub = gl && gl.featuredStats && gl.featuredStats.regularSeason && gl.featuredStats.regularSeason.subSeason;
-    if (sub) season = sub;
+    season = goalieSeasonStats(await getPlayer(goalieId));
   } catch (e) { /* keep null */ }
+  // Missing fields render as –, never as fake 0-0-0 / 0.00 numbers.
   const statRow = season ? `<div class="totals-grid" style="margin:.6rem 0">
-      <div><div class="t-label">Record</div><div class="t-val">${season.wins || 0}-${season.losses || 0}-${season.otLosses || 0}</div></div>
-      <div><div class="t-label">Save %</div><div class="t-val">${((season.savePctg || 0) * 100).toFixed(1)}%</div></div>
-      <div><div class="t-label">GAA</div><div class="t-val">${(season.goalsAgainstAvg || 0).toFixed(2)}</div></div>
-      <div><div class="t-label">Shots against</div><div class="t-val">${season.shotsAgainst || '–'}</div></div>
+      <div><div class="t-label">Record</div><div class="t-val">${season.wins != null ? `${season.wins}-${season.losses || 0}-${season.otLosses || 0}` : '–'}</div></div>
+      <div><div class="t-label">Save %</div><div class="t-val">${season.savePctg ? (season.savePctg * 100).toFixed(1) + '%' : '–'}</div></div>
+      <div><div class="t-label">GAA</div><div class="t-val">${season.goalsAgainstAvg ? season.goalsAgainstAvg.toFixed(2) : '–'}</div></div>
+      <div><div class="t-label">Shots against</div><div class="t-val">${season.shotsAgainst != null ? season.shotsAgainst : '–'}</div></div>
     </div>` : `<p class="muted small">Season stats unavailable.</p>`;
   // rink map of goals allowed
   const goals = goalsAgainstGoalie(pg.id);
