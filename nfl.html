@@ -1377,10 +1377,12 @@ var PARLAY = {}, ZONES = null, PLAYOFF = null, WPSERIES = {}, TP_MKT = "any", TY
 (function(){
   var css = ""
   + "#view-board .pills{display:none}"
-  + ".pb-bar{display:flex;align-items:center;gap:8px;margin:0 0 10px}"
+  + ".pb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}"
   + '.pb-bar select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;background:#0b1322 url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'6\'%3E%3Cpath d=\'M1 1l4 4 4-4\' stroke=\'%23e8b64c\' stroke-width=\'2\' fill=\'none\'/%3E%3C/svg%3E") no-repeat right .8rem center;border:1px solid rgba(165,195,255,.28);border-radius:11px;color:#eef3f9;font-size:.92rem;font-weight:700;padding:.62rem .8rem;font-family:inherit;cursor:pointer}'
   + ".pb-bar select:focus{outline:2px solid #e8b64c;outline-offset:1px}"
-  + ".pb-bar select#pbPos{flex:0 0 8.4rem;font-size:.84rem}"
+  + ".pb-bar select#pbSelect{flex:1 1 8.5rem}"
+  + ".pb-bar select#pbPos{flex:1 1 7.5rem;font-size:.84rem}"
+  + ".pb-bar select#pbGame{flex:1 1 9rem;font-size:.84rem}"
   + ".pb-bar select#pbPos:disabled{opacity:.45;cursor:default}"
   + ".pb-norows td{text-align:center;color:#8b96ab;padding:18px 10px;font-size:.85rem}"
   + ".pb-ticket{font-size:.6rem;font-weight:900;letter-spacing:.1em;color:#8b96ab;white-space:nowrap}"
@@ -1764,6 +1766,7 @@ function setPbTab(tab){
    the six boards and the parlay builder. */
 var PB_MODE = "td";
 var PB_POS = "";
+var PB_GAME = "";
 /* Position filter (Nov 12): the second select in the Playbook bar.
    PB_POS sticks across board switches; the kick board parks the
    select on All (disabled — kickers have no position split) and the
@@ -1775,14 +1778,38 @@ function syncPosSelect(mode){
   if(mode === "kick"){ ps.disabled = true; ps.value = ""; }
   else { ps.disabled = false; ps.value = PB_POS; }
 }
+/* Game filter (Dec 19, Alex): third select in the Playbook bar.
+   PB_GAME (bundle game key) sticks across board + position switches
+   exactly like PB_POS; options fill from the bundle once it loads. */
+function fillGameSelect(){
+  var gs = $("pbGame"); if(!gs || !B || !B.games) return;
+  if(gs.options.length === B.games.length + 1 && gs.options[1] && gs.options[1].value === B.games[0].key){ gs.value = PB_GAME; return; }
+  gs.innerHTML = '<option value="">All games</option>' + B.games.map(function(g){
+    return '<option value="' + g.key + '">' + g.away + " @ " + g.home + "</option>";
+  }).join("");
+  if(PB_GAME && !B.games.filter(function(g){ return g.key === PB_GAME; }).length) PB_GAME = "";
+  gs.value = PB_GAME;
+}
+function syncGameSelect(mode){
+  var gs = $("pbGame"); if(!gs) return;
+  if(mode === "parlay"){ gs.style.display = "none"; return; }
+  gs.style.display = "";
+  fillGameSelect();
+}
 function applyPosFilter(key){
-  if(!PB_POS) return;
+  /* Combined position + game filter for every Playbook board.
+     Kickers (data-k rows) skip the position check - the kick board
+     parks that select - but still obey the game filter. */
+  if(!PB_POS && !PB_GAME) return;
   var wrap = key === "standouts" ? $("tpStandouts") : $("boardWrap"); if(!wrap) return;
-  var rows = wrap.querySelectorAll("tr[data-p]"); if(!rows.length) return;
+  var rows = wrap.querySelectorAll("tr[data-p], tr[data-k]"); if(!rows.length) return;
   var visible = 0;
   rows.forEach(function(tr){
-    var d = PLAYERS[tr.getAttribute("data-p")];
-    var show = !!(d && d.raw && d.raw.pos === PB_POS);
+    var pk = tr.getAttribute("data-p"), kk = tr.getAttribute("data-k");
+    var d = pk ? PLAYERS[pk] : KICKERS[kk];
+    var show = !!(d && d.raw
+      && (!PB_POS || !pk || d.raw.pos === PB_POS)
+      && (!PB_GAME || d.raw.game === PB_GAME));
     tr.style.display = show ? "" : "none";
     if(show) visible++;
   });
@@ -1791,7 +1818,8 @@ function applyPosFilter(key){
     if(table){
       var tr = document.createElement("tr");
       tr.className = "pb-norows";
-      tr.innerHTML = '<td colspan="' + ((b ? b.cols.length : 1) + 1) + '">No ' + PB_POS + 's priced on this board</td>';
+      var what = PB_POS && key !== "kick" ? PB_POS + "s" : "players";
+      tr.innerHTML = '<td colspan="' + ((b ? b.cols.length : 1) + 1) + '">No ' + what + (PB_GAME ? " in this game" : "") + ' priced on this board</td>';
       table.appendChild(tr);
     }
   }
@@ -1801,6 +1829,7 @@ function setPlaybookMode(mode){
   if(["td","rush","rec","recc","pass","scr","kick"].indexOf(mode) >= 0) PB_LAST_STAT = mode;
   var sel = $("pbSelect"); if(sel) sel.value = mode;
   syncPosSelect(mode);
+  syncGameSelect(mode);
   var bw = $("boardWrap"), bn = $("boardNote"), pp = $("parlayPanel"), tp = $("pbTopPicks");
   if(tp) tp.style.display = mode === "toppicks" ? "" : "none";
   if(bw) bw.style.display = (mode === "parlay" || mode === "toppicks") ? "none" : "";
@@ -2674,9 +2703,10 @@ function gcRenderClockTab(){
     var bar = document.createElement("div");
     bar.className = "pb-bar";
     bar.id = "pbBar";
-    bar.innerHTML = '<select id="pbSelect" aria-label="Choose a Playbook section"><option value="td">Touchdowns</option><option value="rush">Rushing</option><option value="rec">Receiving</option><option value="recc">Receptions</option><option value="pass">Passing</option><option value="scr">Rush + Rec</option><option value="kick">Kickers</option></select><select id="pbPos" aria-label="Filter by position"><option value="">All positions</option><option value="QB">QB</option><option value="RB">RB</option><option value="WR">WR</option><option value="TE">TE</option></select><span class="pb-ticket">TICKET <span id="plCount"></span></span>';
+    bar.innerHTML = '<select id="pbSelect" aria-label="Choose a Playbook section"><option value="td">Touchdowns</option><option value="rush">Rushing</option><option value="rec">Receiving</option><option value="recc">Receptions</option><option value="pass">Passing</option><option value="scr">Rush + Rec</option><option value="kick">Kickers</option></select><select id="pbPos" aria-label="Filter by position"><option value="">All positions</option><option value="QB">QB</option><option value="RB">RB</option><option value="WR">WR</option><option value="TE">TE</option></select><select id="pbGame" aria-label="Filter by game"><option value="">All games</option></select><span class="pb-ticket">TICKET <span id="plCount"></span></span>';
     bar.querySelector("select").addEventListener("change", function(){ setPlaybookMode(this.value); });
     bar.querySelector("#pbPos").addEventListener("change", function(){ PB_POS = this.value; if(PB_MODE !== "parlay" && PB_MODE !== "kick") setPlaybookMode(PB_MODE); });
+    bar.querySelector("#pbGame").addEventListener("change", function(){ PB_GAME = this.value; if(PB_MODE !== "parlay") setPlaybookMode(PB_MODE); });
     boardSec.insertBefore(bar, pillsEl || null);
     var pp = document.createElement("div");
     pp.id = "parlayPanel"; pp.style.display = "none";
