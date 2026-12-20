@@ -515,7 +515,7 @@
     "first": 0.0463
    },
    "status": "Questionable",
-   "injury": "Achilles",
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -1380,106 +1380,6 @@
    }
   },
   {
-   "key": "p16731",
-   "espnId": "16731",
-   "name": "Brandin Cooks",
-   "team": "SF",
-   "pos": "WR",
-   "game": "SF@LAC",
-   "td": {
-    "any": 0.1248,
-    "two": 0.0096,
-    "first": 0.0185
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 19.6,
-    "q": [
-     0.0,
-     6.1,
-     19.6,
-     30.6,
-     46.2
-    ],
-    "p50": 0.095,
-    "p75": 0.037,
-    "p100": 0.028
-   },
-   "scr": {
-    "med": 15.1,
-    "q": [
-     0.0,
-     5.5,
-     15.1,
-     26.5,
-     37.8
-    ],
-    "p75": 0.0389,
-    "p100": 0.0207,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "55%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.8",
-     "Touches per game"
-    ],
-    [
-     "5%",
-     "Share of team TDs"
-    ],
-    [
-     "0.74x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.432,
-    "games": [
-     {
-      "wk": 4,
-      "opp": "DEN",
-      "snap": 0.12,
-      "role": 0.034
-     },
-     {
-      "wk": 5,
-      "opp": "SEA",
-      "snap": 0.4,
-      "role": 0.074
-     },
-     {
-      "wk": 6,
-      "opp": "WSH",
-      "snap": 0.52,
-      "role": 0.069
-     },
-     {
-      "wk": 7,
-      "opp": "ATL",
-      "snap": 0.68,
-      "role": 0.077
-     },
-     {
-      "wk": 9,
-      "opp": "LV",
-      "snap": 0.44,
-      "role": 0.087
-     }
-    ]
-   }
-  },
-  {
    "key": "p4685397",
    "espnId": "4685397",
    "name": "Jordan James",
@@ -1658,114 +1558,6 @@
    }
   },
   {
-   "key": "p4575665",
-   "espnId": "4575665",
-   "name": "Jacob Cowing",
-   "team": "SF",
-   "pos": "WR",
-   "game": "SF@LAC",
-   "td": {
-    "any": 0.101,
-    "two": 0.0078,
-    "first": 0.015
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 8.7,
-    "q": [
-     0.0,
-     0.0,
-     8.7,
-     22.3,
-     60.8
-    ],
-    "p50": 0.1291,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 13.1,
-    "q": [
-     0.0,
-     3.2,
-     13.1,
-     34.3,
-     67.4
-    ],
-    "p75": 0.0783,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "36%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.2",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.4",
-     "Touches per game"
-    ],
-    [
-     "1.38x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.579,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.4615,
-     "3": 0.215,
-     "4": 0.0828,
-     "5": 0.0273,
-     "6": 0.0079
-    }
-   },
-   "usage": {
-    "avg": 0.245,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "LV",
-      "snap": 0.25,
-      "role": 0.043
-     },
-     {
-      "wk": 10,
-      "opp": "DAL",
-      "snap": 0.18,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "MIN",
-      "snap": 0.11,
-      "role": null
-     },
-     {
-      "wk": 12,
-      "opp": "SEA",
-      "snap": 0.14,
-      "role": null
-     },
-     {
-      "wk": 13,
-      "opp": "NYG",
-      "snap": 0.03,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
    "key": "p3047876",
    "espnId": "3047876",
    "name": "KhaDarel Hodge",
@@ -1848,8 +1640,8 @@
     "first": 0.0074,
     "passTd": 0.4841
    },
-   "status": "Questionable",
-   "injury": "ankle",
+   "status": null,
+   "injury": null,
    "pass": {
     "med": 146.4,
     "q": [
@@ -2487,8 +2279,8 @@
     "two": 0.0388,
     "first": 0.0356
    },
-   "status": "Questionable",
-   "injury": "shoulder",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -2583,118 +2375,6 @@
       "opp": "LV",
       "snap": 0.5,
       "role": 0.12
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4686612",
-   "espnId": "4686612",
-   "name": "Tre' Harris",
-   "team": "LAC",
-   "pos": "WR",
-   "game": "SF@LAC",
-   "td": {
-    "any": 0.2139,
-    "two": 0.0165,
-    "first": 0.0317
-   },
-   "status": "Questionable",
-   "injury": "back",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 24.8,
-    "q": [
-     2.9,
-     10.2,
-     24.8,
-     45.2,
-     64.7
-    ],
-    "p50": 0.2181,
-    "p75": 0.0652,
-    "p100": 0.0059
-   },
-   "scr": {
-    "med": 21.1,
-    "q": [
-     2.9,
-     9.7,
-     21.1,
-     44.2,
-     60.9
-    ],
-    "p75": 0.0332,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "64%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.4",
-     "Red-zone touches per game"
-    ],
-    [
-     "2.6",
-     "Touches per game"
-    ],
-    [
-     "2%",
-     "Share of team TDs"
-    ],
-    [
-     "1.26x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 2.61,
-    "med": 2,
-    "line": 1.5,
-    "p": {
-     "2": 0.7165,
-     "3": 0.4753,
-     "4": 0.2708,
-     "5": 0.1352,
-     "6": 0.0602
-    }
-   },
-   "usage": {
-    "avg": 0.707,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "HOU",
-      "snap": 0.83,
-      "role": 0.233
-     },
-     {
-      "wk": 10,
-      "opp": "BAL",
-      "snap": 0.98,
-      "role": 0.312
-     },
-     {
-      "wk": 11,
-      "opp": "NYJ",
-      "snap": 0.68,
-      "role": 0.095
-     },
-     {
-      "wk": 12,
-      "opp": "NE",
-      "snap": 0.66,
-      "role": 0.267
-     },
-     {
-      "wk": 13,
-      "opp": "TB",
-      "snap": 0.59,
-      "role": 0.111
      }
     ]
    }
@@ -3470,8 +3150,8 @@
     "two": 0.1495,
     "first": 0.0859
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "knee",
    "pass": null,
    "rush": {
     "med": 64.4,
@@ -3906,8 +3586,8 @@
     "two": 0.0359,
     "first": 0.0355
    },
-   "status": "Questionable",
-   "injury": "ankle",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -4793,7 +4473,7 @@
     "two": 0.0871,
     "first": 0.05
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": {
@@ -4893,8 +4573,8 @@
     "two": 0.0453,
     "first": 0.0431
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "oblique",
    "pass": null,
    "rush": {
     "med": 9.9,
@@ -5306,118 +4986,6 @@
    }
   },
   {
-   "key": "p3121023",
-   "espnId": "3121023",
-   "name": "Dallas Goedert",
-   "team": "PHI",
-   "pos": "TE",
-   "game": "SEA@PHI",
-   "td": {
-    "any": 0.2396,
-    "two": 0.0387,
-    "first": 0.038
-   },
-   "status": "Questionable",
-   "injury": "shoulder",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 15.9,
-    "q": [
-     3.7,
-     8.9,
-     15.9,
-     23.4,
-     36.0
-    ],
-    "p50": 0.0431,
-    "p75": 0.0053,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 14.8,
-    "q": [
-     3.6,
-     7.2,
-     14.8,
-     22.5,
-     35.1
-    ],
-    "p75": 0.0107,
-    "p100": 0.0053,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "63%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.7",
-     "Red-zone touches per game"
-    ],
-    [
-     "3.9",
-     "Touches per game"
-    ],
-    [
-     "18%",
-     "Share of team TDs"
-    ],
-    [
-     "0.59x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.952,
-    "med": 2,
-    "line": 1.5,
-    "p": {
-     "2": 0.5767,
-     "3": 0.3106,
-     "4": 0.1373,
-     "5": 0.0513,
-     "6": 0.0166
-    }
-   },
-   "usage": {
-    "avg": 0.676,
-    "games": [
-     {
-      "wk": 7,
-      "opp": "DAL",
-      "snap": 0.73,
-      "role": 0.212
-     },
-     {
-      "wk": 8,
-      "opp": "WSH",
-      "snap": 0.8,
-      "role": 0.125
-     },
-     {
-      "wk": 9,
-      "opp": "NYG",
-      "snap": 0.81,
-      "role": 0.182
-     },
-     {
-      "wk": 11,
-      "opp": "PIT",
-      "snap": 0.89,
-      "role": 0.048
-     },
-     {
-      "wk": 12,
-      "opp": "DAL",
-      "snap": 0.15,
-      "role": 0.067
-     }
-    ]
-   }
-  },
-  {
    "key": "p4714365",
    "espnId": "4714365",
    "name": "Carson Steele",
@@ -5503,8 +5071,8 @@
     "first": 0.0305,
     "passTd": 0.7736
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "ankle",
    "pass": {
     "med": 142.9,
     "q": [
@@ -5715,118 +5283,6 @@
       "opp": "IND",
       "snap": 0.33,
       "role": 0.231
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4715355",
-   "espnId": "4715355",
-   "name": "Darius Cooper",
-   "team": "PHI",
-   "pos": "WR",
-   "game": "SEA@PHI",
-   "td": {
-    "any": 0.1223,
-    "two": 0.0094,
-    "first": 0.0194
-   },
-   "status": "Questionable",
-   "injury": "knee",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 11.6,
-    "q": [
-     0.0,
-     4.5,
-     11.6,
-     22.6,
-     42.2
-    ],
-    "p50": 0.0556,
-    "p75": 0.0093,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 11.8,
-    "q": [
-     1.2,
-     5.6,
-     11.8,
-     20.5,
-     36.6
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "72%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "2.0",
-     "Touches per game"
-    ],
-    [
-     "16%",
-     "Share of team TDs"
-    ],
-    [
-     "0.85x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.5,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.4365,
-     "3": 0.1953,
-     "4": 0.072,
-     "5": 0.0227,
-     "6": 0.0063
-    }
-   },
-   "usage": {
-    "avg": 0.684,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "NYG",
-      "snap": 0.93,
-      "role": 0.242
-     },
-     {
-      "wk": 11,
-      "opp": "PIT",
-      "snap": 0.92,
-      "role": 0.238
-     },
-     {
-      "wk": 12,
-      "opp": "DAL",
-      "snap": 0.83,
-      "role": 0.067
-     },
-     {
-      "wk": 13,
-      "opp": "ARI",
-      "snap": 0.72,
-      "role": 0.192
-     },
-     {
-      "wk": 14,
-      "opp": "IND",
-      "snap": 0.59,
-      "role": 0.115
      }
     ]
    }
@@ -7335,102 +6791,6 @@
    }
   },
   {
-   "key": "p4243315",
-   "espnId": "4243315",
-   "name": "Salvon Ahmed",
-   "team": "CHI",
-   "pos": "RB",
-   "game": "CHI@BUF",
-   "td": {
-    "any": 0.142,
-    "two": 0.0237,
-    "first": 0.0207
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 18.3,
-    "q": [
-     4.1,
-     8.1,
-     18.3,
-     30.2,
-     45.0
-    ],
-    "p50": 0.0547,
-    "p75": 0.0274,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 25.2,
-    "q": [
-     8.9,
-     18.2,
-     25.2,
-     47.1,
-     61.1
-    ],
-    "p75": 0.0279,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "15%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "5.2",
-     "Touches per game"
-    ],
-    [
-     "1.02x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.168,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "TB",
-      "snap": 0.28,
-      "role": 0.227
-     },
-     {
-      "wk": 11,
-      "opp": "NO",
-      "snap": 0.16,
-      "role": 0.182
-     },
-     {
-      "wk": 12,
-      "opp": "DET",
-      "snap": 0.13,
-      "role": 0.125
-     },
-     {
-      "wk": 13,
-      "opp": "JAX",
-      "snap": 0.12,
-      "role": null
-     },
-     {
-      "wk": 14,
-      "opp": "MIA",
-      "snap": 0.15,
-      "role": 0.129
-     }
-    ]
-   }
-  },
-  {
    "key": "p4869748",
    "espnId": "4869748",
    "name": "Zavion Thomas",
@@ -7667,111 +7027,6 @@
       "wk": 14,
       "opp": "MIA",
       "snap": 0.13,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p15168",
-   "espnId": "15168",
-   "name": "Case Keenum",
-   "team": "CHI",
-   "pos": "QB",
-   "game": "CHI@BUF",
-   "td": {
-    "any": 0.0584,
-    "two": 0.0146,
-    "first": 0.0085,
-    "passTd": 0.6565
-   },
-   "status": null,
-   "injury": null,
-   "pass": {
-    "med": 219.3,
-    "q": [
-     0.0,
-     118.5,
-     219.3,
-     270.9,
-     270.9
-    ],
-    "p200": 0.6929,
-    "p300": 0.0551,
-    "p400": 0.0
-   },
-   "rush": {
-    "med": 9.5,
-    "q": [
-     0.0,
-     5.9,
-     9.5,
-     10.9,
-     26.5
-    ],
-    "p50": 0.0,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 6.4,
-    "q": [
-     1.0,
-     4.8,
-     6.4,
-     9.6,
-     14.3
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "66%",
-     "Snap share (last 3)"
-    ],
-    [
-     "26.5",
-     "Pass attempts per game"
-    ],
-    [
-     "1.00",
-     "Pass TDs per game"
-    ],
-    [
-     "0.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "25%",
-     "Share of team TDs"
-    ],
-    [
-     "1.00x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.447,
-    "games": [
-     {
-      "wk": 3,
-      "opp": "PHI",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 4,
-      "opp": "NYJ",
-      "snap": 0.01,
-      "role": null
-     },
-     {
-      "wk": 5,
-      "opp": "GB",
-      "snap": 0.33,
       "role": null
      }
     ]
@@ -8998,72 +8253,6 @@
    }
   },
   {
-   "key": "p4683153",
-   "espnId": "4683153",
-   "name": "Skyler Bell",
-   "team": "BUF",
-   "pos": "WR",
-   "game": "CHI@BUF",
-   "td": {
-    "any": 0.1399,
-    "two": 0.0108,
-    "first": 0.0204
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "44%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "0.0",
-     "Touches per game"
-    ],
-    [
-     "1.00x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.42,
-    "games": [
-     {
-      "wk": 5,
-      "opp": "LAR",
-      "snap": 0.61,
-      "role": 0.111
-     },
-     {
-      "wk": 6,
-      "opp": "LV",
-      "snap": 0.44,
-      "role": 0.033
-     },
-     {
-      "wk": 10,
-      "opp": "NYJ",
-      "snap": 0.35,
-      "role": null
-     },
-     {
-      "wk": 13,
-      "opp": "NE",
-      "snap": 0.28,
-      "role": 0.032
-     }
-    ]
-   }
-  },
-  {
    "key": "p4241476",
    "espnId": "4241476",
    "name": "Tyrell Shavers",
@@ -9165,118 +8354,6 @@
       "opp": "GB",
       "snap": 0.28,
       "role": 0.03
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4688552",
-   "espnId": "4688552",
-   "name": "Keleki Latu",
-   "team": "BUF",
-   "pos": "TE",
-   "game": "CHI@BUF",
-   "td": {
-    "any": 0.1161,
-    "two": 0.0076,
-    "first": 0.0169
-   },
-   "status": "Questionable",
-   "injury": "thumb",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 28.9,
-    "q": [
-     4.7,
-     10.3,
-     28.9,
-     35.2,
-     47.6
-    ],
-    "p50": 0.0974,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 26.6,
-    "q": [
-     7.8,
-     19.8,
-     26.6,
-     30.2,
-     41.2
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "44%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.4",
-     "Touches per game"
-    ],
-    [
-     "9%",
-     "Share of team TDs"
-    ],
-    [
-     "1.19x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.953,
-    "med": 2,
-    "line": 1.5,
-    "p": {
-     "2": 0.5769,
-     "3": 0.3108,
-     "4": 0.1374,
-     "5": 0.0513,
-     "6": 0.0166
-    }
-   },
-   "usage": {
-    "avg": 0.119,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "NYJ",
-      "snap": 0.23,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "MIA",
-      "snap": 0.36,
-      "role": 0.091
-     },
-     {
-      "wk": 12,
-      "opp": "KC",
-      "snap": 0.1,
-      "role": null
-     },
-     {
-      "wk": 13,
-      "opp": "NE",
-      "snap": 0.1,
-      "role": null
-     },
-     {
-      "wk": 14,
-      "opp": "GB",
-      "snap": 0.06,
-      "role": null
      }
     ]
    }
@@ -9776,8 +8853,8 @@
     "two": 0.0323,
     "first": 0.0367
    },
-   "status": "Questionable",
-   "injury": "quadriceps",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -10162,8 +9239,8 @@
     "two": 0.0073,
     "first": 0.0205
    },
-   "status": "Questionable",
-   "injury": "ankle",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -12105,7 +11182,7 @@
     "first": 0.0143
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "ribs",
    "pass": null,
    "rush": null,
    "rec": null,
@@ -12586,7 +11663,7 @@
     "two": 0.0378,
     "first": 0.0405
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": {
@@ -13106,43 +12183,6 @@
    }
   },
   {
-   "key": "p4722908",
-   "espnId": "4722908",
-   "name": "Drew Ogletree",
-   "team": "IND",
-   "pos": "WR",
-   "game": "IND@TEN",
-   "td": {
-    "any": 0.1528,
-    "two": 0.0118,
-    "first": 0.0273
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "0.0",
-     "Red-zone touches per game"
-    ],
-    [
-     "0.7",
-     "Touches per game"
-    ],
-    [
-     "3%",
-     "Share of team TDs"
-    ],
-    [
-     "0.46x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ]
-  },
-  {
    "key": "p4683151",
    "espnId": "4683151",
    "name": "Deion Burks",
@@ -13250,7 +12290,7 @@
     "two": 0.009,
     "first": 0.0208
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -13483,90 +12523,6 @@
       "opp": "PHI",
       "snap": 0.12,
       "role": 0.069
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4362523",
-   "espnId": "4362523",
-   "name": "Will Mallory",
-   "team": "IND",
-   "pos": "TE",
-   "game": "IND@TEN",
-   "td": {
-    "any": 0.0836,
-    "two": 0.0055,
-    "first": 0.0149
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 16.9,
-    "q": [
-     0.0,
-     6.3,
-     16.9,
-     25.6,
-     32.0
-    ],
-    "p50": 0.0385,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 14.6,
-    "q": [
-     0.0,
-     4.6,
-     14.6,
-     29.9,
-     32.0
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "35%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.2",
-     "Red-zone touches per game"
-    ],
-    [
-     "0.8",
-     "Touches per game"
-    ],
-    [
-     "1.25x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.337,
-    "games": [
-     {
-      "wk": 6,
-      "opp": "TEN",
-      "snap": 0.52,
-      "role": 0.158
-     },
-     {
-      "wk": 7,
-      "opp": "MIN",
-      "snap": 0.34,
-      "role": 0.143
-     },
-     {
-      "wk": 8,
-      "opp": "JAX",
-      "snap": 0.15,
-      "role": null
      }
     ]
    }
@@ -14296,8 +13252,8 @@
     "two": 0.0318,
     "first": 0.034
    },
-   "status": "Questionable",
-   "injury": "ribs",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": {
     "med": 13.9,
@@ -15123,118 +14079,6 @@
    }
   },
   {
-   "key": "p4685702",
-   "espnId": "4685702",
-   "name": "Quinshon Judkins",
-   "team": "CLE",
-   "pos": "RB",
-   "game": "CLE@NYG",
-   "td": {
-    "any": 0.3316,
-    "two": 0.0915,
-    "first": 0.0495
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 38.7,
-    "q": [
-     13.8,
-     23.9,
-     38.7,
-     60.0,
-     76.3
-    ],
-    "p50": 0.3238,
-    "p75": 0.1256,
-    "p100": 0.0301
-   },
-   "rec": {
-    "med": 12.4,
-    "q": [
-     0.0,
-     2.2,
-     12.4,
-     30.0,
-     42.3
-    ],
-    "p50": 0.0598,
-    "p75": 0.0113,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 58.2,
-    "q": [
-     18.5,
-     40.6,
-     58.2,
-     81.3,
-     97.0
-    ],
-    "p75": 0.2792,
-    "p100": 0.0746,
-    "p125": 0.0301
-   },
-   "metrics": [
-    [
-     "51%",
-     "Snap share (last 3)"
-    ],
-    [
-     "2.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "17.2",
-     "Touches per game"
-    ],
-    [
-     "24%",
-     "Share of team TDs"
-    ],
-    [
-     "0.79x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.527,
-    "games": [
-     {
-      "wk": 8,
-      "opp": "PIT",
-      "snap": 0.39,
-      "role": 0.733
-     },
-     {
-      "wk": 9,
-      "opp": "NO",
-      "snap": 0.34,
-      "role": 0.441
-     },
-     {
-      "wk": 10,
-      "opp": "HOU",
-      "snap": 0.47,
-      "role": 0.435
-     },
-     {
-      "wk": 12,
-      "opp": "LV",
-      "snap": 0.42,
-      "role": 0.571
-     },
-     {
-      "wk": 13,
-      "opp": "CIN",
-      "snap": 0.63,
-      "role": 0.387
-     }
-    ]
-   }
-  },
-  {
    "key": "p5081397",
    "espnId": "5081397",
    "name": "Dylan Sampson",
@@ -15912,7 +14756,7 @@
     "first": 0.0252
    },
    "status": "Questionable",
-   "injury": "concussion",
+   "injury": "quad",
    "pass": null,
    "rush": null,
    "rec": {
@@ -17246,118 +16090,6 @@
       "opp": "SEA",
       "snap": 0.97,
       "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4040655",
-   "espnId": "4040655",
-   "name": "Darnell Mooney",
-   "team": "NYG",
-   "pos": "WR",
-   "game": "CLE@NYG",
-   "td": {
-    "any": 0.15,
-    "two": 0.0115,
-    "first": 0.0224
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 15.2,
-    "q": [
-     0.0,
-     5.5,
-     15.2,
-     27.0,
-     47.3
-    ],
-    "p50": 0.0818,
-    "p75": 0.0205,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 14.9,
-    "q": [
-     0.0,
-     4.5,
-     14.9,
-     26.0,
-     43.4
-    ],
-    "p75": 0.0304,
-    "p100": 0.0089,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "53%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "2.3",
-     "Touches per game"
-    ],
-    [
-     "4%",
-     "Share of team TDs"
-    ],
-    [
-     "0.72x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.145,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.3159,
-     "3": 0.1134,
-     "4": 0.0331,
-     "5": 0.0082,
-     "6": 0.0018
-    }
-   },
-   "usage": {
-    "avg": 0.566,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "WSH",
-      "snap": 0.71,
-      "role": 0.147
-     },
-     {
-      "wk": 11,
-      "opp": "JAX",
-      "snap": 0.69,
-      "role": 0.132
-     },
-     {
-      "wk": 12,
-      "opp": "IND",
-      "snap": 0.5,
-      "role": 0.045
-     },
-     {
-      "wk": 13,
-      "opp": "SF",
-      "snap": 0.57,
-      "role": 0.147
-     },
-     {
-      "wk": 14,
-      "opp": "SEA",
-      "snap": 0.5,
-      "role": 0.033
      }
     ]
    }
@@ -18739,7 +17471,7 @@
     "two": 0.0119,
     "first": 0.0257
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -19270,94 +18002,6 @@
       "opp": "TB",
       "snap": 0.21,
       "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4696882",
-   "espnId": "4696882",
-   "name": "Devontez Walker",
-   "team": "BAL",
-   "pos": "WR",
-   "game": "BAL@PIT",
-   "td": {
-    "any": 0.0814,
-    "two": 0.0063,
-    "first": 0.0135
-   },
-   "status": "Questionable",
-   "injury": "knee",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 10.2,
-    "q": [
-     0.0,
-     0.0,
-     10.2,
-     18.2,
-     30.5
-    ],
-    "p50": 0.0116,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": null,
-   "metrics": [
-    [
-     "35%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.1",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.0",
-     "Touches per game"
-    ],
-    [
-     "10%",
-     "Share of team TDs"
-    ],
-    [
-     "1.30x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.359,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "JAX",
-      "snap": 0.27,
-      "role": null
-     },
-     {
-      "wk": 10,
-      "opp": "LAC",
-      "snap": 0.04,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "CAR",
-      "snap": 0.14,
-      "role": 0.028
-     },
-     {
-      "wk": 12,
-      "opp": "HOU",
-      "snap": 0.31,
-      "role": 0.048
-     },
-     {
-      "wk": 14,
-      "opp": "TB",
-      "snap": 0.6,
-      "role": 0.103
      }
     ]
    }
@@ -21097,72 +19741,6 @@
    }
   },
   {
-   "key": "p4037457",
-   "espnId": "4037457",
-   "name": "Travis Homer",
-   "team": "PIT",
-   "pos": "RB",
-   "game": "BAL@PIT",
-   "td": {
-    "any": 0.0415,
-    "two": 0.0069,
-    "first": 0.0069
-   },
-   "status": "Questionable",
-   "injury": "ankle",
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "4%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.6",
-     "Touches per game"
-    ],
-    [
-     "0.83x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.035,
-    "games": [
-     {
-      "wk": 2,
-      "opp": "NE",
-      "snap": 0.03,
-      "role": 0.087
-     },
-     {
-      "wk": 3,
-      "opp": "CIN",
-      "snap": 0.05,
-      "role": 0.043
-     },
-     {
-      "wk": 4,
-      "opp": "CLE",
-      "snap": 0.03,
-      "role": 0.105
-     },
-     {
-      "wk": 10,
-      "opp": "CIN",
-      "snap": 0.03,
-      "role": 0.043
-     }
-    ]
-   }
-  },
-  {
    "key": "p4239996",
    "espnId": "4239996",
    "name": "Travis Etienne Jr.",
@@ -22537,118 +21115,6 @@
    }
   },
   {
-   "key": "p4596448",
-   "espnId": "4596448",
-   "name": "Bucky Irving",
-   "team": "TB",
-   "pos": "RB",
-   "game": "NO@TB",
-   "td": {
-    "any": 0.4895,
-    "two": 0.1351,
-    "first": 0.0801
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 83.2,
-    "q": [
-     29.6,
-     55.9,
-     83.2,
-     120.0,
-     174.2
-    ],
-    "p50": 0.7949,
-    "p75": 0.6029,
-    "p100": 0.3752
-   },
-   "rec": {
-    "med": 16.2,
-    "q": [
-     0.0,
-     8.1,
-     16.2,
-     35.0,
-     60.0
-    ],
-    "p50": 0.1144,
-    "p75": 0.0497,
-    "p100": 0.0152
-   },
-   "scr": {
-    "med": 115.8,
-    "q": [
-     62.4,
-     82.6,
-     115.8,
-     151.7,
-     205.3
-    ],
-    "p75": 0.814,
-    "p100": 0.6127,
-    "p125": 0.4358
-   },
-   "metrics": [
-    [
-     "75%",
-     "Snap share (last 3)"
-    ],
-    [
-     "3.7",
-     "Red-zone touches per game"
-    ],
-    [
-     "19.8",
-     "Touches per game"
-    ],
-    [
-     "28%",
-     "Share of team TDs"
-    ],
-    [
-     "1.20x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.662,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "CHI",
-      "snap": 0.69,
-      "role": 0.714
-     },
-     {
-      "wk": 11,
-      "opp": "DET",
-      "snap": 0.68,
-      "role": 0.643
-     },
-     {
-      "wk": 12,
-      "opp": "CAR",
-      "snap": 0.72,
-      "role": 0.882
-     },
-     {
-      "wk": 13,
-      "opp": "LAC",
-      "snap": 0.8,
-      "role": 0.769
-     },
-     {
-      "wk": 14,
-      "opp": "BAL",
-      "snap": 0.74,
-      "role": 0.81
-     }
-    ]
-   }
-  },
-  {
    "key": "p4243331",
    "espnId": "4243331",
    "name": "Cade Otton",
@@ -22884,7 +21350,7 @@
     "two": 0.0474,
     "first": 0.0484
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -25283,7 +23749,7 @@
     "two": 0.009,
     "first": 0.0093
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -25876,7 +24342,7 @@
     "first": 0.0422
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "knee",
    "pass": null,
    "rush": null,
    "rec": {
@@ -27407,8 +25873,8 @@
     "two": 0.0449,
     "first": 0.0431
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "hip",
    "pass": null,
    "rush": {
     "med": 29.9,
@@ -29056,118 +27522,6 @@
    }
   },
   {
-   "key": "p2576925",
-   "espnId": "2576925",
-   "name": "Darren Waller",
-   "team": "CAR",
-   "pos": "TE",
-   "game": "CIN@CAR",
-   "td": {
-    "any": 0.2124,
-    "two": 0.0343,
-    "first": 0.0327
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 26.9,
-    "q": [
-     3.8,
-     12.2,
-     26.9,
-     41.7,
-     64.8
-    ],
-    "p50": 0.1684,
-    "p75": 0.0671,
-    "p100": 0.0061
-   },
-   "scr": {
-    "med": 24.7,
-    "q": [
-     3.2,
-     11.5,
-     24.7,
-     39.8,
-     56.4
-    ],
-    "p75": 0.0197,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "53%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.7",
-     "Red-zone touches per game"
-    ],
-    [
-     "2.8",
-     "Touches per game"
-    ],
-    [
-     "18%",
-     "Share of team TDs"
-    ],
-    [
-     "0.83x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 2.338,
-    "med": 2,
-    "line": 1.5,
-    "p": {
-     "2": 0.672,
-     "3": 0.4122,
-     "4": 0.2109,
-     "5": 0.092,
-     "6": 0.0349
-    }
-   },
-   "usage": {
-    "avg": 0.506,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "DEN",
-      "snap": 0.53,
-      "role": 0.27
-     },
-     {
-      "wk": 10,
-      "opp": "NO",
-      "snap": 0.61,
-      "role": 0.138
-     },
-     {
-      "wk": 11,
-      "opp": "BAL",
-      "snap": 0.46,
-      "role": 0.1
-     },
-     {
-      "wk": 12,
-      "opp": "TB",
-      "snap": 0.51,
-      "role": 0.107
-     },
-     {
-      "wk": 13,
-      "opp": "MIN",
-      "snap": 0.6,
-      "role": 0.083
-     }
-    ]
-   }
-  },
-  {
    "key": "p4683243",
    "espnId": "4683243",
    "name": "Mitchell Evans",
@@ -30396,7 +28750,7 @@
     "two": 0.047,
     "first": 0.0398
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -30704,123 +29058,6 @@
       "opp": "CHI",
       "snap": 0.27,
       "role": 0.292
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4360310",
-   "espnId": "4360310",
-   "name": "Trevor Lawrence",
-   "team": "JAX",
-   "pos": "QB",
-   "game": "JAX@HOU",
-   "td": {
-    "any": 0.2324,
-    "two": 0.0581,
-    "first": 0.0316,
-    "passTd": 0.6809
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": {
-    "med": 223.1,
-    "q": [
-     143.3,
-     174.0,
-     223.1,
-     266.1,
-     304.2
-    ],
-    "p200": 0.6385,
-    "p300": 0.1124,
-    "p400": 0.0042
-   },
-   "rush": {
-    "med": 13.4,
-    "q": [
-     0.0,
-     4.7,
-     13.4,
-     26.3,
-     39.9
-    ],
-    "p50": 0.0609,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 14.6,
-    "q": [
-     0.0,
-     5.4,
-     14.6,
-     30.3,
-     50.1
-    ],
-    "p75": 0.0053,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "100%",
-     "Snap share (last 3)"
-    ],
-    [
-     "31.5",
-     "Pass attempts per game"
-    ],
-    [
-     "1.66",
-     "Pass TDs per game"
-    ],
-    [
-     "0.9",
-     "Red-zone touches per game"
-    ],
-    [
-     "11%",
-     "Share of team TDs"
-    ],
-    [
-     "1.23x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.972,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "TEN",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "NYG",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 12,
-      "opp": "TEN",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 13,
-      "opp": "CHI",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 14,
-      "opp": "PIT",
-      "snap": 1.0,
-      "role": null
      }
     ]
    }
@@ -31700,72 +29937,6 @@
      }
     ]
    }
-  },
-  {
-   "key": "p3059989",
-   "espnId": "3059989",
-   "name": "Nick Mullens",
-   "team": "JAX",
-   "pos": "QB",
-   "game": "JAX@HOU",
-   "td": {
-    "any": 0.0296,
-    "two": 0.0061,
-    "first": 0.004,
-    "passTd": 0.5413
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 6.3,
-    "q": [
-     -1.1,
-     0.8,
-     6.3,
-     14.8,
-     25.3
-    ],
-    "p50": 0.0088,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 10.6,
-    "q": [
-     0.0,
-     3.8,
-     10.6,
-     22.3,
-     32.0
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "14%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.5",
-     "Pass attempts per game"
-    ],
-    [
-     "0.00",
-     "Pass TDs per game"
-    ],
-    [
-     "0.0",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.25x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ]
   },
   {
    "key": "p4429059",
@@ -32868,7 +31039,7 @@
     "two": 0.012,
     "first": 0.0211
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -32964,118 +31135,6 @@
       "opp": "IND",
       "snap": 0.52,
       "role": 0.077
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4695705",
-   "espnId": "4695705",
-   "name": "Marlin Klein",
-   "team": "HOU",
-   "pos": "TE",
-   "game": "JAX@HOU",
-   "td": {
-    "any": 0.1491,
-    "two": 0.0097,
-    "first": 0.0203
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 16.9,
-    "q": [
-     3.2,
-     7.3,
-     16.9,
-     25.3,
-     30.6
-    ],
-    "p50": 0.0223,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 14.2,
-    "q": [
-     0.9,
-     5.1,
-     14.2,
-     24.7,
-     25.9
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "35%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.4",
-     "Red-zone touches per game"
-    ],
-    [
-     "2.0",
-     "Touches per game"
-    ],
-    [
-     "18%",
-     "Share of team TDs"
-    ],
-    [
-     "0.83x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.55,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.4563,
-     "3": 0.2051,
-     "4": 0.0744,
-     "5": 0.0226,
-     "6": 0.0059
-    }
-   },
-   "usage": {
-    "avg": 0.22,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "CLE",
-      "snap": 0.12,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "IND",
-      "snap": 0.24,
-      "role": 0.154
-     },
-     {
-      "wk": 12,
-      "opp": "BAL",
-      "snap": 0.17,
-      "role": 0.026
-     },
-     {
-      "wk": 13,
-      "opp": "PIT",
-      "snap": 0.5,
-      "role": 0.053
-     },
-     {
-      "wk": 14,
-      "opp": "WSH",
-      "snap": 0.39,
-      "role": 0.061
      }
     ]
    }
@@ -35388,7 +33447,7 @@
     "two": 0.0475,
     "first": 0.0451
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": null,
@@ -35808,7 +33867,7 @@
     "two": 0.032,
     "first": 0.0294
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": {
@@ -36340,7 +34399,7 @@
     "passTd": 0.6212
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "back",
    "pass": {
     "med": 112.9,
     "q": [
@@ -39089,7 +37148,7 @@
     "first": 0.0209
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "concussion/neck",
    "pass": null,
    "rush": null,
    "rec": {
@@ -39668,7 +37727,7 @@
     "two": 0.1298,
     "first": 0.0731
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": {
@@ -39892,7 +37951,7 @@
     "two": 0.0549,
     "first": 0.0532
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -40306,7 +38365,7 @@
     "first": 0.0374
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "knee/ankle",
    "pass": null,
    "rush": null,
    "rec": {
@@ -40845,7 +38904,7 @@
     "two": 0.0076,
     "first": 0.0154
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -40942,7 +39001,7 @@
     "first": 0.0149
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "toe",
    "pass": null,
    "rush": null,
    "rec": {
@@ -42481,8 +40540,8 @@
     "two": 0.1306,
     "first": 0.0767
    },
-   "status": "Questionable",
-   "injury": "ankle",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": {
     "med": 85.6,
@@ -42918,83 +40977,6 @@
    }
   },
   {
-   "key": "p4361529",
-   "espnId": "4361529",
-   "name": "Isiah Pacheco",
-   "team": "DET",
-   "pos": "RB",
-   "game": "DET@MIN",
-   "td": {
-    "any": 0.3103,
-    "two": 0.0857,
-    "first": 0.0503
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 38.3,
-    "q": [
-     17.5,
-     27.3,
-     38.3,
-     56.4,
-     64.4
-    ],
-    "p50": 0.2981,
-    "p75": 0.0883,
-    "p100": 0.0319
-   },
-   "rec": {
-    "med": 10.7,
-    "q": [
-     0.0,
-     0.0,
-     10.7,
-     22.1,
-     32.0
-    ],
-    "p50": 0.0473,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 58.5,
-    "q": [
-     13.4,
-     35.1,
-     58.5,
-     75.2,
-     93.9
-    ],
-    "p75": 0.2555,
-    "p100": 0.0805,
-    "p125": 0.0488
-   },
-   "metrics": [
-    [
-     "50%",
-     "Snap share (last 3)"
-    ],
-    [
-     "2.1",
-     "Red-zone touches per game"
-    ],
-    [
-     "11.6",
-     "Touches per game"
-    ],
-    [
-     "5%",
-     "Share of team TDs"
-    ],
-    [
-     "1.12x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ]
-  },
-  {
    "key": "p5123663",
    "espnId": "5123663",
    "name": "Isaac TeSlaa",
@@ -43090,114 +41072,6 @@
       "opp": "TEN",
       "snap": 0.56,
       "role": 0.03
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4912274",
-   "espnId": "4912274",
-   "name": "Sione Vaki",
-   "team": "DET",
-   "pos": "RB",
-   "game": "DET@MIN",
-   "td": {
-    "any": 0.18,
-    "two": 0.03,
-    "first": 0.0292
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 18.2,
-    "q": [
-     0.0,
-     6.3,
-     18.2,
-     40.7,
-     88.2
-    ],
-    "p50": 0.1899,
-    "p75": 0.1509,
-    "p100": 0.0856
-   },
-   "rec": {
-    "med": 8.0,
-    "q": [
-     0.0,
-     0.0,
-     8.0,
-     18.1,
-     27.2
-    ],
-    "p50": 0.0101,
-    "p75": 0.0101,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 33.6,
-    "q": [
-     8.0,
-     17.6,
-     33.6,
-     67.0,
-     86.4
-    ],
-    "p75": 0.1671,
-    "p100": 0.0532,
-    "p125": 0.0081
-   },
-   "metrics": [
-    [
-     "35%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.4",
-     "Red-zone touches per game"
-    ],
-    [
-     "5.1",
-     "Touches per game"
-    ],
-    [
-     "1.76x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.272,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "NE",
-      "snap": 0.25,
-      "role": 0.176
-     },
-     {
-      "wk": 11,
-      "opp": "TB",
-      "snap": 0.22,
-      "role": 0.034
-     },
-     {
-      "wk": 12,
-      "opp": "CHI",
-      "snap": 0.25,
-      "role": 0.194
-     },
-     {
-      "wk": 13,
-      "opp": "ATL",
-      "snap": 0.38,
-      "role": 0.273
-     },
-     {
-      "wk": 14,
-      "opp": "TEN",
-      "snap": 0.42,
-      "role": 0.233
      }
     ]
    }
@@ -43698,60 +41572,6 @@
    }
   },
   {
-   "key": "p2580216",
-   "espnId": "2580216",
-   "name": "DeAndre Carter",
-   "team": "DET",
-   "pos": "WR",
-   "game": "DET@MIN",
-   "td": {
-    "any": 0.0642,
-    "two": 0.0049,
-    "first": 0.0104
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "3%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.4",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.5",
-     "Touches per game"
-    ],
-    [
-     "0.67x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.05,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "MIA",
-      "snap": 0.03,
-      "role": 0.04
-     },
-     {
-      "wk": 10,
-      "opp": "NE",
-      "snap": 0.07,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
    "key": "p3044720",
    "espnId": "3044720",
    "name": "Joshua Dobbs",
@@ -44062,8 +41882,8 @@
     "two": 0.0611,
     "first": 0.0613
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "chest/illness",
    "pass": null,
    "rush": null,
    "rec": {
@@ -44791,7 +42611,7 @@
     "two": 0.0078,
     "first": 0.0165
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -45935,8 +43755,8 @@
     "two": 0.0121,
     "first": 0.0266
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "ankle/hip",
    "pass": null,
    "rush": null,
    "rec": {
@@ -46309,7 +44129,7 @@
     "passTd": 0.6419
    },
    "status": "Questionable",
-   "injury": "rib",
+   "injury": "chest",
    "pass": {
     "med": 122.5,
     "q": [
@@ -47431,7 +45251,7 @@
     "first": 0.0321,
     "passTd": 0.6625
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": {
     "med": 278.4,
@@ -49005,71 +46825,6 @@
    ]
   },
   {
-   "key": "p17372",
-   "espnId": "17372",
-   "name": "Chris Boswell",
-   "team": "PIT",
-   "game": "BAL@PIT",
-   "ptsMed": 8,
-   "status": null,
-   "injury": null,
-   "o55": 0.6996,
-   "o75": 0.5178,
-   "fg2": 0.602,
-   "fg3": 0.3313,
-   "pat3": 0.4186,
-   "pat4": 0.1737,
-   "longest": 47,
-   "fgDist": [
-    [
-     0,
-     0.1314
-    ],
-    [
-     1,
-     0.2667
-    ],
-    [
-     2,
-     0.2706
-    ],
-    [
-     3,
-     0.1831
-    ],
-    [
-     "4+",
-     0.1483
-    ]
-   ],
-   "metrics": [
-    [
-     "21.0",
-     "Implied team total"
-    ],
-    [
-     "2.03",
-     "Expected FG made"
-    ],
-    [
-     "2.33",
-     "FG attempts per game (his rate)"
-    ],
-    [
-     "98.2%",
-     "His XP rate (shrunk)"
-    ],
-    [
-     "1.59",
-     "Team PAT attempts per game"
-    ],
-    [
-     "47",
-     "Games in model history"
-    ]
-   ]
-  },
-  {
    "key": "p5208518",
    "espnId": "5208518",
    "name": "Charlie Smyth",
@@ -50240,7 +47995,224 @@
    ]
   }
  ],
- "inactives": [],
+ "inactives": [
+  {
+   "name": "Devontez Walker",
+   "team": "BAL",
+   "pos": "WR",
+   "game": "BAL@PIT",
+   "espnId": "4696882",
+   "status": "Injured Reserve",
+   "injury": "knee"
+  },
+  {
+   "name": "Chris Boswell",
+   "team": "PIT",
+   "pos": "K",
+   "game": "BAL@PIT",
+   "espnId": "17372",
+   "status": "Out",
+   "injury": "back"
+  },
+  {
+   "name": "Travis Homer",
+   "team": "PIT",
+   "pos": "RB",
+   "game": "BAL@PIT",
+   "espnId": "4037457",
+   "status": "Injured Reserve",
+   "injury": "ankle"
+  },
+  {
+   "name": "Keleki Latu",
+   "team": "BUF",
+   "pos": "TE",
+   "game": "CHI@BUF",
+   "espnId": "4688552",
+   "status": "Out",
+   "injury": null
+  },
+  {
+   "name": "Skyler Bell",
+   "team": "BUF",
+   "pos": "WR",
+   "game": "CHI@BUF",
+   "espnId": "4683153",
+   "status": "Out",
+   "injury": null
+  },
+  {
+   "name": "Case Keenum",
+   "team": "CHI",
+   "pos": "QB",
+   "game": "CHI@BUF",
+   "espnId": "15168",
+   "status": "Out",
+   "injury": "coach's decision"
+  },
+  {
+   "name": "Salvon Ahmed",
+   "team": "CHI",
+   "pos": "RB",
+   "game": "CHI@BUF",
+   "espnId": "4243315",
+   "status": "Out",
+   "injury": "coach's decision"
+  },
+  {
+   "name": "Darren Waller",
+   "team": "CAR",
+   "pos": "TE",
+   "game": "CIN@CAR",
+   "espnId": "2576925",
+   "status": "Doubtful",
+   "injury": "knee"
+  },
+  {
+   "name": "Quinshon Judkins",
+   "team": "CLE",
+   "pos": "RB",
+   "game": "CLE@NYG",
+   "espnId": "4685702",
+   "status": "Out",
+   "injury": "concussion"
+  },
+  {
+   "name": "Darnell Mooney",
+   "team": "NYG",
+   "pos": "WR",
+   "game": "CLE@NYG",
+   "espnId": "4040655",
+   "status": "Out",
+   "injury": "knee"
+  },
+  {
+   "name": "DeAndre Carter",
+   "team": "DET",
+   "pos": "WR",
+   "game": "DET@MIN",
+   "espnId": "2580216",
+   "status": "Out",
+   "injury": "abdomen"
+  },
+  {
+   "name": "Isiah Pacheco",
+   "team": "DET",
+   "pos": "RB",
+   "game": "DET@MIN",
+   "espnId": "4361529",
+   "status": "Out",
+   "injury": "ankle"
+  },
+  {
+   "name": "Sione Vaki",
+   "team": "DET",
+   "pos": "RB",
+   "game": "DET@MIN",
+   "espnId": "4912274",
+   "status": "Out",
+   "injury": "concussion"
+  },
+  {
+   "name": "Drew Ogletree",
+   "team": "IND",
+   "pos": "WR",
+   "game": "IND@TEN",
+   "espnId": "4722908",
+   "status": "Out",
+   "injury": "knee"
+  },
+  {
+   "name": "Will Mallory",
+   "team": "IND",
+   "pos": "TE",
+   "game": "IND@TEN",
+   "espnId": "4362523",
+   "status": "Injured Reserve",
+   "injury": "hamstring"
+  },
+  {
+   "name": "Marlin Klein",
+   "team": "HOU",
+   "pos": "TE",
+   "game": "JAX@HOU",
+   "espnId": "4695705",
+   "status": "Out",
+   "injury": "concussion"
+  },
+  {
+   "name": "Nick Mullens",
+   "team": "JAX",
+   "pos": "QB",
+   "game": "JAX@HOU",
+   "espnId": "3059989",
+   "status": "Out",
+   "injury": "coach's decision"
+  },
+  {
+   "name": "Trevor Lawrence",
+   "team": "JAX",
+   "pos": "QB",
+   "game": "JAX@HOU",
+   "espnId": "4360310",
+   "status": "Out",
+   "injury": "concussion"
+  },
+  {
+   "name": "Bucky Irving",
+   "team": "TB",
+   "pos": "RB",
+   "game": "NO@TB",
+   "espnId": "4596448",
+   "status": "Out",
+   "injury": "ankle/personal"
+  },
+  {
+   "name": "Dallas Goedert",
+   "team": "PHI",
+   "pos": "TE",
+   "game": "SEA@PHI",
+   "espnId": "3121023",
+   "status": "Out",
+   "injury": null
+  },
+  {
+   "name": "Darius Cooper",
+   "team": "PHI",
+   "pos": "WR",
+   "game": "SEA@PHI",
+   "espnId": "4715355",
+   "status": "Out",
+   "injury": null
+  },
+  {
+   "name": "Tre' Harris",
+   "team": "LAC",
+   "pos": "WR",
+   "game": "SF@LAC",
+   "espnId": "4686612",
+   "status": "Out",
+   "injury": "back"
+  },
+  {
+   "name": "Brandin Cooks",
+   "team": "SF",
+   "pos": "WR",
+   "game": "SF@LAC",
+   "espnId": "16731",
+   "status": "Out",
+   "injury": "coach's decision"
+  },
+  {
+   "name": "Jacob Cowing",
+   "team": "SF",
+   "pos": "WR",
+   "game": "SF@LAC",
+   "espnId": "4575665",
+   "status": "Out",
+   "injury": "coach's decision"
+  }
+ ],
  "standings": [
   {
    "conf": "AFC",
@@ -50579,5 +48551,6 @@
    ]
   }
  ],
- "byes": []
+ "byes": [],
+ "statusUpdatedAt": "2026-12-20T16:36:02Z"
 }
