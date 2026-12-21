@@ -336,6 +336,10 @@ body.sport-glass #boardTable tr.scored td:first-child{background:linear-gradient
     </div>
     <div class="board-search-row">
       <input id="boardSearch" type="search" placeholder="🔍 Search players…" aria-label="Search players">
+      <div class="yn-toggle" role="group" aria-label="Yes or no side">
+        <button type="button" id="boardYes" class="yn-btn active" aria-pressed="true">YES</button>
+        <button type="button" id="boardNo" class="yn-btn" aria-pressed="false">NO</button>
+      </div>
       <button class="filters-pill" id="boardFiltersPill" type="button" aria-expanded="false" aria-controls="boardFiltersPanel">Filters <span class="fp-chev">▾</span></button>
     </div>
     <div class="board-filters-panel" id="boardFiltersPanel" hidden>

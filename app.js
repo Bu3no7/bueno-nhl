@@ -69,6 +69,7 @@ const state = {
   sortBy: 'prob',
   teamFilter: '',
   boardMarket: 'anytime',
+  boardSide: 'yes',
   boardQuery: '',
   refreshTimer: null,
   parlay: [],         // {key, name, team, label, prob, fair}
@@ -2595,11 +2596,12 @@ function renderBoard() {
 
   let rows = sortedSkaters();
   if (state.boardQuery) rows = rows.filter((r) => r.name.toLowerCase().includes(state.boardQuery));
-  const bp = (r) => (info.get(r.pid) || { p: 0 }).p || 0;
+  const noSide = state.boardSide === 'no';
+  const bp = (r) => { const p = (info.get(r.pid) || { p: 0 }).p || 0; return noSide ? 1 - p : p; };
   if (state.sortBy === 'prob') rows.sort((a, b) => bp(b) - bp(a));
   if (state.sortBy === 'game') rows.sort((a, b) => ((gameOrder[a.gameId] ?? 99) - (gameOrder[b.gameId] ?? 99)) || (bp(b) - bp(a)));
 
-  if (head) head.innerHTML = '<th>Skater</th><th>Team</th><th class="num">Prob</th><th class="num">Fair</th>' +
+  if (head) head.innerHTML = '<th>Skater</th><th>Team</th><th class="num">' + (noSide ? 'NO Prob' : 'Prob') + '</th><th class="num">' + (noSide ? 'NO Fair' : 'Fair') + '</th>' +
     (BOARD_HEADS[kind] || BOARD_HEADS.anytime).map((h) => `<th class="num">${h}</th>`).join('');
 
   const tbl = $('boardTable');
@@ -2633,9 +2635,10 @@ function renderBoard() {
     const streak = l5g >= 3 ? `<span class="streak hot" title="${l5g} goals in last 5">🔥</span>`
       : l5g <= 1 && (r.last5 || []).length >= 3 ? `<span class="streak cold" title="${l5g} goals in last 5">❄️</span>` : '';
     const p = bp(r);
-    const fair = (info.get(r.pid) || {}).fair || '–';
+    const fair = noSide ? fairOddsSafe(p) : ((info.get(r.pid) || {}).fair || '–');
     const pct = p * 100;
-    const heat = pct >= tiers[0] ? 'h5' : pct >= tiers[1] ? 'h4' : pct >= tiers[2] ? 'h3' : pct >= tiers[3] ? 'h2' : 'h1';
+    const ht = noSide ? [92, 85, 75, 65] : tiers;
+    const heat = pct >= ht[0] ? 'h5' : pct >= ht[1] ? 'h4' : pct >= ht[2] ? 'h3' : pct >= ht[3] ? 'h2' : 'h1';
     const cells = boardCells(r, info, gameLam[r.gameId] || 0).map((c) => `<td class="num fac ${c.band}">${c.text}</td>`).join('');
     html += `
     <tr${ng ? ' class="scored"' : ''}>
@@ -5742,6 +5745,15 @@ state.section = 'home';
 $('sortSelect').addEventListener('change', (e) => { state.sortBy = e.target.value; renderBoard(); });
 if ($('boardMarket')) $('boardMarket').addEventListener('change', (e) => { state.boardMarket = e.target.value; renderBoard(); });
 if ($('boardSearch')) $('boardSearch').addEventListener('input', (e) => { state.boardQuery = e.target.value.trim().toLowerCase(); renderBoard(); });
+function setBoardSide(side) {
+  state.boardSide = side;
+  const y = $('boardYes'), n = $('boardNo');
+  if (y) { y.classList.toggle('active', side === 'yes'); y.setAttribute('aria-pressed', side === 'yes'); }
+  if (n) { n.classList.toggle('active', side === 'no'); n.setAttribute('aria-pressed', side === 'no'); }
+  renderBoard();
+}
+if ($('boardYes')) $('boardYes').addEventListener('click', () => setBoardSide('yes'));
+if ($('boardNo')) $('boardNo').addEventListener('click', () => setBoardSide('no'));
 if ($('boardFiltersPill')) $('boardFiltersPill').addEventListener('click', () => {
   const panel = $('boardFiltersPanel');
   const open = panel.hidden;

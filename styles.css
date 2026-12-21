@@ -1685,6 +1685,10 @@ body.sport-glass .ls-card.heat-edge-cold, .ls-card.heat-edge-cold { border: 1px 
 .filters-pill:hover { border-color: var(--teal); }
 .filters-pill .fp-chev { color: var(--teal); display: inline-block; transition: transform .2s ease; }
 .filters-pill.open .fp-chev { transform: rotate(180deg); }
+.yn-toggle { flex: none; display: flex; background: #101a2c; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.yn-btn { background: none; border: none; color: var(--muted, #9fb0c3); font: inherit; font-size: .85rem; font-weight: 800; letter-spacing: .04em; padding: .55rem .7rem; cursor: pointer; }
+.yn-btn.active { background: var(--teal, #3adbe3); color: #06121f; }
+@media (max-width: 390px) { .board-search-row { gap: .4rem; } .yn-btn { padding: .55rem .5rem; } .filters-pill { padding: .55rem .7rem; } }
 .board-filters-panel { background: var(--panel2); border: none; border-radius: var(--radius); padding: .9rem 1rem .2rem; margin-bottom: 1rem; }
 .board-filters-panel[hidden] { display: none; }
 .board-filters-panel .board-controls { padding-top: 0; margin-bottom: .8rem; }
