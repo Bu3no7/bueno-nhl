@@ -5,6 +5,9 @@
  * Keep this file minimal and robust: if it throws, nothing pings.
  */
 
+var BUENO_SW_VERSION = 'liquid-v6-2026-12-23';
+self.addEventListener('install', function (e) { self.skipWaiting(); });
+self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (event) {
   var data = {};
   try {
