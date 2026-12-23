@@ -2066,8 +2066,26 @@ body.liquid .wn-pill{bottom:calc(88px + env(safe-area-inset-bottom))!important;b
 .liquid-ql.collapsed>*:not(.liquid-ql-toggle){display:none!important}
 .liquid-ql>*:not(.liquid-ql-toggle){margin-left:1rem;margin-right:1rem}
 .liquid-ql>*:last-child{margin-bottom:1rem}
+.liquid-inactives{margin-top:14px}
+.liquid-inactives-title{display:flex;flex-direction:column;gap:.15rem;text-align:left;min-width:0}
+.liquid-inactives-title small{font-size:.68rem;font-weight:700;letter-spacing:.04em;color:#f5b942}
+.liquid-inactives .liquid-inactives-body{margin:0 1rem 1rem}
+.liquid-inactives .inact-row .who .st-badge{display:inline-block}
 body.liquid #contactCard{margin-bottom:1rem}
 body.liquid .contact-line a{display:inline-block;padding:.45rem .8rem;border-radius:999px;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.45);color:#ffe9ad;text-decoration:none;font-weight:800;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.liquid-card-open{animation:none}.liquid-expand-clone{transition:none}}
 @media(max-width:430px){body.liquid .topbar-label{display:none}body.liquid .liquid-logo svg{width:28px;height:28px}body.liquid .liquid-logo .word{font-size:1.05rem}body.liquid .top-nav-btn span{display:none}}
+
+/* Sub-page nav restored (2026-12-23): each sport's old bottom sub-nav
+   (Center Ice/Top Shelf, NBA/Fast Break, Football/Playbook/Slate,
+   Soccer Hub/Leaders, UFC Cards/Detail/File/Results) sits as a glass
+   pill above the Liquid sports bar instead of underneath it. */
+body.liquid:has(.bottom-nav),body.liquid:has(nav.bottom){padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.liquid .bottom-nav,body.liquid nav.bottom{left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:1090;border-radius:999px;padding:4px 8px;background:linear-gradient(165deg,rgba(20,36,70,.72),rgba(7,11,18,.78));border:1px solid rgba(165,195,255,.25);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 34px rgba(0,0,0,.4)}
+body.liquid .bottom-nav .bnav-btn{min-height:44px;padding:.35rem 0 .4rem;font-size:.72rem;border-radius:999px}
+body.liquid .bottom-nav .bnav-btn .bnav-ico{font-size:1rem}
+body.liquid .bottom-nav .bnav-btn.active,body.liquid nav.bottom a.on{background:rgba(245,185,66,.22);color:#ffe9ad!important}
+body.liquid nav.bottom a{padding:.4rem 0;border-radius:999px}
+body.liquid nav.bottom a .ic{font-size:15px}
+body.liquid:has(.bottom-nav) .wn-pill,body.liquid:has(nav.bottom) .wn-pill{bottom:calc(162px + env(safe-area-inset-bottom))!important}
 /* LIQUID-GLASS-END */
