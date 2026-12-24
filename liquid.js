@@ -45,7 +45,9 @@
   }
 
   /* CHRISTMAS-WREATH temporary skin (2026-12-23, remove Dec 26): site-wide
-     wreath rings + snowfall + lights + mini tree, pointer-events none. */
+     wreath rings + snowfall + lights + mini tree, pointer-events none.
+     Alex 2026-12-23: no pulsing rings on Soccer/Football (they fight the
+     pitch/field backdrops) — snow/lights/tree/wreath still show there. */
   if (!document.querySelector('.xmas-back')) {
     var xb = document.createElement('div'); xb.className = 'xmas-back'; xb.setAttribute('aria-hidden','true');
     var wreath = document.createElement('div'); wreath.className = 'xmas-wreath'; xb.appendChild(wreath);
@@ -54,11 +56,13 @@
       orn.style.cssText = 'left:' + (50 + 50 * Math.cos(ang)) + '%;top:' + (50 + 50 * Math.sin(ang)) + '%;background:' + (oi % 3 ? '#dc2626' : '#f2c14e') + ';box-shadow:0 0 10px rgba(0,0,0,.5)';
       wreath.appendChild(orn);
     }
-    [0, 1.4, 2.8].forEach(function (d, i) {
-      var rp = document.createElement('div'); rp.className = 'xmas-ringpulse';
-      rp.style.animationDelay = d + 's'; if (i === 1) rp.style.borderColor = 'rgba(45,212,191,.8)';
-      xb.appendChild(rp);
-    });
+    if (pageName !== 'soccer.html' && pageName !== 'nfl.html') {
+      [0, 1.4, 2.8].forEach(function (d, i) {
+        var rp = document.createElement('div'); rp.className = 'xmas-ringpulse';
+        rp.style.animationDelay = d + 's'; if (i === 1) rp.style.borderColor = 'rgba(45,212,191,.8)';
+        xb.appendChild(rp);
+      });
+    }
     document.body.insertBefore(xb, document.body.firstChild);
     var xf = document.createElement('div'); xf.className = 'xmas-front'; xf.setAttribute('aria-hidden','true');
     var snow = document.createElement('div'); snow.className = 'xmas-snow'; xf.appendChild(snow);
