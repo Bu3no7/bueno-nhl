@@ -2,6 +2,24 @@
    engines, pricing and data pipelines are untouched. */
 (function () {
   document.body.classList.add('liquid');
+
+  /* NFL aerial navy field background (H): inject fixed field behind glass. */
+  if ((location.pathname.split('/').pop() || '') === 'nfl.html' && !document.querySelector('.liquid-field-bg')) {
+    document.body.classList.add('nfl-field');
+    var bg = document.createElement('div'); bg.className = 'liquid-field-bg'; bg.setAttribute('aria-hidden','true');
+    var fb = document.createElement('div'); fb.className = 'lf-box'; bg.appendChild(fb);
+    var add = function (cls, css, text) { var d = document.createElement('div'); d.className = cls; if (css) d.style.cssText = css; if (text) d.textContent = text; fb.appendChild(d); };
+    add('lf-ez top', '', 'BUENO'); add('lf-ez bot', '', 'BUENO');
+    [18.8,26.6,34.4,42.2,50,57.8,65.6,73.4,81.2].forEach(function (t, i) {
+      add('lf-yard' + ([1,3,4,5,7].indexOf(i) >= 0 ? ' major' : ''), 'top:' + t + '%');
+    });
+    for (var t = 14.9; t < 87; t += 3.9) { if (Math.abs(t - 50) < 2.2) continue; add('lf-hash', 'top:' + t + '%;left:41%'); add('lf-hash', 'top:' + t + '%;right:41%'); }
+    [['10','3%','21%',''],['30','3%','36.5%',''],['30','86%','60%',' flip'],['10','86%','75.5%',' flip']].forEach(function (n) {
+      add('lf-num' + n[3], 'left:' + n[1] + ';top:' + n[2], n[0]);
+    });
+    add('lf-mid', '', '50');
+    document.body.insertBefore(bg, document.body.firstChild);
+  }
   var logo = '<a class="bueno-logo sm liquid-logo" href="index.html" aria-label="Bueno Sports home">' +
     '<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="bueno-ascent-grad" gradientUnits="userSpaceOnUse" x1="20" y1="200" x2="220" y2="52"><stop offset="0" stop-color="#3ADBE3"/><stop offset="1" stop-color="#F5B942"/></linearGradient></defs><polyline points="20,200 70,168 110,178 150,118 190,88 220,52" fill="none" stroke="url(#bueno-ascent-grad)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="52" r="21" fill="#F5B942"/></svg>' +
     '<span class="word">Bueno•Sports</span></a>';

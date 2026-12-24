@@ -346,6 +346,26 @@ body.liquid .stk-ticker.liquid-ticker-pill{position:fixed;left:10px;right:10px;b
 body.liquid .stk-ticker.liquid-ticker-pill .stk-track{padding:0}
 @media(max-width:360px){body.liquid .liquid-top-tabs{gap:18px;padding:0 12px}body.liquid .liquid-top-tabs .bnav-btn,body.liquid .liquid-top-tabs a{font-size:.8rem;padding:10px 2px 12px}}
 body.liquid:has(.bottom-nav) .wn-pill,body.liquid:has(nav.bottom) .wn-pill{bottom:calc(146px + env(safe-area-inset-bottom))!important}
+
+/* NFL aerial navy field background (Alex picked H, 2026-12-23): top-down
+   field in deep navy, teal yard lines, gold BUENO end zones + 50.
+   liquid.js injects .liquid-field-bg on nfl.html only. */
+body.liquid.nfl-field{background:#040a18}
+.liquid-field-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(760px 560px at 50% 38%,rgba(32,120,130,.34),transparent 62%),radial-gradient(520px 340px at 50% -4%,rgba(232,182,76,.14),transparent 60%),linear-gradient(180deg,#081630,#040a18 72%)}
+.liquid-field-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,7,18,.16),rgba(3,7,18,.26) 62%,rgba(3,7,18,.66));pointer-events:none}
+.lf-box{position:absolute;left:2.5%;right:2.5%;top:10.5%;bottom:7%;border:3px solid rgba(94,234,212,.55);border-radius:16px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(94,234,212,.045) 0 44px,rgba(2,8,22,.20) 44px 88px),linear-gradient(180deg,#0a2a4d 0%,#08203f 38%,#061831 68%,#050f24 100%);box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 44px rgba(45,212,191,.16),inset 0 0 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(190,240,255,.10)}
+.lf-ez{position:absolute;left:0;right:0;height:11%;display:grid;place-items:center;font-weight:900;letter-spacing:.46em;text-indent:.46em;font-size:21px;color:rgba(232,182,76,.72);background:linear-gradient(180deg,rgba(232,182,76,.13),rgba(232,182,76,.03))}
+.lf-ez.top{top:0;border-bottom:3px solid rgba(94,234,212,.75)}
+.lf-ez.bot{bottom:0;border-top:3px solid rgba(94,234,212,.75);transform:rotate(180deg)}
+.lf-yard{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(94,234,212,.85) 10%,rgba(94,234,212,.85) 90%,transparent);box-shadow:0 0 9px rgba(45,212,191,.45)}
+.lf-yard.major{height:3px;background:linear-gradient(90deg,transparent,rgba(153,246,228,.88) 12%,rgba(153,246,228,.88) 88%,transparent)}
+.lf-hash{position:absolute;width:20px;height:3px;border-radius:2px;background:rgba(153,246,228,.58);box-shadow:0 0 6px rgba(45,212,191,.35)}
+.lf-num{position:absolute;font-weight:900;font-size:29px;letter-spacing:.04em;color:rgba(153,246,228,.72);text-shadow:0 0 14px rgba(45,212,191,.30)}
+.lf-num.flip{transform:rotate(180deg)}
+.lf-mid{position:absolute;left:50%;top:50%;width:128px;height:128px;transform:translate(-50%,-50%);border:3px solid rgba(232,182,76,.88);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:39px;color:#f0c35c;background:radial-gradient(circle,rgba(232,182,76,.16),rgba(5,14,32,.38) 68%);box-shadow:0 0 34px rgba(232,182,76,.34),inset 0 0 26px rgba(232,182,76,.16);text-shadow:0 0 18px rgba(232,182,76,.65)}
+.lf-mid::before,.lf-mid::after{content:"";position:absolute;left:50%;width:3px;height:26px;background:rgba(232,182,76,.8);transform:translateX(-50%)}
+.lf-mid::before{top:-29px}.lf-mid::after{bottom:-29px}
+@media(max-width:360px){.lf-ez{font-size:17px}.lf-num{font-size:23px}.lf-mid{width:104px;height:104px;font-size:32px}}
 /* LIQUID-GLASS-END */
 </style>
 </head>
