@@ -6,6 +6,7 @@
   /* NFL aerial navy field background (H): inject fixed field behind glass. */
   if ((location.pathname.split('/').pop() || '') === 'nfl.html' && !document.querySelector('.liquid-field-bg')) {
     document.body.classList.add('nfl-field');
+    document.querySelectorAll('.fieldbg').forEach(function(el){el.remove();});
     var bg = document.createElement('div'); bg.className = 'liquid-field-bg'; bg.setAttribute('aria-hidden','true');
     var fb = document.createElement('div'); fb.className = 'lf-box'; bg.appendChild(fb);
     var add = function (cls, css, text) { var d = document.createElement('div'); d.className = cls; if (css) d.style.cssText = css; if (text) d.textContent = text; fb.appendChild(d); };

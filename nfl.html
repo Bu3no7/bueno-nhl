@@ -351,6 +351,7 @@ body.liquid:has(.bottom-nav) .wn-pill,body.liquid:has(nav.bottom) .wn-pill{botto
    field in deep navy, teal yard lines, gold BUENO end zones + 50.
    liquid.js injects .liquid-field-bg on nfl.html only. */
 body.liquid.nfl-field{background:#040a18}
+body.liquid.nfl-field .fieldbg{display:none!important}
 .liquid-field-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(760px 560px at 50% 38%,rgba(32,120,130,.34),transparent 62%),radial-gradient(520px 340px at 50% -4%,rgba(232,182,76,.14),transparent 60%),linear-gradient(180deg,#081630,#040a18 72%)}
 .liquid-field-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,7,18,.16),rgba(3,7,18,.26) 62%,rgba(3,7,18,.66));pointer-events:none}
 .lf-box{position:absolute;left:2.5%;right:2.5%;top:10.5%;bottom:7%;border:3px solid rgba(94,234,212,.55);border-radius:16px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(94,234,212,.045) 0 44px,rgba(2,8,22,.20) 44px 88px),linear-gradient(180deg,#0a2a4d 0%,#08203f 38%,#061831 68%,#050f24 100%);box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 44px rgba(45,212,191,.16),inset 0 0 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(190,240,255,.10)}
