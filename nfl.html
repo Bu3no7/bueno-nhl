@@ -329,20 +329,23 @@ body.liquid .contact-line a{display:inline-block;padding:.45rem .8rem;border-rad
 @media(prefers-reduced-motion:reduce){.liquid-card-open{animation:none}.liquid-expand-clone{transition:none}}
 @media(max-width:430px){body.liquid .topbar-label{display:none}body.liquid .liquid-logo svg{width:28px;height:28px}body.liquid .liquid-logo .word{font-size:1.05rem}body.liquid .top-nav-btn span{display:none}}
 
-/* Sub-page floating dock (Alex picked option B, 2026-12-23): icon+label
-   dock floating above the sports nav, active tab gold. The rolling score
-   ticker is its own fitted pill row inside the dock top — full width,
-   clipped to its own radius, never spilling past the dock corners. */
-body.liquid:has(.bottom-nav),body.liquid:has(nav.bottom){padding-bottom:calc(196px + env(safe-area-inset-bottom))}
-body.liquid .bottom-nav,body.liquid nav.bottom{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:fit-content;max-width:calc(100vw - 20px);box-sizing:border-box;bottom:calc(72px + env(safe-area-inset-bottom));z-index:1090;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px;border-radius:26px;background:linear-gradient(165deg,rgba(20,36,70,.72),rgba(7,11,18,.78));border:1px solid rgba(165,195,255,.25);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 34px rgba(0,0,0,.4)}
-body.liquid .bottom-nav .stk-ticker,body.liquid nav.bottom .stk-ticker{flex:0 0 auto;width:min(540px,calc(100vw - 32px));min-width:0;height:32px;display:flex;align-items:center;overflow:hidden;border-radius:999px;border:1px solid rgba(165,195,255,.16);background:linear-gradient(180deg,rgba(10,20,40,.88),rgba(5,9,18,.94));box-sizing:border-box}
-body.liquid .bottom-nav .stk-track,body.liquid nav.bottom .stk-track{padding:0}
-body.liquid .bottom-nav .bnav-btn,body.liquid nav.bottom a{flex:0 1 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-height:42px;min-width:0;padding:8px 14px;font-size:.78rem;font-weight:700;line-height:1.1;text-align:center;color:#a9bcdc;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s,padding .25s}
-body.liquid .bottom-nav .bnav-btn .bnav-ico,body.liquid nav.bottom a .ic{font-size:1.05rem;line-height:1;flex:none}
-body.liquid .bottom-nav .bnav-btn.active,body.liquid nav.bottom a.on{background:linear-gradient(180deg,rgba(240,195,92,.95),rgba(190,138,38,.95));color:#1a1408!important;padding-left:18px;padding-right:18px}
-@media(max-width:430px){body.liquid .bottom-nav .bnav-btn:not(.active) .bnav-ico,body.liquid nav.bottom a:not(.on) .ic{display:none}body.liquid .bottom-nav .bnav-btn,body.liquid nav.bottom a{font-size:.68rem;padding:8px 9px;gap:5px}body.liquid .bottom-nav .bnav-btn.active,body.liquid nav.bottom a.on{padding-left:13px;padding-right:13px}}
-@media(max-width:360px){body.liquid .bottom-nav,body.liquid nav.bottom{gap:4px;padding:5px}body.liquid .bottom-nav .bnav-btn,body.liquid nav.bottom a{font-size:.6rem;padding:7px 6px;gap:4px;white-space:nowrap}body.liquid .bottom-nav .bnav-btn.active,body.liquid nav.bottom a.on{padding-left:9px;padding-right:9px}body.liquid .bottom-nav .bnav-btn .bnav-ico,body.liquid nav.bottom a .ic{font-size:.9rem}}
-body.liquid:has(.bottom-nav) .wn-pill,body.liquid:has(nav.bottom) .wn-pill{bottom:calc(208px + env(safe-area-inset-bottom))!important}
+/* Sub-page top tabs (Alex picked option C, 2026-12-23): text tabs under
+   the header, teal-to-gold underline on active, scroll sideways. liquid.js
+   moves each sport's old bottom subnav up under the top bar. The rolling
+   score banner keeps its fitted glass-pill look, fixed clean above the
+   sports nav (liquid.js lifts the ticker out of the subnav into it). */
+body.liquid:has(.bottom-nav),body.liquid:has(nav.bottom){padding-bottom:calc(134px + env(safe-area-inset-bottom))}
+body.liquid .liquid-top-tabs{position:static;left:auto;right:auto;transform:none;width:auto;max-width:none;box-sizing:border-box;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:22px;padding:0 16px;margin:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border:0;border-bottom:1px solid rgba(165,195,255,.18);border-radius:0;background:linear-gradient(165deg,rgba(20,36,70,.45),rgba(7,11,18,.45));backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);box-shadow:none}
+body.liquid .liquid-top-tabs::-webkit-scrollbar{display:none}
+body.liquid .liquid-top-tabs .bnav-btn,body.liquid .liquid-top-tabs a{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;min-height:0;padding:11px 2px 13px;font-size:.88rem;font-weight:700;line-height:1.1;text-align:center;color:#8fa3c4;background:none;border:0;border-radius:0;white-space:nowrap;position:relative;cursor:pointer;text-decoration:none;transition:color .2s}
+body.liquid .liquid-top-tabs .bnav-ico,body.liquid .liquid-top-tabs .ic{display:none}
+body.liquid .liquid-top-tabs .bnav-btn.active,body.liquid .liquid-top-tabs a.on{color:#fff}
+body.liquid .liquid-top-tabs .bnav-btn.active::after,body.liquid .liquid-top-tabs a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#2dd4bf,#f0c35c)}
+body.liquid .liquid-top-tabs .bnav-live-badge{top:3px;right:-16px}
+body.liquid .stk-ticker.liquid-ticker-pill{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:1095;height:34px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-radius:999px;border:1px solid rgba(165,195,255,.22);background:linear-gradient(165deg,rgba(20,36,70,.78),rgba(7,11,18,.85));backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.4);box-sizing:border-box}
+body.liquid .stk-ticker.liquid-ticker-pill .stk-track{padding:0}
+@media(max-width:360px){body.liquid .liquid-top-tabs{gap:18px;padding:0 12px}body.liquid .liquid-top-tabs .bnav-btn,body.liquid .liquid-top-tabs a{font-size:.8rem;padding:10px 2px 12px}}
+body.liquid:has(.bottom-nav) .wn-pill,body.liquid:has(nav.bottom) .wn-pill{bottom:calc(146px + env(safe-area-inset-bottom))!important}
 /* LIQUID-GLASS-END */
 </style>
 </head>

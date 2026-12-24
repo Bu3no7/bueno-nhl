@@ -10,6 +10,21 @@
     var first = bar.querySelector('.top-nav-btn, [data-sports-menu]');
     if (first) first.insertAdjacentHTML('afterend', logo); else bar.insertAdjacentHTML('afterbegin', logo);
   }
+  /* Sub-page top tabs (option C): move the sport's subnav under the
+     header; lift the rolling score ticker out into its fitted glass
+     pill above the sports nav whenever a page script creates it. */
+  var sub = document.querySelector('.bottom-nav, nav.bottom');
+  if (sub && bar) {
+    sub.classList.add('liquid-top-tabs');
+    bar.insertAdjacentElement('afterend', sub);
+    var moveTicker = function () {
+      var tk = sub.querySelector('.stk-ticker');
+      if (tk) { tk.classList.add('liquid-ticker-pill'); document.body.appendChild(tk); }
+    };
+    moveTicker();
+    new MutationObserver(moveTicker).observe(sub, {childList:true});
+  }
+
   /* Hero logo stays the page's existing embedded Gold Ascent image; binary PNGs cannot ride the GitHub snapshot push. */
 
   var path = location.pathname.split('/').pop() || 'index.html';
