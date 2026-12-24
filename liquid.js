@@ -46,15 +46,18 @@
 
   /* CHRISTMAS-WREATH temporary skin (2026-12-23, remove Dec 26): site-wide
      wreath rings + snowfall + lights + mini tree, pointer-events none.
-     Alex 2026-12-23: no pulsing rings on Soccer/Football (they fight the
-     pitch/field backdrops) — snow/lights/tree/wreath still show there. */
+     Alex 2026-12-23: no pulsing rings AND no wreath on Soccer/Football
+     (too much stacked with the pitch/field backdrops) — snow/lights/tree
+     still show there; wreath + rings stay on Home/NHL/etc. */
   if (!document.querySelector('.xmas-back')) {
     var xb = document.createElement('div'); xb.className = 'xmas-back'; xb.setAttribute('aria-hidden','true');
-    var wreath = document.createElement('div'); wreath.className = 'xmas-wreath'; xb.appendChild(wreath);
-    for (var oi = 0; oi < 14; oi++) {
-      var orn = document.createElement('i'), ang = oi / 14 * 6.283;
-      orn.style.cssText = 'left:' + (50 + 50 * Math.cos(ang)) + '%;top:' + (50 + 50 * Math.sin(ang)) + '%;background:' + (oi % 3 ? '#dc2626' : '#f2c14e') + ';box-shadow:0 0 10px rgba(0,0,0,.5)';
-      wreath.appendChild(orn);
+    if (pageName !== 'soccer.html' && pageName !== 'nfl.html') {
+      var wreath = document.createElement('div'); wreath.className = 'xmas-wreath'; xb.appendChild(wreath);
+      for (var oi = 0; oi < 14; oi++) {
+        var orn = document.createElement('i'), ang = oi / 14 * 6.283;
+        orn.style.cssText = 'left:' + (50 + 50 * Math.cos(ang)) + '%;top:' + (50 + 50 * Math.sin(ang)) + '%;background:' + (oi % 3 ? '#dc2626' : '#f2c14e') + ';box-shadow:0 0 10px rgba(0,0,0,.5)';
+        wreath.appendChild(orn);
+      }
     }
     if (pageName !== 'soccer.html' && pageName !== 'nfl.html') {
       [0, 1.4, 2.8].forEach(function (d, i) {
