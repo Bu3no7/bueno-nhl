@@ -3,6 +3,28 @@
 (function () {
   document.body.classList.add('liquid');
 
+  /* Home center pulsing rings background (A): inject fixed rings behind glass. */
+  var pageName = location.pathname.split('/').pop() || '';
+  if ((pageName === '' || pageName === 'index.html') && !document.querySelector('.liquid-rings-bg')) {
+    document.body.classList.add('home-rings');
+    var rbg = document.createElement('div'); rbg.className = 'liquid-rings-bg'; rbg.setAttribute('aria-hidden','true');
+    var rings = document.createElement('div'); rings.className = 'lr-rings'; rbg.appendChild(rings);
+    var core = document.createElement('div'); core.className = 'lr-core'; rings.appendChild(core);
+    [180,300,440,600,780].forEach(function (s, i) {
+      var b = document.createElement('div'); b.className = 'lr-base' + (i % 2 ? ' gold' : '');
+      b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;margin:' + (-s/2) + 'px 0 0 ' + (-s/2) + 'px';
+      rings.appendChild(b);
+    });
+    for (var ri = 0; ri < 6; ri++) {
+      var r = document.createElement('div');
+      r.className = 'lr-ring' + (ri % 2 === 0 ? ' gold' : '') + (ri % 3 === 2 ? ' thin' : '');
+      r.style.animationDelay = (ri * 4.2 / 6).toFixed(2) + 's';
+      rings.appendChild(r);
+    }
+    var dot = document.createElement('div'); dot.className = 'lr-dot'; rings.appendChild(dot);
+    document.body.insertBefore(rbg, document.body.firstChild);
+  }
+
   /* NFL aerial navy field background (H): inject fixed field behind glass. */
   if ((location.pathname.split('/').pop() || '') === 'nfl.html' && !document.querySelector('.liquid-field-bg')) {
     document.body.classList.add('nfl-field');

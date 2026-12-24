@@ -2114,4 +2114,22 @@ body.liquid.nfl-field .fieldbg{display:none!important}
 .lf-mid::before,.lf-mid::after{content:"";position:absolute;left:50%;width:3px;height:26px;background:rgba(232,182,76,.8);transform:translateX(-50%)}
 .lf-mid::before{top:-29px}.lf-mid::after{bottom:-29px}
 @media(max-width:360px){.lf-ez{font-size:17px}.lf-num{font-size:23px}.lf-mid{width:104px;height:104px;font-size:32px}}
+
+/* Home center pulsing rings background (Alex picked A, 2026-12-23):
+   concentric teal/gold rings expanding from screen center behind the
+   glass, gold core glow, no field lines. liquid.js injects
+   .liquid-rings-bg on index.html only. */
+body.liquid.home-rings{background:#051426}
+.liquid-rings-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#143d6b 0%,#0a2547 45%,#051426 100%)}
+.lr-rings{position:absolute;left:50%;top:46%;width:0;height:0}
+.lr-ring{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid rgba(45,212,191,.95);box-shadow:0 0 14px rgba(45,212,191,.45);animation:lr-expand 4.2s ease-out infinite;will-change:transform,opacity}
+.lr-ring.gold{border-color:rgba(242,193,78,.95);border-width:3.5px;box-shadow:0 0 16px rgba(242,193,78,.5)}
+.lr-ring.thin{border-width:1px}
+.lr-base{position:absolute;left:0;top:0;border-radius:50%;border:1.5px solid rgba(45,212,191,.28)}
+.lr-base.gold{border-color:rgba(242,193,78,.3)}
+.lr-core{position:absolute;left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.34) 0%,rgba(45,212,191,.16) 45%,transparent 70%);animation:lr-core 4.2s ease-in-out infinite}
+.lr-dot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#f2c14e;box-shadow:0 0 18px 6px rgba(242,193,78,.55);animation:lr-core 4.2s ease-in-out infinite}
+@keyframes lr-expand{0%{transform:scale(.35);opacity:.95}65%{opacity:.28}100%{transform:scale(5.2);opacity:0}}
+@keyframes lr-core{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.18);opacity:1}}
+@media(prefers-reduced-motion:reduce){.lr-ring,.lr-core,.lr-dot{animation:none}.lr-ring{opacity:.35}}
 /* LIQUID-GLASS-END */
