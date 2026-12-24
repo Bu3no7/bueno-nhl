@@ -388,8 +388,8 @@ body.liquid.home-rings{background:#051426}
 
 /* CHRISTMAS-WREATH-START temporary skin (Alex picked Wreath Rings D, 2026-12-23;
    remove day after Christmas, Dec 26): rotating wreath + ring pulses behind
-   the glass on every page, snowfall + twinkling lights + mini tree above
-   content but pointer-events none. liquid.js injects .xmas-back/.xmas-front.
+   the glass on every page, snowfall + twinkling lights above content, mini tree behind
+   the glass (small, corner above nav, never covering cards), pointer-events none. liquid.js injects .xmas-back/.xmas-front.
    Removal = delete this block + the liquid.js Christmas section. */
 .xmas-back{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .xmas-front{position:fixed;inset:0;z-index:1040;overflow:hidden;pointer-events:none}
@@ -406,7 +406,7 @@ body.liquid.home-rings{background:#051426}
 .xmas-lights i:nth-child(3n+1){background:#f2c14e;box-shadow:0 0 12px #f2c14e}
 .xmas-lights i:nth-child(3n+2){background:#2dd4bf;box-shadow:0 0 12px #2dd4bf}
 @keyframes xmas-tw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
-.xmas-tree{position:absolute;left:8px;bottom:84px;width:54px;text-align:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.65))}
+.xmas-tree{position:absolute;left:4px;bottom:76px;width:54px;text-align:center;transform:scale(.62);transform-origin:bottom left;opacity:.92;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
 .xmas-tree .xt-star{color:#f2c14e;font-size:18px;line-height:1;animation:xmas-tw 1.4s ease-in-out infinite alternate}
 .xmas-tree .xt-pine{margin:-4px auto 0;width:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:34px solid #14532d}
 .xmas-tree .xt-pine2{margin:-16px auto 0;width:0;border-left:29px solid transparent;border-right:29px solid transparent;border-bottom:38px solid #166534}

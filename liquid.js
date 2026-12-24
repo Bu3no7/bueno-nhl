@@ -79,7 +79,7 @@
     xf.appendChild(lights);
     var tree = document.createElement('div'); tree.className = 'xmas-tree';
     tree.innerHTML = '<div class="xt-star">★</div><div class="xt-pine"></div><div class="xt-pine2"></div><div class="xt-trunk"></div><div class="xt-gift"></div>';
-    xf.appendChild(tree);
+    xb.appendChild(tree); /* behind glass: never covers cards */
     document.body.appendChild(xf);
   }
 
