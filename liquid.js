@@ -108,14 +108,7 @@
 
   /* Hero logo stays the page's existing embedded Gold Ascent image; binary PNGs cannot ride the GitHub snapshot push. */
 
-  var path = location.pathname.split('/').pop() || 'index.html';
-  var nav = document.createElement('nav'); nav.className = 'liquid-bottom-nav'; nav.setAttribute('aria-label', 'Sports');
-  [['index.html','Home'],['nhl.html','NHL'],['nba.html','NBA'],['nfl.html','Football'],['soccer.html','Soccer'],['ufc.html','UFC'],['market-odds.html','Odds']].forEach(function (it) {
-    var a = document.createElement('a'); a.href = it[0]; a.textContent = it[1];
-    if (path === it[0] || (path === '' && it[0] === 'index.html')) a.className = 'on';
-    nav.appendChild(a);
-  });
-  document.body.appendChild(nav);
+  /* Bottom dock = liquid tabs, injected by sports-menu.js (2026-12-24). */
 
   function expandThen(el, go) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
