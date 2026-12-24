@@ -288,7 +288,7 @@
    "td": {
     "any": 0.4187,
     "two": 0.1156,
-    "first": 0.0709
+    "first": 0.0719
    },
    "status": null,
    "injury": null,
@@ -386,51 +386,51 @@
    "pos": "RB",
    "game": "HOU@PHI",
    "td": {
-    "any": 0.3799,
-    "two": 0.1049,
-    "first": 0.0643
+    "any": 0.46,
+    "two": 0.127,
+    "first": 0.079
    },
    "status": null,
    "injury": null,
    "pass": null,
    "rush": {
-    "med": 32.4,
+    "med": 47.0,
     "q": [
-     5.7,
-     12.1,
-     32.4,
-     50.2,
-     59.9
+     8.3,
+     17.5,
+     47.0,
+     72.8,
+     86.9
     ],
-    "p50": 0.2657,
-    "p75": 0.064,
-    "p100": 0.025
+    "p50": 0.4708,
+    "p75": 0.2473,
+    "p100": 0.098
    },
    "rec": {
-    "med": 14.9,
+    "med": 17.9,
     "q": [
      0.0,
-     5.2,
-     14.9,
-     32.0,
-     55.2
+     6.2,
+     17.9,
+     38.4,
+     66.2
     ],
-    "p50": 0.1101,
-    "p75": 0.0432,
-    "p100": 0.0043
+    "p50": 0.0893,
+    "p75": 0.0084,
+    "p100": 0.0003
    },
    "scr": {
-    "med": 50.8,
+    "med": 68.6,
     "q": [
-     15.7,
-     31.4,
-     50.8,
-     72.9,
-     91.1
+     21.2,
+     42.4,
+     68.6,
+     98.4,
+     123.0
     ],
-    "p75": 0.2173,
-    "p100": 0.0809,
-    "p125": 0.0194
+    "p75": 0.4387,
+    "p100": 0.2247,
+    "p125": 0.0871
    },
    "metrics": [
     [
@@ -500,7 +500,7 @@
    "td": {
     "any": 0.3788,
     "two": 0.0607,
-    "first": 0.0641
+    "first": 0.065
    },
    "status": null,
    "injury": null,
@@ -612,7 +612,7 @@
    "td": {
     "any": 0.2928,
     "two": 0.0472,
-    "first": 0.0496
+    "first": 0.0503
    },
    "status": null,
    "injury": null,
@@ -724,7 +724,7 @@
    "td": {
     "any": 0.2895,
     "two": 0.0464,
-    "first": 0.049
+    "first": 0.0497
    },
    "status": null,
    "injury": null,
@@ -836,7 +836,7 @@
    "td": {
     "any": 0.2764,
     "two": 0.0446,
-    "first": 0.0468
+    "first": 0.0475
    },
    "status": null,
    "injury": null,
@@ -948,7 +948,7 @@
    "td": {
     "any": 0.2715,
     "two": 0.0435,
-    "first": 0.046
+    "first": 0.0466
    },
    "status": null,
    "injury": null,
@@ -1060,7 +1060,7 @@
    "td": {
     "any": 0.2709,
     "two": 0.0434,
-    "first": 0.0459
+    "first": 0.0465
    },
    "status": null,
    "injury": null,
@@ -1172,7 +1172,7 @@
    "td": {
     "any": 0.258,
     "two": 0.0198,
-    "first": 0.0437
+    "first": 0.0443
    },
    "status": null,
    "injury": null,
@@ -1284,7 +1284,7 @@
    "td": {
     "any": 0.2421,
     "two": 0.0391,
-    "first": 0.041
+    "first": 0.0416
    },
    "status": null,
    "injury": null,
@@ -1396,7 +1396,7 @@
    "td": {
     "any": 0.2238,
     "two": 0.0373,
-    "first": 0.0379
+    "first": 0.0384
    },
    "status": null,
    "injury": null,
@@ -1469,7 +1469,7 @@
    "td": {
     "any": 0.2209,
     "two": 0.0144,
-    "first": 0.0374
+    "first": 0.0379
    },
    "status": null,
    "injury": null,
@@ -1572,106 +1572,6 @@
    }
   },
   {
-   "key": "p4429939",
-   "espnId": "4429939",
-   "name": "Jawhar Jordan",
-   "team": "HOU",
-   "pos": "RB",
-   "game": "HOU@PHI",
-   "td": {
-    "any": 0.2059,
-    "two": 0.0343,
-    "first": 0.0349
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 34.3,
-    "q": [
-     6.2,
-     12.3,
-     34.3,
-     47.2,
-     57.2
-    ],
-    "p50": 0.2456,
-    "p75": 0.0516,
-    "p100": 0.0
-   },
-   "rec": {
-    "med": 9.6,
-    "q": [
-     0.0,
-     3.0,
-     9.6,
-     13.1,
-     27.2
-    ],
-    "p50": 0.0,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 39.2,
-    "q": [
-     10.9,
-     26.1,
-     39.2,
-     74.2,
-     101.6
-    ],
-    "p75": 0.2295,
-    "p100": 0.1148,
-    "p125": 0.0516
-   },
-   "metrics": [
-    [
-     "39%",
-     "Snap share (last 3)"
-    ],
-    [
-     "1.1",
-     "Red-zone touches per game"
-    ],
-    [
-     "10.8",
-     "Touches per game"
-    ],
-    [
-     "9%",
-     "Share of team TDs"
-    ],
-    [
-     "0.86x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.383,
-    "games": [
-     {
-      "wk": 6,
-      "opp": "JAX",
-      "snap": 0.22,
-      "role": 0.24
-     },
-     {
-      "wk": 14,
-      "opp": "WSH",
-      "snap": 0.5,
-      "role": 0.444
-     },
-     {
-      "wk": 15,
-      "opp": "JAX",
-      "snap": 0.43,
-      "role": 0.417
-     }
-    ]
-   }
-  },
-  {
    "key": "p4366031",
    "espnId": "4366031",
    "name": "Tank Dell",
@@ -1681,7 +1581,7 @@
    "td": {
     "any": 0.2056,
     "two": 0.0158,
-    "first": 0.0348
+    "first": 0.0353
    },
    "status": "Questionable",
    "injury": "abdomen",
@@ -1793,7 +1693,7 @@
    "td": {
     "any": 0.1948,
     "two": 0.015,
-    "first": 0.033
+    "first": 0.0334
    },
    "status": null,
    "injury": null,
@@ -1903,51 +1803,51 @@
    "pos": "RB",
    "game": "HOU@PHI",
    "td": {
-    "any": 0.1789,
-    "two": 0.0298,
-    "first": 0.0303
+    "any": 0.2249,
+    "two": 0.0375,
+    "first": 0.0386
    },
    "status": null,
    "injury": null,
    "pass": null,
    "rush": {
-    "med": 17.2,
+    "med": 26.7,
     "q": [
-     1.2,
-     8.1,
-     17.2,
-     38.3,
-     74.2
+     1.9,
+     12.6,
+     26.7,
+     59.4,
+     115.0
     ],
-    "p50": 0.1888,
-    "p75": 0.0786,
-    "p100": 0.0081
+    "p50": 0.2509,
+    "p75": 0.0819,
+    "p100": 0.0173
    },
    "rec": {
-    "med": 1.4,
+    "med": 1.8,
     "q": [
-     -1.6,
+     -2.1,
      0.0,
-     1.4,
-     15.0,
-     25.4
+     1.8,
+     19.5,
+     33.0
     ],
-    "p50": 0.0333,
+    "p50": 0.0004,
     "p75": 0.0,
     "p100": 0.0
    },
    "scr": {
-    "med": 32.3,
+    "med": 45.2,
     "q": [
-     2.6,
-     13.0,
-     32.3,
-     61.0,
-     105.0
+     3.6,
+     18.2,
+     45.2,
+     85.4,
+     147.0
     ],
-    "p75": 0.1937,
-    "p100": 0.118,
-    "p125": 0.0555
+    "p75": 0.2748,
+    "p100": 0.1356,
+    "p125": 0.0546
    },
    "metrics": [
     [
@@ -2011,7 +1911,7 @@
    "td": {
     "any": 0.1667,
     "two": 0.0108,
-    "first": 0.0282
+    "first": 0.0286
    },
    "status": null,
    "injury": null,
@@ -2119,7 +2019,7 @@
    "td": {
     "any": 0.1567,
     "two": 0.0322,
-    "first": 0.0265,
+    "first": 0.0269,
     "passTd": 0.7803
    },
    "status": null,
@@ -2236,7 +2136,7 @@
    "td": {
     "any": 0.1481,
     "two": 0.0097,
-    "first": 0.0251
+    "first": 0.0254
    },
    "status": null,
    "injury": null,
@@ -2312,7 +2212,7 @@
    "td": {
     "any": 0.1321,
     "two": 0.022,
-    "first": 0.0224
+    "first": 0.0227
    },
    "status": null,
    "injury": null,
@@ -2373,7 +2273,7 @@
    "td": {
     "any": 0.1216,
     "two": 0.0079,
-    "first": 0.0206
+    "first": 0.0209
    },
    "status": null,
    "injury": null,
@@ -2445,7 +2345,7 @@
    "td": {
     "any": 0.1157,
     "two": 0.0088,
-    "first": 0.0196
+    "first": 0.0199
    },
    "status": null,
    "injury": null,
@@ -2557,7 +2457,7 @@
    "td": {
     "any": 0.0996,
     "two": 0.0204,
-    "first": 0.0169,
+    "first": 0.0171,
     "passTd": 0.6747
    },
    "status": null,
@@ -2646,7 +2546,7 @@
    "td": {
     "any": 0.0852,
     "two": 0.0056,
-    "first": 0.0144
+    "first": 0.0146
    },
    "status": null,
    "injury": null,
@@ -2722,7 +2622,7 @@
    "td": {
     "any": 0.085,
     "two": 0.0065,
-    "first": 0.0144
+    "first": 0.0146
    },
    "status": null,
    "injury": null,
@@ -2776,7 +2676,7 @@
    "td": {
     "any": 0.0733,
     "two": 0.0047,
-    "first": 0.0124
+    "first": 0.0126
    },
    "status": null,
    "injury": null,
@@ -2852,7 +2752,7 @@
    "td": {
     "any": 0.0696,
     "two": 0.0054,
-    "first": 0.0118
+    "first": 0.0119
    },
    "status": null,
    "injury": null,
@@ -2889,7 +2789,7 @@
    "td": {
     "any": 0.0658,
     "two": 0.0051,
-    "first": 0.0111
+    "first": 0.0113
    },
    "status": null,
    "injury": null,
@@ -2943,7 +2843,7 @@
    "td": {
     "any": 0.0539,
     "two": 0.0111,
-    "first": 0.0091,
+    "first": 0.0093,
     "passTd": 0.55
    },
    "status": null,
@@ -3001,7 +2901,7 @@
    "td": {
     "any": 0.0476,
     "two": 0.0037,
-    "first": 0.0081
+    "first": 0.0082
    },
    "status": null,
    "injury": null,
@@ -49377,6 +49277,15 @@
  ],
  "inactives": [
   {
+   "name": "Jawhar Jordan",
+   "team": "HOU",
+   "pos": "RB",
+   "game": "HOU@PHI",
+   "espnId": "4429939",
+   "status": "Inactive",
+   "injury": "practice squad, not elevated"
+  },
+  {
    "name": "Marlin Klein",
    "team": "HOU",
    "pos": "TE",
@@ -49797,5 +49706,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-24T21:57:11Z"
+ "statusUpdatedAt": "2026-12-24T23:04:23Z"
 }

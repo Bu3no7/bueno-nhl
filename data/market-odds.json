@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-24T23:00:49Z",
+ "builtAt": "2026-12-24T23:04:29Z",
  "date": "2026-12-24",
  "books": [
   {
@@ -177,6 +177,39 @@
      "label": "Anytime TD",
      "rows": [
       {
+       "name": "Woody Marks",
+       "team": "HOU",
+       "gameId": "401873140",
+       "modelP": 0.46,
+       "fair": "+117",
+       "bestBook": "Kalshi",
+       "bestOdds": "+156",
+       "prices": {
+        "kalshi": "+156",
+        "novig": "+150",
+        "polymarket": "+150",
+        "px": "+148",
+        "tsb": "+145",
+        "bally": "+140",
+        "bwy": "+140",
+        "bov": "+140",
+        "dk": "+140",
+        "fd": "+140",
+        "ub": "+140",
+        "parx": "+140",
+        "dkp": "+138",
+        "mgm": "+135",
+        "brs": "+135",
+        "fan": "+135",
+        "fliff": "+135",
+        "onyx": "+135",
+        "b105": "+133",
+        "pin": "+133",
+        "bol": "+130",
+        "hr": "+130"
+       }
+      },
+      {
        "name": "Tank Bigsby",
        "team": "PHI",
        "gameId": "401873140",
@@ -208,39 +241,6 @@
         "ub": "+143",
         "parx": "+143",
         "brs": "+140"
-       }
-      },
-      {
-       "name": "Woody Marks",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.3799,
-       "fair": "+163",
-       "bestBook": "Kalshi",
-       "bestOdds": "+156",
-       "prices": {
-        "kalshi": "+156",
-        "novig": "+150",
-        "polymarket": "+150",
-        "px": "+148",
-        "tsb": "+145",
-        "bally": "+140",
-        "bwy": "+140",
-        "bov": "+140",
-        "dk": "+140",
-        "fd": "+140",
-        "ub": "+140",
-        "parx": "+140",
-        "dkp": "+138",
-        "mgm": "+135",
-        "brs": "+135",
-        "fan": "+135",
-        "fliff": "+135",
-        "onyx": "+135",
-        "b105": "+133",
-        "pin": "+133",
-        "bol": "+130",
-        "hr": "+130"
        }
       },
       {
@@ -505,6 +505,36 @@
        }
       },
       {
+       "name": "Emari Demercado",
+       "team": "HOU",
+       "gameId": "401873140",
+       "modelP": 0.2249,
+       "fair": "+345",
+       "bestBook": "Kalshi",
+       "bestOdds": "+1011",
+       "prices": {
+        "kalshi": "+1011",
+        "polymarket": "+1011",
+        "novig": "+953",
+        "dkp": "+947",
+        "px": "+920",
+        "fd": "+800",
+        "dk": "+750",
+        "fan": "+750",
+        "onyx": "+750",
+        "tsb": "+750",
+        "fliff": "+735",
+        "bov": "+725",
+        "mgm": "+700",
+        "rebet": "+660",
+        "hr": "+650",
+        "bally": "+575",
+        "brs": "+575",
+        "ub": "+575",
+        "parx": "+575"
+       }
+      },
+      {
        "name": "Carson Steele",
        "team": "PHI",
        "gameId": "401873140",
@@ -554,22 +584,6 @@
         "dkp": "+947",
         "fliff": "+830",
         "bwy": "+800"
-       }
-      },
-      {
-       "name": "Jawhar Jordan",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.2059,
-       "fair": "+386",
-       "bestBook": "Kalshi",
-       "bestOdds": "+376",
-       "prices": {
-        "kalshi": "+376",
-        "novig": "+365",
-        "px": "+365",
-        "dkp": "+346",
-        "rebet": "+330"
        }
       },
       {
@@ -633,36 +647,6 @@
         "dk": "+1000",
         "fliff": "+855",
         "bwy": "+750"
-       }
-      },
-      {
-       "name": "Emari Demercado",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.1789,
-       "fair": "+459",
-       "bestBook": "Kalshi",
-       "bestOdds": "+1011",
-       "prices": {
-        "kalshi": "+1011",
-        "polymarket": "+1011",
-        "novig": "+953",
-        "dkp": "+947",
-        "px": "+920",
-        "fd": "+800",
-        "dk": "+750",
-        "fan": "+750",
-        "onyx": "+750",
-        "tsb": "+750",
-        "fliff": "+735",
-        "bov": "+725",
-        "mgm": "+700",
-        "rebet": "+660",
-        "hr": "+650",
-        "bally": "+575",
-        "brs": "+575",
-        "ub": "+575",
-        "parx": "+575"
        }
       },
       {
@@ -1002,6 +986,35 @@
      "label": "2+ TDs",
      "rows": [
       {
+       "name": "Woody Marks",
+       "team": "HOU",
+       "gameId": "401873140",
+       "modelP": 0.127,
+       "fair": "+687",
+       "bestBook": "Kalshi",
+       "bestOdds": "+1011",
+       "prices": {
+        "kalshi": "+1011",
+        "polymarket": "+1011",
+        "bov": "+1000",
+        "dk": "+1000",
+        "tsb": "+1000",
+        "novig": "+953",
+        "px": "+950",
+        "fd": "+950",
+        "dkp": "+947",
+        "onyx": "+947",
+        "bally": "+900",
+        "brs": "+900",
+        "fan": "+900",
+        "ub": "+900",
+        "parx": "+900",
+        "hr": "+800",
+        "mgm": "+775",
+        "bwy": "+700"
+       }
+      },
+      {
        "name": "Tank Bigsby",
        "team": "PHI",
        "gameId": "401873140",
@@ -1030,35 +1043,6 @@
         "ub": "+950",
         "parx": "+950",
         "bwy": "+800"
-       }
-      },
-      {
-       "name": "Woody Marks",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.1049,
-       "fair": "+853",
-       "bestBook": "Kalshi",
-       "bestOdds": "+1011",
-       "prices": {
-        "kalshi": "+1011",
-        "polymarket": "+1011",
-        "bov": "+1000",
-        "dk": "+1000",
-        "tsb": "+1000",
-        "novig": "+953",
-        "px": "+950",
-        "fd": "+950",
-        "dkp": "+947",
-        "onyx": "+947",
-        "bally": "+900",
-        "brs": "+900",
-        "fan": "+900",
-        "ub": "+900",
-        "parx": "+900",
-        "hr": "+800",
-        "mgm": "+775",
-        "bwy": "+700"
        }
       },
       {
@@ -1254,6 +1238,33 @@
        }
       },
       {
+       "name": "Emari Demercado",
+       "team": "HOU",
+       "gameId": "401873140",
+       "modelP": 0.0375,
+       "fair": "+2567",
+       "bestBook": "FanDuel",
+       "bestOdds": "+10000",
+       "prices": {
+        "fd": "+10000",
+        "kalshi": "+9900",
+        "polymarket": "+9900",
+        "rebet": "+9500",
+        "dkp": "+9369",
+        "bov": "+9000",
+        "dk": "+9000",
+        "fan": "+9000",
+        "onyx": "+9000",
+        "bally": "+6600",
+        "brs": "+6600",
+        "ub": "+6600",
+        "parx": "+6600",
+        "mgm": "+5000",
+        "tsb": "+5000",
+        "px": "+4900"
+       }
+      },
+      {
        "name": "Carson Steele",
        "team": "PHI",
        "gameId": "401873140",
@@ -1264,23 +1275,6 @@
        "prices": {
         "dkp": "+3004",
         "px": "+1801"
-       }
-      },
-      {
-       "name": "Jawhar Jordan",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.0343,
-       "fair": "+2815",
-       "bestBook": "bet365",
-       "bestOdds": "+4000",
-       "prices": {
-        "bet365": "+4000",
-        "kalshi": "+3233",
-        "novig": "+3233",
-        "rebet": "+3200",
-        "px": "+2298",
-        "dkp": "+1249"
        }
       },
       {
@@ -1310,33 +1304,6 @@
         "polymarket": "+4900",
         "dkp": "+4532",
         "bwy": "+1800"
-       }
-      },
-      {
-       "name": "Emari Demercado",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.0298,
-       "fair": "+3256",
-       "bestBook": "FanDuel",
-       "bestOdds": "+10000",
-       "prices": {
-        "fd": "+10000",
-        "kalshi": "+9900",
-        "polymarket": "+9900",
-        "rebet": "+9500",
-        "dkp": "+9369",
-        "bov": "+9000",
-        "dk": "+9000",
-        "fan": "+9000",
-        "onyx": "+9000",
-        "bally": "+6600",
-        "brs": "+6600",
-        "ub": "+6600",
-        "parx": "+6600",
-        "mgm": "+5000",
-        "tsb": "+5000",
-        "px": "+4900"
        }
       },
       {
@@ -1676,7 +1643,7 @@
   }
  },
  "notes": [
-  "Built 2026-12-24 23:00 UTC for the 2026-12-24 slate (all times MST). Sources: NHL priced slate logo-work/cards-2026-12-24/priced-2026-12-24.json; BestBook sidecars nhl/nba/nfl-bestbook.json (BestBook builder, step 2b \u2014 bet365 merged in from the SmartPicks feed); NBA capture nba-model/captures/2026-12-24.json; NFL weekly bundle. Moneyline and NHL extra markets pulled fresh from BestBook at build time (live=true on every call).",
+  "Built 2026-12-24 23:04 UTC for the 2026-12-24 slate (all times MST). Sources: NHL priced slate logo-work/cards-2026-12-24/priced-2026-12-24.json; BestBook sidecars nhl/nba/nfl-bestbook.json (BestBook builder, step 2b \u2014 bet365 merged in from the SmartPicks feed); NBA capture nba-model/captures/2026-12-24.json; NFL weekly bundle. Moneyline and NHL extra markets pulled fresh from BestBook at build time (live=true on every call).",
   "NHL moneyline modelWinPct is an expected-goals share, NOT a calibrated win probability (no NHL slate built today).",
   "NFL moneyline modelWinPct comes from the bundle's game model.",
   "NBA moneyline modelWinPct comes from the capture's projected win% per game (games[].proj.homeWinP / awayWinP).",

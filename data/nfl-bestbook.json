@@ -926,114 +926,6 @@
     }
    }
   },
-  "4429939": {
-   "ATD": {
-    "pills": [
-     {
-      "id": "kalshi",
-      "book": "Kalshi",
-      "odds": "+376",
-      "dec": 4.7619
-     },
-     {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+365",
-      "dec": 4.6512
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+365",
-      "dec": 4.649
-     },
-     {
-      "id": "propbuilder",
-      "book": "propbuilder",
-      "odds": "+350",
-      "dec": 4.5
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+346",
-      "dec": 4.46
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+335",
-      "dec": 4.3478
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+330",
-      "dec": 4.3
-     }
-    ],
-    "our": 0.2059,
-    "book": "Kalshi",
-    "odds": "+376",
-    "dec": 4.7619
-   },
-   "P2TD": {
-    "pills": [
-     {
-      "id": "bet365",
-      "book": "bet365",
-      "odds": "+4000",
-      "dec": 41.0
-     },
-     {
-      "id": "propbuilder",
-      "book": "propbuilder",
-      "odds": "+3400",
-      "dec": 35.0
-     },
-     {
-      "id": "kalshi",
-      "book": "Kalshi",
-      "odds": "+3233",
-      "dec": 33.3333
-     },
-     {
-      "id": "novig",
-      "book": "Novig",
-      "odds": "+3233",
-      "dec": 33.3333
-     },
-     {
-      "id": "rebet",
-      "book": "Rebet",
-      "odds": "+3200",
-      "dec": 33.0
-     },
-     {
-      "id": "px",
-      "book": "ProphetX",
-      "odds": "+2298",
-      "dec": 23.9808
-     },
-     {
-      "id": "novigp",
-      "book": "Novig",
-      "odds": "+1718",
-      "dec": 18.1818
-     },
-     {
-      "id": "dkp",
-      "book": "DK Predictions",
-      "odds": "+1249",
-      "dec": 13.49
-     }
-    ],
-    "our": 0.0343,
-    "book": "bet365",
-    "odds": "+4000",
-    "dec": 41.0
-   }
-  },
   "4686422": {
    "ATD": {
     "pills": [
@@ -1971,7 +1863,7 @@
       "dec": 2.3
      }
     ],
-    "our": 0.3799,
+    "our": 0.46,
     "book": "Kalshi",
     "odds": "+156",
     "dec": 2.5641
@@ -2099,7 +1991,7 @@
       "dec": 8.0
      }
     ],
-    "our": 0.1049,
+    "our": 0.127,
     "book": "Kalshi",
     "odds": "+1011",
     "dec": 11.1111
@@ -4719,7 +4611,7 @@
       "dec": 6.75
      }
     ],
-    "our": 0.1789,
+    "our": 0.2249,
     "book": "Kalshi",
     "odds": "+1011",
     "dec": 11.1111
@@ -4829,7 +4721,7 @@
       "dec": 50.0
      }
     ],
-    "our": 0.0298,
+    "our": 0.0375,
     "book": "FanDuel",
     "odds": "+10000",
     "dec": 101.0
