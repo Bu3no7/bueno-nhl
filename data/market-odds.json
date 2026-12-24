@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-24T17:54:21Z",
+ "builtAt": "2026-12-24T21:57:15Z",
  "date": "2026-12-24",
  "books": [
   {
@@ -177,6 +177,36 @@
      "label": "Anytime TD",
      "rows": [
       {
+       "name": "Tank Bigsby",
+       "team": "PHI",
+       "gameId": "401873140",
+       "modelP": 0.4187,
+       "fair": "+139",
+       "bestBook": "Novig",
+       "bestOdds": "+199",
+       "prices": {
+        "novig": "+199",
+        "mgm": "+195",
+        "kalshi": "+194",
+        "polymarket": "+194",
+        "px": "+186",
+        "bwy": "+185",
+        "fd": "+185",
+        "bov": "+180",
+        "dk": "+180",
+        "dkp": "+178",
+        "b105": "+175",
+        "fan": "+175",
+        "hr": "+175",
+        "onyx": "+175",
+        "pin": "+175",
+        "tsb": "+175",
+        "bol": "+170",
+        "fliff": "+160",
+        "rebet": "+137"
+       }
+      },
+      {
        "name": "Woody Marks",
        "team": "HOU",
        "gameId": "401873140",
@@ -236,6 +266,35 @@
        }
       },
       {
+       "name": "Dallas Goedert",
+       "team": "PHI",
+       "gameId": "401873140",
+       "modelP": 0.2928,
+       "fair": "+242",
+       "bestBook": "Novig",
+       "bestOdds": "+641",
+       "prices": {
+        "novig": "+641",
+        "kalshi": "+614",
+        "px": "+610",
+        "bov": "+600",
+        "dk": "+600",
+        "fd": "+600",
+        "fan": "+600",
+        "onyx": "+600",
+        "tsb": "+600",
+        "dkp": "+571",
+        "hr": "+550",
+        "bol": "+500",
+        "bwy": "+500",
+        "fliff": "+485",
+        "mgm": "+475",
+        "b105": "+454",
+        "pin": "+454",
+        "rebet": "+410"
+       }
+      },
+      {
        "name": "Marvin Harrison Jr.",
        "team": "HOU",
        "gameId": "401873140",
@@ -266,35 +325,6 @@
        }
       },
       {
-       "name": "Dallas Goedert",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.2795,
-       "fair": "+258",
-       "bestBook": "Novig",
-       "bestOdds": "+641",
-       "prices": {
-        "novig": "+641",
-        "kalshi": "+614",
-        "px": "+610",
-        "bov": "+600",
-        "dk": "+600",
-        "fd": "+600",
-        "fan": "+600",
-        "onyx": "+600",
-        "tsb": "+600",
-        "dkp": "+571",
-        "hr": "+550",
-        "bol": "+500",
-        "bwy": "+500",
-        "fliff": "+485",
-        "mgm": "+475",
-        "b105": "+454",
-        "pin": "+454",
-        "rebet": "+410"
-       }
-      },
-      {
        "name": "Dalton Schultz",
        "team": "HOU",
        "gameId": "401873140",
@@ -322,48 +352,6 @@
         "rebet": "+370",
         "fliff": "+365",
         "bwy": "+350"
-       }
-      },
-      {
-       "name": "Tank Bigsby",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.2757,
-       "fair": "+263",
-       "bestBook": "Novig",
-       "bestOdds": "+199",
-       "prices": {
-        "novig": "+199",
-        "mgm": "+195",
-        "kalshi": "+194",
-        "polymarket": "+194",
-        "px": "+186",
-        "bwy": "+185",
-        "fd": "+185",
-        "bov": "+180",
-        "dk": "+180",
-        "dkp": "+178",
-        "b105": "+175",
-        "fan": "+175",
-        "hr": "+175",
-        "onyx": "+175",
-        "pin": "+175",
-        "tsb": "+175",
-        "bol": "+170",
-        "fliff": "+160",
-        "rebet": "+137"
-       }
-      },
-      {
-       "name": "Saquon Barkley",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.2741,
-       "fair": "+265",
-       "bestBook": "BetMGM",
-       "bestOdds": "+155",
-       "prices": {
-        "mgm": "+155"
        }
       },
       {
@@ -400,8 +388,8 @@
        "name": "DeVonta Smith",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.2584,
-       "fair": "+287",
+       "modelP": 0.2709,
+       "fair": "+269",
        "bestBook": "Kalshi",
        "bestOdds": "+270",
        "prices": {
@@ -430,8 +418,8 @@
        "name": "Makai Lemon",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.246,
-       "fair": "+307",
+       "modelP": 0.258,
+       "fair": "+288",
        "bestBook": "Kalshi",
        "bestOdds": "+669",
        "prices": {
@@ -457,23 +445,11 @@
        }
       },
       {
-       "name": "Will Shipley",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.243,
-       "fair": "+312",
-       "bestBook": "Polymarket",
-       "bestOdds": "+355",
-       "prices": {
-        "polymarket": "+355"
-       }
-      },
-      {
        "name": "Zach Ertz",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.2307,
-       "fair": "+333",
+       "modelP": 0.2421,
+       "fair": "+313",
        "bestBook": "Kalshi",
        "bestOdds": "+2400",
        "prices": {
@@ -631,8 +607,8 @@
        "name": "Eli Stowers",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.1585,
-       "fair": "+531",
+       "modelP": 0.1667,
+       "fair": "+500",
        "bestBook": "Kalshi",
        "bestOdds": "+1150",
        "prices": {
@@ -683,18 +659,6 @@
        }
       },
       {
-       "name": "Marlin Klein",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.1561,
-       "fair": "+541",
-       "bestBook": "ProphetX",
-       "bestOdds": "+900",
-       "prices": {
-        "px": "+900"
-       }
-      },
-      {
        "name": "Cade Stover",
        "team": "HOU",
        "gameId": "401873140",
@@ -722,15 +686,28 @@
        }
       },
       {
-       "name": "Darius Cooper",
+       "name": "AJ Dillon",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.1225,
-       "fair": "+716",
-       "bestBook": "DraftKings",
-       "bestOdds": "+600",
+       "modelP": 0.1321,
+       "fair": "+657",
+       "bestBook": "BetMGM",
+       "bestOdds": "+950",
        "prices": {
-        "dk": "+600"
+        "mgm": "+950",
+        "px": "+940",
+        "bov": "+900",
+        "dk": "+900",
+        "fd": "+900",
+        "fan": "+900",
+        "kalshi": "+900",
+        "novig": "+900",
+        "onyx": "+900",
+        "dkp": "+835",
+        "rebet": "+820",
+        "hr": "+800",
+        "tsb": "+800",
+        "fliff": "+770"
        }
       },
       {
@@ -763,8 +740,8 @@
        "name": "Elijah Moore",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.1098,
-       "fair": "+811",
+       "modelP": 0.1157,
+       "fair": "+764",
        "bestBook": "FanDuel",
        "bestOdds": "+1400",
        "prices": {
@@ -787,36 +764,11 @@
        }
       },
       {
-       "name": "AJ Dillon",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.1057,
-       "fair": "+846",
-       "bestBook": "BetMGM",
-       "bestOdds": "+950",
-       "prices": {
-        "mgm": "+950",
-        "px": "+940",
-        "bov": "+900",
-        "dk": "+900",
-        "fd": "+900",
-        "fan": "+900",
-        "kalshi": "+900",
-        "novig": "+900",
-        "onyx": "+900",
-        "dkp": "+835",
-        "rebet": "+820",
-        "hr": "+800",
-        "tsb": "+800",
-        "fliff": "+770"
-       }
-      },
-      {
        "name": "Tanner McKee",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0945,
-       "fair": "+958",
+       "modelP": 0.0996,
+       "fair": "+904",
        "bestBook": "BetMGM",
        "bestOdds": "+1150",
        "prices": {
@@ -842,8 +794,8 @@
        "name": "Johnny Mundt",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0808,
-       "fair": "+1138",
+       "modelP": 0.0852,
+       "fair": "+1074",
        "bestBook": "DK Predictions",
        "bestOdds": "+4532",
        "prices": {
@@ -867,8 +819,8 @@
        "name": "Grant Calcaterra",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0695,
-       "fair": "+1339",
+       "modelP": 0.0733,
+       "fair": "+1264",
        "bestBook": "DK Predictions",
        "bestOdds": "+4532",
        "prices": {
@@ -915,8 +867,8 @@
        "name": "Britain Covey",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0451,
-       "fair": "+2117",
+       "modelP": 0.0476,
+       "fair": "+2001",
        "bestBook": "DraftKings",
        "bestOdds": "+3500",
        "prices": {
@@ -942,36 +894,11 @@
      "label": "2+ TDs",
      "rows": [
       {
-       "name": "Woody Marks",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.1049,
-       "fair": "+853",
-       "bestBook": "ProphetX",
-       "bestOdds": "+1349",
-       "prices": {
-        "px": "+1349",
-        "kalshi": "+1329",
-        "novig": "+1329",
-        "polymarket": "+1329",
-        "bov": "+1300",
-        "dk": "+1300",
-        "fd": "+1300",
-        "onyx": "+1300",
-        "tsb": "+1300",
-        "dkp": "+1249",
-        "fan": "+1200",
-        "hr": "+1200",
-        "mgm": "+1150",
-        "bwy": "+900"
-       }
-      },
-      {
        "name": "Tank Bigsby",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0761,
-       "fair": "+1214",
+       "modelP": 0.1156,
+       "fair": "+765",
        "bestBook": "bet365",
        "bestOdds": "+1800",
        "prices": {
@@ -994,15 +921,28 @@
        }
       },
       {
-       "name": "Saquon Barkley",
-       "team": "PHI",
+       "name": "Woody Marks",
+       "team": "HOU",
        "gameId": "401873140",
-       "modelP": 0.0757,
-       "fair": "+1221",
-       "bestBook": "bet365",
-       "bestOdds": "+1200",
+       "modelP": 0.1049,
+       "fair": "+853",
+       "bestBook": "ProphetX",
+       "bestOdds": "+1349",
        "prices": {
-        "bet365": "+1200"
+        "px": "+1349",
+        "kalshi": "+1329",
+        "novig": "+1329",
+        "polymarket": "+1329",
+        "bov": "+1300",
+        "dk": "+1300",
+        "fd": "+1300",
+        "onyx": "+1300",
+        "tsb": "+1300",
+        "dkp": "+1249",
+        "fan": "+1200",
+        "hr": "+1200",
+        "mgm": "+1150",
+        "bwy": "+900"
        }
       },
       {
@@ -1032,6 +972,30 @@
        }
       },
       {
+       "name": "Dallas Goedert",
+       "team": "PHI",
+       "gameId": "401873140",
+       "modelP": 0.0472,
+       "fair": "+2019",
+       "bestBook": "FanDuel",
+       "bestOdds": "+8000",
+       "prices": {
+        "fd": "+8000",
+        "fan": "+8000",
+        "bet365": "+8000",
+        "bov": "+7000",
+        "dk": "+7000",
+        "onyx": "+7000",
+        "tsb": "+5000",
+        "kalshi": "+4900",
+        "rebet": "+4600",
+        "dkp": "+4532",
+        "mgm": "+4000",
+        "px": "+3301",
+        "bwy": "+1800"
+       }
+      },
+      {
        "name": "Marvin Harrison Jr.",
        "team": "HOU",
        "gameId": "401873140",
@@ -1055,30 +1019,6 @@
         "mgm": "+3000",
         "px": "+2749",
         "bwy": "+1600"
-       }
-      },
-      {
-       "name": "Dallas Goedert",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.0451,
-       "fair": "+2117",
-       "bestBook": "FanDuel",
-       "bestOdds": "+8000",
-       "prices": {
-        "fd": "+8000",
-        "fan": "+8000",
-        "bet365": "+8000",
-        "bov": "+7000",
-        "dk": "+7000",
-        "onyx": "+7000",
-        "tsb": "+5000",
-        "kalshi": "+4900",
-        "rebet": "+4600",
-        "dkp": "+4532",
-        "mgm": "+4000",
-        "px": "+3301",
-        "bwy": "+1800"
        }
       },
       {
@@ -1136,8 +1076,8 @@
        "name": "DeVonta Smith",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0414,
-       "fair": "+2315",
+       "modelP": 0.0434,
+       "fair": "+2204",
        "bestBook": "Novig",
        "bestOdds": "+2603",
        "prices": {
@@ -1159,23 +1099,11 @@
        }
       },
       {
-       "name": "Will Shipley",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.0405,
-       "fair": "+2369",
-       "bestBook": "bet365",
-       "bestOdds": "+5000",
-       "prices": {
-        "bet365": "+5000"
-       }
-      },
-      {
        "name": "Zach Ertz",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0373,
-       "fair": "+2581",
+       "modelP": 0.0391,
+       "fair": "+2458",
        "bestBook": "BetMGM",
        "bestOdds": "+5000",
        "prices": {
@@ -1249,11 +1177,32 @@
        }
       },
       {
+       "name": "AJ Dillon",
+       "team": "PHI",
+       "gameId": "401873140",
+       "modelP": 0.022,
+       "fair": "+4445",
+       "bestBook": "DraftKings",
+       "bestOdds": "+10000",
+       "prices": {
+        "bov": "+10000",
+        "dk": "+10000",
+        "fd": "+10000",
+        "fan": "+10000",
+        "onyx": "+10000",
+        "kalshi": "+9900",
+        "dkp": "+9369",
+        "mgm": "+5000",
+        "px": "+4900",
+        "tsb": "+4000"
+       }
+      },
+      {
        "name": "Tanner McKee",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0194,
-       "fair": "+5055",
+       "modelP": 0.0204,
+       "fair": "+4802",
        "bestBook": "BetMGM",
        "bestOdds": "+10000",
        "prices": {
@@ -1267,8 +1216,8 @@
        "name": "Makai Lemon",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0189,
-       "fair": "+5191",
+       "modelP": 0.0198,
+       "fair": "+4951",
        "bestBook": "bet365",
        "bestOdds": "+10000",
        "prices": {
@@ -1287,27 +1236,6 @@
         "px": "+4900",
         "dkp": "+4532",
         "bwy": "+1800"
-       }
-      },
-      {
-       "name": "AJ Dillon",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.0176,
-       "fair": "+5582",
-       "bestBook": "DraftKings",
-       "bestOdds": "+10000",
-       "prices": {
-        "bov": "+10000",
-        "dk": "+10000",
-        "fd": "+10000",
-        "fan": "+10000",
-        "onyx": "+10000",
-        "kalshi": "+9900",
-        "dkp": "+9369",
-        "mgm": "+5000",
-        "px": "+4900",
-        "tsb": "+4000"
        }
       },
       {
@@ -1372,8 +1300,8 @@
        "name": "Eli Stowers",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0103,
-       "fair": "+9609",
+       "modelP": 0.0108,
+       "fair": "+9159",
        "bestBook": "Kalshi",
        "bestOdds": "+9900",
        "prices": {
@@ -1384,18 +1312,6 @@
         "tsb": "+6000",
         "mgm": "+5000",
         "bwy": "+1800"
-       }
-      },
-      {
-       "name": "Marlin Klein",
-       "team": "HOU",
-       "gameId": "401873140",
-       "modelP": 0.0102,
-       "fair": "+9704",
-       "bestBook": "ProphetX",
-       "bestOdds": "+2749",
-       "prices": {
-        "px": "+2749"
        }
       },
       {
@@ -1415,24 +1331,11 @@
        }
       },
       {
-       "name": "Darius Cooper",
-       "team": "PHI",
-       "gameId": "401873140",
-       "modelP": 0.0094,
-       "fair": "+10538",
-       "bestBook": "bet365",
-       "bestOdds": "+10000",
-       "prices": {
-        "bet365": "+10000",
-        "px": "+1900"
-       }
-      },
-      {
        "name": "Elijah Moore",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0084,
-       "fair": "+11805",
+       "modelP": 0.0088,
+       "fair": "+11264",
        "bestBook": "theScore",
        "bestOdds": "+7500",
        "prices": {
@@ -1461,8 +1364,8 @@
        "name": "Johnny Mundt",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0053,
-       "fair": "+18768",
+       "modelP": 0.0056,
+       "fair": "+17757",
        "bestBook": "theScore",
        "bestOdds": "+10000",
        "prices": {
@@ -1489,8 +1392,8 @@
        "name": "Grant Calcaterra",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0045,
-       "fair": "+22122",
+       "modelP": 0.0047,
+       "fair": "+21177",
        "bestBook": "theScore",
        "bestOdds": "+10000",
        "prices": {
@@ -1502,8 +1405,8 @@
        "name": "Britain Covey",
        "team": "PHI",
        "gameId": "401873140",
-       "modelP": 0.0035,
-       "fair": "+28471",
+       "modelP": 0.0037,
+       "fair": "+26927",
        "bestBook": "theScore",
        "bestOdds": "+7500",
        "prices": {
@@ -1524,59 +1427,67 @@
       "gameId": "401873140",
       "modelWinPct": 0.5835,
       "bestBook": "Polymarket",
-      "bestOdds": "-268",
+      "bestOdds": "-264",
       "prices": {
        "stake": "-333",
-       "bol": "-325",
-       "pin": "-288",
-       "b105": "-288",
-       "dk": "-305",
+       "bol": "-292",
+       "pin": "-282",
+       "b105": "-282",
+       "brs": "-335",
+       "dk": "-296",
        "s888": "-300",
        "hr": "-350",
        "bwy": "-300",
-       "bov": "-300",
-       "mgm": "-300",
-       "fan": "-320",
-       "fliff": "-330",
+       "bov": "-295",
+       "mgm": "-295",
+       "fan": "-300",
+       "fliff": "-325",
+       "ub": "-335",
        "dkp": "-317",
        "tsb": "-300",
-       "fd": "-310",
-       "rebet": "-310",
-       "onyx": "-305",
-       "polymarket": "-268",
+       "bally": "-335",
+       "fd": "-300",
+       "parx": "-335",
+       "onyx": "-296",
        "kalshi": "-270",
-       "px": "-270",
-       "novig": "-270"
+       "rebet": "-300",
+       "polymarket": "-264",
+       "px": "-265",
+       "novig": "-264"
       }
      },
      {
       "team": "PHI",
       "gameId": "401873140",
       "modelWinPct": 0.4165,
-      "bestBook": "Kalshi",
-      "bestOdds": "+270",
+      "bestBook": "Polymarket",
+      "bestOdds": "+261",
       "prices": {
-       "stake": "+235",
-       "bol": "+263",
-       "pin": "+249",
-       "b105": "+249",
-       "dk": "+248",
+       "stake": "+230",
+       "bol": "+239",
+       "pin": "+244",
+       "b105": "+244",
+       "brs": "+255",
+       "dk": "+241",
        "s888": "+230",
        "hr": "+260",
        "bwy": "+240",
-       "bov": "+250",
-       "mgm": "+250",
-       "fan": "+250",
+       "bov": "+245",
+       "mgm": "+240",
+       "fan": "+240",
        "fliff": "+235",
-       "dkp": "+235",
+       "ub": "+255",
+       "dkp": "+224",
        "tsb": "+250",
-       "fd": "+250",
-       "rebet": "+250",
-       "onyx": "+250",
-       "polymarket": "+264",
-       "kalshi": "+270",
-       "px": "+265",
-       "novig": "+264"
+       "bally": "+255",
+       "fd": "+245",
+       "parx": "+255",
+       "onyx": "+241",
+       "kalshi": "+257",
+       "rebet": "+248",
+       "polymarket": "+261",
+       "px": "+260",
+       "novig": "+257"
       }
      }
     ]
@@ -1584,7 +1495,7 @@
   }
  },
  "notes": [
-  "Built 2026-12-24 17:54 UTC for the 2026-12-24 slate (all times MST). Sources: NHL priced slate logo-work/cards-2026-12-24/priced-2026-12-24.json; BestBook sidecars nhl/nba/nfl-bestbook.json (BestBook builder, step 2b \u2014 bet365 merged in from the SmartPicks feed); NBA capture nba-model/captures/2026-12-24.json; NFL weekly bundle. Moneyline and NHL extra markets pulled fresh from BestBook at build time (live=true on every call).",
+  "Built 2026-12-24 21:57 UTC for the 2026-12-24 slate (all times MST). Sources: NHL priced slate logo-work/cards-2026-12-24/priced-2026-12-24.json; BestBook sidecars nhl/nba/nfl-bestbook.json (BestBook builder, step 2b \u2014 bet365 merged in from the SmartPicks feed); NBA capture nba-model/captures/2026-12-24.json; NFL weekly bundle. Moneyline and NHL extra markets pulled fresh from BestBook at build time (live=true on every call).",
   "NHL moneyline modelWinPct is an expected-goals share, NOT a calibrated win probability (no NHL slate built today).",
   "NFL moneyline modelWinPct comes from the bundle's game model.",
   "NBA moneyline modelWinPct comes from the capture's projected win% per game (games[].proj.homeWinP / awayWinP).",
