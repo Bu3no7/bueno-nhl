@@ -43,6 +43,39 @@
     add('lf-mid', '', '50');
     document.body.insertBefore(bg, document.body.firstChild);
   }
+
+  /* CHRISTMAS-WREATH temporary skin (2026-12-23, remove Dec 26): site-wide
+     wreath rings + snowfall + lights + mini tree, pointer-events none. */
+  if (!document.querySelector('.xmas-back')) {
+    var xb = document.createElement('div'); xb.className = 'xmas-back'; xb.setAttribute('aria-hidden','true');
+    var wreath = document.createElement('div'); wreath.className = 'xmas-wreath'; xb.appendChild(wreath);
+    for (var oi = 0; oi < 14; oi++) {
+      var orn = document.createElement('i'), ang = oi / 14 * 6.283;
+      orn.style.cssText = 'left:' + (50 + 50 * Math.cos(ang)) + '%;top:' + (50 + 50 * Math.sin(ang)) + '%;background:' + (oi % 3 ? '#dc2626' : '#f2c14e') + ';box-shadow:0 0 10px rgba(0,0,0,.5)';
+      wreath.appendChild(orn);
+    }
+    [0, 1.4, 2.8].forEach(function (d, i) {
+      var rp = document.createElement('div'); rp.className = 'xmas-ringpulse';
+      rp.style.animationDelay = d + 's'; if (i === 1) rp.style.borderColor = 'rgba(45,212,191,.8)';
+      xb.appendChild(rp);
+    });
+    document.body.insertBefore(xb, document.body.firstChild);
+    var xf = document.createElement('div'); xf.className = 'xmas-front'; xf.setAttribute('aria-hidden','true');
+    var snow = document.createElement('div'); snow.className = 'xmas-snow'; xf.appendChild(snow);
+    for (var si = 0; si < 60; si++) {
+      var fl = document.createElement('i'), sz = 2 + (si * 37 % 40) / 10;
+      fl.style.cssText = 'left:' + ((si * 61.8) % 100) + '%;width:' + sz + 'px;height:' + sz + 'px;animation-duration:' + (5 + (si * 29 % 70) / 10) + 's;animation-delay:' + (-(si * 13 % 90) / 10) + 's';
+      snow.appendChild(fl);
+    }
+    var lights = document.createElement('div'); lights.className = 'xmas-lights';
+    for (var li = 0; li < 14; li++) { var bulb = document.createElement('i'); bulb.style.animationDelay = (li * 0.17) + 's'; lights.appendChild(bulb); }
+    xf.appendChild(lights);
+    var tree = document.createElement('div'); tree.className = 'xmas-tree';
+    tree.innerHTML = '<div class="xt-star">★</div><div class="xt-pine"></div><div class="xt-pine2"></div><div class="xt-trunk"></div><div class="xt-gift"></div>';
+    xf.appendChild(tree);
+    document.body.appendChild(xf);
+  }
+
   var logo = '<a class="bueno-logo sm liquid-logo" href="index.html" aria-label="Bueno Sports home">' +
     '<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="bueno-ascent-grad" gradientUnits="userSpaceOnUse" x1="20" y1="200" x2="220" y2="52"><stop offset="0" stop-color="#3ADBE3"/><stop offset="1" stop-color="#F5B942"/></linearGradient></defs><polyline points="20,200 70,168 110,178 150,118 190,88 220,52" fill="none" stroke="url(#bueno-ascent-grad)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="220" cy="52" r="21" fill="#F5B942"/></svg>' +
     '<span class="word">Bueno•Sports</span></a>';

@@ -385,6 +385,35 @@ body.liquid.home-rings{background:#051426}
 @keyframes lr-expand{0%{transform:scale(.35);opacity:.95}65%{opacity:.28}100%{transform:scale(5.2);opacity:0}}
 @keyframes lr-core{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.18);opacity:1}}
 @media(prefers-reduced-motion:reduce){.lr-ring,.lr-core,.lr-dot{animation:none}.lr-ring{opacity:.35}}
+
+/* CHRISTMAS-WREATH-START temporary skin (Alex picked Wreath Rings D, 2026-12-23;
+   remove day after Christmas, Dec 26): rotating wreath + ring pulses behind
+   the glass on every page, snowfall + twinkling lights + mini tree above
+   content but pointer-events none. liquid.js injects .xmas-back/.xmas-front.
+   Removal = delete this block + the liquid.js Christmas section. */
+.xmas-back{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.xmas-front{position:fixed;inset:0;z-index:1040;overflow:hidden;pointer-events:none}
+.xmas-wreath{position:absolute;left:50%;top:46%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:26px solid rgba(22,101,52,.5);box-shadow:inset 0 0 0 3px rgba(242,193,78,.5),0 0 44px rgba(45,212,191,.25);animation:xmas-spin 46s linear infinite}
+.xmas-wreath i{position:absolute;width:15px;height:15px;margin:-7px 0 0 -7px;border-radius:50%}
+@keyframes xmas-spin{to{transform:rotate(360deg)}}
+.xmas-ringpulse{position:absolute;left:50%;top:46%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid rgba(242,193,78,.8);animation:xmas-expand 4.2s ease-out infinite}
+@keyframes xmas-expand{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.xmas-snow i{position:absolute;top:-12px;background:#fff;border-radius:50%;opacity:.85;animation:xmas-fall linear infinite}
+@keyframes xmas-fall{to{transform:translateY(110vh) translateX(24px)}}
+.xmas-lights{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:space-around}
+.xmas-lights i{width:9px;height:9px;border-radius:50%;animation:xmas-tw 1.6s ease-in-out infinite alternate}
+.xmas-lights i:nth-child(3n){background:#ef4444;box-shadow:0 0 12px #ef4444}
+.xmas-lights i:nth-child(3n+1){background:#f2c14e;box-shadow:0 0 12px #f2c14e}
+.xmas-lights i:nth-child(3n+2){background:#2dd4bf;box-shadow:0 0 12px #2dd4bf}
+@keyframes xmas-tw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.xmas-tree{position:absolute;left:8px;bottom:84px;width:54px;text-align:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.65))}
+.xmas-tree .xt-star{color:#f2c14e;font-size:18px;line-height:1;animation:xmas-tw 1.4s ease-in-out infinite alternate}
+.xmas-tree .xt-pine{margin:-4px auto 0;width:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:34px solid #14532d}
+.xmas-tree .xt-pine2{margin:-16px auto 0;width:0;border-left:29px solid transparent;border-right:29px solid transparent;border-bottom:38px solid #166534}
+.xmas-tree .xt-trunk{width:9px;height:10px;background:#7c4a21;margin:0 auto}
+.xmas-tree .xt-gift{width:18px;height:14px;margin:2px auto 0;background:linear-gradient(90deg,#991b1b 42%,#f2c14e 42%,#f2c14e 58%,#991b1b 58%);border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+@media(prefers-reduced-motion:reduce){.xmas-back *,.xmas-front *{animation:none!important}}
+/* CHRISTMAS-WREATH-END */
 /* LIQUID-GLASS-END */
 </style>
 </head>
