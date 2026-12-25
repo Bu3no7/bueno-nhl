@@ -1572,118 +1572,6 @@
    }
   },
   {
-   "key": "p4366031",
-   "espnId": "4366031",
-   "name": "Tank Dell",
-   "team": "HOU",
-   "pos": "WR",
-   "game": "HOU@PHI",
-   "td": {
-    "any": 0.2056,
-    "two": 0.0158,
-    "first": 0.0353
-   },
-   "status": "Questionable",
-   "injury": "abdomen",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 32.8,
-    "q": [
-     13.9,
-     21.3,
-     32.8,
-     55.6,
-     85.8
-    ],
-    "p50": 0.3313,
-    "p75": 0.1128,
-    "p100": 0.0279
-   },
-   "scr": {
-    "med": 25.3,
-    "q": [
-     5.1,
-     15.6,
-     25.3,
-     50.4,
-     77.8
-    ],
-    "p75": 0.1193,
-    "p100": 0.0278,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "43%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.4",
-     "Red-zone touches per game"
-    ],
-    [
-     "3.9",
-     "Touches per game"
-    ],
-    [
-     "7%",
-     "Share of team TDs"
-    ],
-    [
-     "1.01x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 2.435,
-    "med": 2,
-    "line": 1.5,
-    "p": {
-     "2": 0.6823,
-     "3": 0.4331,
-     "4": 0.2346,
-     "5": 0.1109,
-     "6": 0.0467
-    }
-   },
-   "usage": {
-    "avg": 0.424,
-    "games": [
-     {
-      "wk": 11,
-      "opp": "IND",
-      "snap": 0.44,
-      "role": 0.154
-     },
-     {
-      "wk": 12,
-      "opp": "BAL",
-      "snap": 0.47,
-      "role": 0.158
-     },
-     {
-      "wk": 13,
-      "opp": "PIT",
-      "snap": 0.38,
-      "role": 0.132
-     },
-     {
-      "wk": 14,
-      "opp": "WSH",
-      "snap": 0.34,
-      "role": 0.061
-     },
-     {
-      "wk": 15,
-      "opp": "JAX",
-      "snap": 0.57,
-      "role": 0.175
-     }
-    ]
-   }
-  },
-  {
    "key": "p4429022",
    "espnId": "4429022",
    "name": "Kayshon Boutte",
@@ -3668,106 +3556,6 @@
    }
   },
   {
-   "key": "p4819231",
-   "espnId": "4819231",
-   "name": "Kaleb Johnson",
-   "team": "GB",
-   "pos": "RB",
-   "game": "GB@CHI",
-   "td": {
-    "any": 0.179,
-    "two": 0.0298,
-    "first": 0.0266
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 15.6,
-    "q": [
-     1.3,
-     5.2,
-     15.6,
-     33.9,
-     54.7
-    ],
-    "p50": 0.1209,
-    "p75": 0.0299,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 24.0,
-    "q": [
-     2.0,
-     6.4,
-     24.0,
-     46.6,
-     67.2
-    ],
-    "p75": 0.044,
-    "p100": 0.0222,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "24%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.8",
-     "Red-zone touches per game"
-    ],
-    [
-     "5.3",
-     "Touches per game"
-    ],
-    [
-     "2%",
-     "Share of team TDs"
-    ],
-    [
-     "1.01x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.228,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "MIN",
-      "snap": 0.25,
-      "role": 0.588
-     },
-     {
-      "wk": 12,
-      "opp": "LAR",
-      "snap": 0.52,
-      "role": 0.571
-     },
-     {
-      "wk": 13,
-      "opp": "NO",
-      "snap": 0.1,
-      "role": 0.192
-     },
-     {
-      "wk": 14,
-      "opp": "BUF",
-      "snap": 0.03,
-      "role": null
-     },
-     {
-      "wk": 15,
-      "opp": "MIA",
-      "snap": 0.11,
-      "role": 0.051
-     }
-    ]
-   }
-  },
-  {
    "key": "p3054212",
    "espnId": "3054212",
    "name": "Jonnu Smith",
@@ -5528,102 +5316,6 @@
    ]
   },
   {
-   "key": "p4243315",
-   "espnId": "4243315",
-   "name": "Salvon Ahmed",
-   "team": "CHI",
-   "pos": "RB",
-   "game": "GB@CHI",
-   "td": {
-    "any": 0.1446,
-    "two": 0.0241,
-    "first": 0.0215
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 17.2,
-    "q": [
-     3.9,
-     5.1,
-     17.2,
-     33.4,
-     53.9
-    ],
-    "p50": 0.1019,
-    "p75": 0.034,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 27.9,
-    "q": [
-     3.1,
-     17.4,
-     27.9,
-     49.6,
-     58.3
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "15%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "5.2",
-     "Touches per game"
-    ],
-    [
-     "1.02x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.168,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "TB",
-      "snap": 0.28,
-      "role": 0.227
-     },
-     {
-      "wk": 11,
-      "opp": "NO",
-      "snap": 0.16,
-      "role": 0.182
-     },
-     {
-      "wk": 12,
-      "opp": "DET",
-      "snap": 0.13,
-      "role": 0.125
-     },
-     {
-      "wk": 13,
-      "opp": "JAX",
-      "snap": 0.12,
-      "role": null
-     },
-     {
-      "wk": 14,
-      "opp": "MIA",
-      "snap": 0.15,
-      "role": 0.129
-     }
-    ]
-   }
-  },
-  {
    "key": "p4869748",
    "espnId": "4869748",
    "name": "Zavion Thomas",
@@ -5967,111 +5659,6 @@
       "wk": 5,
       "opp": "GB",
       "snap": 0.67,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p15168",
-   "espnId": "15168",
-   "name": "Case Keenum",
-   "team": "CHI",
-   "pos": "QB",
-   "game": "GB@CHI",
-   "td": {
-    "any": 0.0564,
-    "two": 0.0141,
-    "first": 0.0084,
-    "passTd": 0.6607
-   },
-   "status": null,
-   "injury": null,
-   "pass": {
-    "med": 203.3,
-    "q": [
-     119.1,
-     119.1,
-     203.3,
-     272.3,
-     297.1
-    ],
-    "p200": 0.5612,
-    "p300": 0.068,
-    "p400": 0.0
-   },
-   "rush": {
-    "med": 6.4,
-    "q": [
-     0.0,
-     0.0,
-     6.4,
-     9.6,
-     24.4
-    ],
-    "p50": 0.0,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 6.4,
-    "q": [
-     0.0,
-     1.6,
-     6.4,
-     9.6,
-     26.5
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "66%",
-     "Snap share (last 3)"
-    ],
-    [
-     "26.5",
-     "Pass attempts per game"
-    ],
-    [
-     "1.00",
-     "Pass TDs per game"
-    ],
-    [
-     "0.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "25%",
-     "Share of team TDs"
-    ],
-    [
-     "1.00x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.447,
-    "games": [
-     {
-      "wk": 3,
-      "opp": "PHI",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 4,
-      "opp": "NYJ",
-      "snap": 0.01,
-      "role": null
-     },
-     {
-      "wk": 5,
-      "opp": "GB",
-      "snap": 0.33,
       "role": null
      }
     ]
@@ -49098,6 +48685,33 @@
    "injury": "thumb"
   },
   {
+   "name": "Case Keenum",
+   "team": "CHI",
+   "pos": "QB",
+   "game": "GB@CHI",
+   "espnId": "15168",
+   "status": "Out",
+   "injury": null
+  },
+  {
+   "name": "Salvon Ahmed",
+   "team": "CHI",
+   "pos": "RB",
+   "game": "GB@CHI",
+   "espnId": "4243315",
+   "status": "Out",
+   "injury": null
+  },
+  {
+   "name": "Kaleb Johnson",
+   "team": "GB",
+   "pos": "RB",
+   "game": "GB@CHI",
+   "espnId": "4819231",
+   "status": "Out",
+   "injury": "coach's decision"
+  },
+  {
    "name": "Jawhar Jordan",
    "team": "HOU",
    "pos": "RB",
@@ -49114,6 +48728,15 @@
    "espnId": "4695705",
    "status": "Out",
    "injury": "concussion"
+  },
+  {
+   "name": "Tank Dell",
+   "team": "HOU",
+   "pos": "WR",
+   "game": "HOU@PHI",
+   "espnId": "4366031",
+   "status": "Out",
+   "injury": "abdomen"
   },
   {
    "name": "Darius Cooper",
@@ -49536,5 +49159,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-24T23:55:23Z"
+ "statusUpdatedAt": "2026-12-25T16:40:28Z"
 }
