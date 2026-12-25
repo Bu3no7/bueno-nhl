@@ -24130,107 +24130,6 @@
    }
   },
   {
-   "key": "p4428512",
-   "espnId": "4428512",
-   "name": "Kedon Slovis",
-   "team": "ARI",
-   "pos": "QB",
-   "game": "ARI@NO",
-   "td": {
-    "any": 0.0354,
-    "two": 0.0073,
-    "first": 0.0056,
-    "passTd": 0.5074
-   },
-   "status": "Questionable",
-   "injury": "abdomen",
-   "pass": {
-    "med": 118.9,
-    "q": [
-     0.0,
-     60.4,
-     118.9,
-     156.6,
-     279.1
-    ],
-    "p200": 0.1586,
-    "p300": 0.0862,
-    "p400": 0.0
-   },
-   "rush": {
-    "med": 3.1,
-    "q": [
-     -3.1,
-     0.0,
-     3.1,
-     14.4,
-     17.3
-    ],
-    "p50": 0.0,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 3.1,
-    "q": [
-     -3.1,
-     0.0,
-     3.1,
-     14.4,
-     22.9
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "57%",
-     "Snap share (last 3)"
-    ],
-    [
-     "12.1",
-     "Pass attempts per game"
-    ],
-    [
-     "0.92",
-     "Pass TDs per game"
-    ],
-    [
-     "0.2",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.44x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.573,
-    "games": [
-     {
-      "wk": 12,
-      "opp": "WSH",
-      "snap": 0.24,
-      "role": null
-     },
-     {
-      "wk": 13,
-      "opp": "PHI",
-      "snap": 0.94,
-      "role": null
-     },
-     {
-      "wk": 15,
-      "opp": "NYJ",
-      "snap": 0.54,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
    "key": "p4239996",
    "espnId": "4239996",
    "name": "Travis Etienne Jr.",
@@ -31780,8 +31679,8 @@
     "two": 0.0929,
     "first": 0.0582
    },
-   "status": "Questionable",
-   "injury": "concussion",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": {
     "med": 36.9,
@@ -32004,8 +31903,8 @@
     "two": 0.0476,
     "first": 0.0513
    },
-   "status": "Questionable",
-   "injury": "knee",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -33037,8 +32936,8 @@
     "two": 0.0058,
     "first": 0.0131
    },
-   "status": "Questionable",
-   "injury": "quadriceps",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -33794,8 +33693,8 @@
     "two": 0.0247,
     "first": 0.0265
    },
-   "status": "Questionable",
-   "injury": "concussion",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": null,
    "rec": {
@@ -34904,118 +34803,6 @@
       "opp": "IND",
       "snap": 1.0,
       "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4871023",
-   "espnId": "4871023",
-   "name": "Carnell Tate",
-   "team": "TEN",
-   "pos": "WR",
-   "game": "TEN@LV",
-   "td": {
-    "any": 0.2443,
-    "two": 0.0188,
-    "first": 0.0405
-   },
-   "status": "Questionable",
-   "injury": "ankle",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 62.9,
-    "q": [
-     15.9,
-     37.7,
-     62.9,
-     102.1,
-     132.2
-    ],
-    "p50": 0.6923,
-    "p75": 0.4265,
-    "p100": 0.2611
-   },
-   "scr": {
-    "med": 58.1,
-    "q": [
-     15.7,
-     32.3,
-     58.1,
-     91.3,
-     122.0
-    ],
-    "p75": 0.3357,
-    "p100": 0.186,
-    "p125": 0.0659
-   },
-   "metrics": [
-    [
-     "71%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "4.9",
-     "Touches per game"
-    ],
-    [
-     "17%",
-     "Share of team TDs"
-    ],
-    [
-     "1.02x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 4.431,
-    "med": 4,
-    "line": 3.5,
-    "p": {
-     "2": 0.9165,
-     "3": 0.7907,
-     "4": 0.6226,
-     "5": 0.4467,
-     "6": 0.2935
-    }
-   },
-   "usage": {
-    "avg": 0.781,
-    "games": [
-     {
-      "wk": 11,
-      "opp": "DAL",
-      "snap": 0.9,
-      "role": 0.179
-     },
-     {
-      "wk": 12,
-      "opp": "JAX",
-      "snap": 0.6,
-      "role": 0.257
-     },
-     {
-      "wk": 13,
-      "opp": "WSH",
-      "snap": 0.9,
-      "role": 0.36
-     },
-     {
-      "wk": 14,
-      "opp": "DET",
-      "snap": 0.99,
-      "role": 0.282
-     },
-     {
-      "wk": 15,
-      "opp": "IND",
-      "snap": 0.24,
-      "role": 0.088
      }
     ]
    }
@@ -48676,6 +48463,15 @@
  ],
  "inactives": [
   {
+   "name": "Kedon Slovis",
+   "team": "ARI",
+   "pos": "QB",
+   "game": "ARI@NO",
+   "espnId": "4428512",
+   "status": "Out",
+   "injury": "abdomen"
+  },
+  {
    "name": "Keleki Latu",
    "team": "BUF",
    "pos": "TE",
@@ -48818,6 +48614,15 @@
    "espnId": "4596448",
    "status": "Doubtful",
    "injury": "personal/ankle"
+  },
+  {
+   "name": "Carnell Tate",
+   "team": "TEN",
+   "pos": "WR",
+   "game": "TEN@LV",
+   "espnId": "4871023",
+   "status": "Out",
+   "injury": "ankle"
   }
  ],
  "standings": [
@@ -49159,5 +48964,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-25T16:40:28Z"
+ "statusUpdatedAt": "2026-12-25T20:10:10Z"
 }
