@@ -2667,82 +2667,6 @@
    }
   },
   {
-   "key": "p4241374",
-   "espnId": "4241374",
-   "name": "Grant Calcaterra",
-   "team": "PHI",
-   "pos": "TE",
-   "game": "HOU@PHI",
-   "td": {
-    "any": 0.0733,
-    "two": 0.0047,
-    "first": 0.0126
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "25%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.2",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.3",
-     "Touches per game"
-    ],
-    [
-     "4%",
-     "Share of team TDs"
-    ],
-    [
-     "0.78x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.183,
-    "games": [
-     {
-      "wk": 8,
-      "opp": "WSH",
-      "snap": 0.17,
-      "role": null
-     },
-     {
-      "wk": 9,
-      "opp": "NYG",
-      "snap": 0.1,
-      "role": 0.03
-     },
-     {
-      "wk": 13,
-      "opp": "ARI",
-      "snap": 0.38,
-      "role": null
-     },
-     {
-      "wk": 14,
-      "opp": "IND",
-      "snap": 0.22,
-      "role": 0.038
-     },
-     {
-      "wk": 15,
-      "opp": "SEA",
-      "snap": 0.11,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
    "key": "p4575558",
    "espnId": "4575558",
    "name": "Josh Kelly",
@@ -7521,118 +7445,6 @@
       "wk": 15,
       "opp": "CHI",
       "snap": 0.11,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4688552",
-   "espnId": "4688552",
-   "name": "Keleki Latu",
-   "team": "BUF",
-   "pos": "TE",
-   "game": "BUF@DEN",
-   "td": {
-    "any": 0.0942,
-    "two": 0.0061,
-    "first": 0.0139
-   },
-   "status": "Questionable",
-   "injury": "thumb",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 26.7,
-    "q": [
-     4.3,
-     9.5,
-     26.7,
-     33.4,
-     43.9
-    ],
-    "p50": 0.0974,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 23.1,
-    "q": [
-     3.7,
-     10.7,
-     23.1,
-     28.6,
-     37.4
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "44%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.4",
-     "Touches per game"
-    ],
-    [
-     "9%",
-     "Share of team TDs"
-    ],
-    [
-     "1.19x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.878,
-    "med": 2,
-    "line": 1.5,
-    "p": {
-     "2": 0.5562,
-     "3": 0.291,
-     "4": 0.1245,
-     "5": 0.045,
-     "6": 0.014
-    }
-   },
-   "usage": {
-    "avg": 0.119,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "NYJ",
-      "snap": 0.23,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "MIA",
-      "snap": 0.36,
-      "role": 0.091
-     },
-     {
-      "wk": 12,
-      "opp": "KC",
-      "snap": 0.1,
-      "role": null
-     },
-     {
-      "wk": 13,
-      "opp": "NE",
-      "snap": 0.1,
-      "role": null
-     },
-     {
-      "wk": 14,
-      "opp": "GB",
-      "snap": 0.06,
       "role": null
      }
     ]
@@ -45678,7 +45490,7 @@
     "two": 0.0039,
     "first": 0.0085
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": null,
@@ -49277,6 +49089,15 @@
  ],
  "inactives": [
   {
+   "name": "Keleki Latu",
+   "team": "BUF",
+   "pos": "TE",
+   "game": "BUF@DEN",
+   "espnId": "4688552",
+   "status": "Out",
+   "injury": "thumb"
+  },
+  {
    "name": "Jawhar Jordan",
    "team": "HOU",
    "pos": "RB",
@@ -49302,6 +49123,15 @@
    "espnId": "4715355",
    "status": "Out",
    "injury": "knee"
+  },
+  {
+   "name": "Grant Calcaterra",
+   "team": "PHI",
+   "pos": "TE",
+   "game": "HOU@PHI",
+   "espnId": "4241374",
+   "status": "Out",
+   "injury": null
   },
   {
    "name": "Saquon Barkley",
@@ -49706,5 +49536,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-24T23:04:23Z"
+ "statusUpdatedAt": "2026-12-24T23:55:23Z"
 }
