@@ -2160,6 +2160,20 @@ body.liquid.home-rings{background:#051426}
 .xmas-tree .xt-trunk{width:9px;height:10px;background:#7c4a21;margin:0 auto}
 .xmas-tree .xt-gift{width:18px;height:14px;margin:2px auto 0;background:linear-gradient(90deg,#991b1b 42%,#f2c14e 42%,#f2c14e 58%,#991b1b 58%);border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.5)}
 @media(prefers-reduced-motion:reduce){.xmas-back *,.xmas-front *{animation:none!important}}
+
+/* Nav snow (Alex's idea, 2026-12-25, mock v4 approved): falling snow
+   collects on top of the bottom dock. Swipe the pile to brush it off,
+   swirl to roll a snowball, stack 3 to build a snowman at the dock's
+   left end. Canvas flakes in liquid.js replace the CSS .xmas-snow
+   flakes so the same snowfall lands and piles (pile fills fast).
+   Ticker pill shifts right so the snowman spot stays clear. Part of
+   the Christmas skin: Dec 26 removal deletes this with the block. */
+.xmas-snow{display:none}
+#xmasNavPile{position:absolute;left:-8px;width:calc(100% + 16px);bottom:calc(100% - 7px);height:52px;z-index:55;touch-action:none;cursor:grab}
+#xmasNavPile:active{cursor:grabbing}
+#xmasFall{position:fixed;inset:0;width:100%;height:100%;z-index:245;pointer-events:none}
+#xmasSnowmanTap{position:fixed;z-index:246;width:76px;height:104px;border:0;background:transparent;cursor:pointer;padding:0;pointer-events:none}
+body.liquid .stk-ticker.liquid-ticker-pill{left:max(102px,calc(50% - 88px))}
 /* CHRISTMAS-WREATH-END */
 /* LIQUID-GLASS-END */
 
