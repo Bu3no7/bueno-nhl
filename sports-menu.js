@@ -90,7 +90,7 @@
     '.bueno-goo{position:absolute;inset:0;filter:url(#bueno-goo);pointer-events:none}' +
     '.bueno-blob{position:absolute;top:5px;bottom:5px;border-radius:999px;background:linear-gradient(180deg,#f5d67b,#e8b84b)}' +
     '.bueno-drop{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:linear-gradient(180deg,#f5d67b,#e8b84b);opacity:0}' +
-    '.bueno-dock a{flex:1;position:relative;z-index:2;color:#a8b4c8;display:flex;align-items:center;justify-content:center;padding:9px 2px;border-radius:999px;transition:color .25s;-webkit-tap-highlight-color:transparent}' +
+    '.bueno-dock a{flex:1;position:relative;z-index:2;color:#a8b4c8;display:flex;align-items:center;justify-content:center;padding:12px 2px;border-radius:999px;transition:color .25s;-webkit-tap-highlight-color:transparent}' +
     '.bueno-dock a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}' +
     '.bueno-dock a.on{color:#1a1405}';
   document.head.appendChild(css);

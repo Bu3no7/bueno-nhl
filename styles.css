@@ -2162,3 +2162,12 @@ body.liquid.home-rings{background:#051426}
 @media(prefers-reduced-motion:reduce){.xmas-back *,.xmas-front *{animation:none!important}}
 /* CHRISTMAS-WREATH-END */
 /* LIQUID-GLASS-END */
+
+/* Mobile tap/zoom fixes (2026-12-25 audit): inputs >=16px so iOS doesn't
+   zoom on tap; main tap targets >=44px tall. */
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea{font-size:16px!important}
+select,#socSearch{min-height:44px}
+.top-nav-btn,.top-nav-icon{min-width:44px;min-height:44px;justify-content:center}
+.bnav-btn,.liquid-top-tabs .bnav-btn,.liquid-top-tabs a{min-height:44px!important}
+.bov-tgbtn,.wn-pill,.wn-gotit,.mkt,.parlay-btn{min-height:44px}
+.bueno-logo{min-height:44px}
