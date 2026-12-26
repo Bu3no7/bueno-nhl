@@ -1,3 +1,4 @@
 # Cloudflare Pages equivalent of the netlify.toml redirect rules.
 # Keep internal docs off the live site:
 /MODEL.md /404 404
+/og-card.png /.netlify/functions/og-card 200

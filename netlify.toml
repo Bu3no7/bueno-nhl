@@ -14,6 +14,12 @@
 # no build step — plain static hosting + one rewrite rule.
 
 [[redirects]]
+  from = "/og-card.png"
+  to = "/.netlify/functions/og-card"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/nhl-api/*"
   to = "https://api-web.nhle.com/v1/:splat"
   status = 200
