@@ -5,7 +5,7 @@
  * Keep this file minimal and robust: if it throws, nothing pings.
  */
 
-var BUENO_SW_VERSION = 'liquid-v6-2026-12-25-link-card';
+var BUENO_SW_VERSION = 'liquid-v6-2026-12-26-dock-moves';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (event) {

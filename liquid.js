@@ -84,7 +84,10 @@
 
     /* Nav snow (2026-12-25, mock v4): snow collects on the bottom dock;
        swipe brushes it off, swirl rolls a snowball, stack 3 = snowman.
-       Removed with the Christmas skin Dec 26. */
+       Alex 2026-12-26: pile only on the FULL dock at the bottom — none
+       when the dock is collapsed or moved to another edge, and the
+       Dock settings Nav snow switch turns it off. Removed with the
+       Christmas skin. */
     (function () {
       var nav = document.querySelector('.bueno-dock');
       var dock = nav && nav.querySelector('.bueno-dock-in');
@@ -104,6 +107,14 @@
       var flakes = [], bursts = [];
       var SLOT_R = [23, 18, 13], stacked = 0, snowmanDone = false, wobble = 0, ball = null;
       function dockRect() { return dock.getBoundingClientRect(); }
+      function snowAllowed() {
+        var d = window.__buenoDock;
+        return !d || (d.edge === 'bottom' && !d.collapsed && d.snow !== false);
+      }
+      document.addEventListener('bueno-dock-state', function () {
+        if (snowAllowed()) { resize(); }
+        else { pile.style.display = 'none'; tap.style.pointerEvents = 'none'; }
+      });
       function slotPos(i) {
         var r = dockRect(), x = r.left + 42, baseY = r.top - 19;
         if (i === 0) return {x:x, y:baseY, r:SLOT_R[0]};
@@ -229,13 +240,16 @@
       var last = performance.now();
       function frame(now) {
         var dt = Math.min(.05, (now - last)/1000); last = now;
+        var allowed = snowAllowed();
+        pile.style.display = allowed ? '' : 'none';
+        if (!allowed) tap.style.pointerEvents = 'none';
         var r = dockRect(), pileTop = r.top - 2;
         fx.clearRect(0, 0, W, H);
         for (var i = 0; i < flakes.length; i++) {
           var f = flakes[i];
           f.ph += dt*f.sw; f.x += (f.vx + Math.sin(f.ph)*13)*dt; f.y += f.vy*dt;
           if (f.x < -8) f.x = W + 8; if (f.x > W + 8) f.x = -8;
-          var h = heightAt(f.x);
+          var h = allowed ? heightAt(f.x) : -1;
           if (h >= 0 && f.y >= pileTop - h) { addSnow(f.x, 1.20); Object.assign(f, newFlake(true)); continue; }
           if (f.y > H + 8) Object.assign(f, newFlake(true));
           fx.beginPath(); fx.arc(f.x, f.y, f.r, 0, 6.29);
@@ -267,8 +281,7 @@
             setProgress();
           }
         }
-        drawSnowman(now);
-        avalanche(); drawPile();
+        if (allowed) { drawSnowman(now); avalanche(); drawPile(); }
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
