@@ -5900,7 +5900,7 @@
     "two": 0.0578,
     "first": 0.0534
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": null,
@@ -6241,7 +6241,7 @@
     "two": 0.0449,
     "first": 0.0411
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": null,
@@ -29477,118 +29477,6 @@
    }
   },
   {
-   "key": "p4361411",
-   "espnId": "4361411",
-   "name": "Pat Freiermuth",
-   "team": "PIT",
-   "pos": "TE",
-   "game": "CAR@PIT",
-   "td": {
-    "any": 0.3913,
-    "two": 0.0632,
-    "first": 0.0617
-   },
-   "status": "Questionable",
-   "injury": "knee/hamstring",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 32.1,
-    "q": [
-     6.9,
-     19.5,
-     32.1,
-     49.7,
-     65.9
-    ],
-    "p50": 0.2473,
-    "p75": 0.0573,
-    "p100": 0.0273
-   },
-   "scr": {
-    "med": 36.1,
-    "q": [
-     7.2,
-     19.0,
-     36.1,
-     53.4,
-     75.2
-    ],
-    "p75": 0.103,
-    "p100": 0.037,
-    "p125": 0.022
-   },
-   "metrics": [
-    [
-     "74%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.8",
-     "Red-zone touches per game"
-    ],
-    [
-     "3.5",
-     "Touches per game"
-    ],
-    [
-     "20%",
-     "Share of team TDs"
-    ],
-    [
-     "1.54x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 3.783,
-    "med": 4,
-    "line": 3.5,
-    "p": {
-     "2": 0.8837,
-     "3": 0.7194,
-     "4": 0.5181,
-     "5": 0.33,
-     "6": 0.1872
-    }
-   },
-   "usage": {
-    "avg": 0.664,
-    "games": [
-     {
-      "wk": 11,
-      "opp": "PHI",
-      "snap": 0.58,
-      "role": 0.116
-     },
-     {
-      "wk": 12,
-      "opp": "DEN",
-      "snap": 0.75,
-      "role": 0.077
-     },
-     {
-      "wk": 13,
-      "opp": "HOU",
-      "snap": 0.75,
-      "role": 0.214
-     },
-     {
-      "wk": 14,
-      "opp": "JAX",
-      "snap": 0.79,
-      "role": 0.154
-     },
-     {
-      "wk": 15,
-      "opp": "BAL",
-      "snap": 0.69,
-      "role": 0.135
-     }
-    ]
-   }
-  },
-  {
    "key": "p4047650",
    "espnId": "4047650",
    "name": "DK Metcalf",
@@ -38942,8 +38830,8 @@
     "two": 0.139,
     "first": 0.0659
    },
-   "status": "Questionable",
-   "injury": "ankle/foot",
+   "status": null,
+   "injury": null,
    "pass": null,
    "rush": {
     "med": 60.0,
@@ -40286,78 +40174,6 @@
    }
   },
   {
-   "key": "p4911851",
-   "espnId": "4911851",
-   "name": "LeQuint Allen Jr.",
-   "team": "JAX",
-   "pos": "RB",
-   "game": "JAX@DAL",
-   "td": {
-    "any": 0.094,
-    "two": 0.0157,
-    "first": 0.0123
-   },
-   "status": "Questionable",
-   "injury": "shoulder",
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "20%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.6",
-     "Touches per game"
-    ],
-    [
-     "1.02x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.144,
-    "games": [
-     {
-      "wk": 11,
-      "opp": "NYG",
-      "snap": 0.19,
-      "role": 0.0
-     },
-     {
-      "wk": 12,
-      "opp": "TEN",
-      "snap": 0.2,
-      "role": 0.042
-     },
-     {
-      "wk": 13,
-      "opp": "CHI",
-      "snap": 0.24,
-      "role": null
-     },
-     {
-      "wk": 14,
-      "opp": "PIT",
-      "snap": 0.2,
-      "role": 0.0
-     },
-     {
-      "wk": 15,
-      "opp": "HOU",
-      "snap": 0.06,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
    "key": "p4685415",
    "espnId": "4685415",
    "name": "Travis Hunter",
@@ -40370,7 +40186,7 @@
     "first": 0.0112
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "thumb",
    "pass": null,
    "rush": null,
    "rec": {
@@ -40542,7 +40358,7 @@
     "first": 0.0046,
     "passTd": 0.6057
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": {
     "med": 110.5,
@@ -40605,72 +40421,6 @@
      }
     ]
    }
-  },
-  {
-   "key": "p3059989",
-   "espnId": "3059989",
-   "name": "Nick Mullens",
-   "team": "JAX",
-   "pos": "QB",
-   "game": "JAX@DAL",
-   "td": {
-    "any": 0.0276,
-    "two": 0.0057,
-    "first": 0.0036,
-    "passTd": 0.5293
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 8.1,
-    "q": [
-     0.0,
-     1.5,
-     8.1,
-     17.4,
-     27.3
-    ],
-    "p50": 0.0211,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 12.5,
-    "q": [
-     0.0,
-     3.4,
-     12.5,
-     26.4,
-     40.0
-    ],
-    "p75": 0.0099,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "14%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.5",
-     "Pass attempts per game"
-    ],
-    [
-     "0.00",
-     "Pass TDs per game"
-    ],
-    [
-     "0.0",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.25x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ]
   },
   {
    "key": "p4361579",
@@ -42063,78 +41813,6 @@
      "Touch trend (last 3 vs overall)"
     ]
    ]
-  },
-  {
-   "key": "p4808759",
-   "espnId": "4808759",
-   "name": "Camden Brown",
-   "team": "DAL",
-   "pos": "WR",
-   "game": "JAX@DAL",
-   "td": {
-    "any": 0.0785,
-    "two": 0.006,
-    "first": 0.0103
-   },
-   "status": "Questionable",
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "16%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.0",
-     "Red-zone touches per game"
-    ],
-    [
-     "0.5",
-     "Touches per game"
-    ],
-    [
-     "1.00x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.138,
-    "games": [
-     {
-      "wk": 9,
-      "opp": "IND",
-      "snap": 0.37,
-      "role": null
-     },
-     {
-      "wk": 10,
-      "opp": "SF",
-      "snap": 0.07,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "TEN",
-      "snap": 0.06,
-      "role": null
-     },
-     {
-      "wk": 12,
-      "opp": "PHI",
-      "snap": 0.05,
-      "role": 0.036
-     },
-     {
-      "wk": 13,
-      "opp": "SEA",
-      "snap": 0.27,
-      "role": 0.037
-     }
-    ]
-   }
   },
   {
    "key": "p4426875",
@@ -46611,8 +46289,8 @@
    "team": "PIT",
    "game": "CAR@PIT",
    "ptsMed": 8,
-   "status": "Questionable",
-   "injury": "back",
+   "status": null,
+   "injury": null,
    "o55": 0.6992,
    "o75": 0.5174,
    "fg2": 0.6016,
@@ -47358,6 +47036,15 @@
    "injury": "knee"
   },
   {
+   "name": "Pat Freiermuth",
+   "team": "PIT",
+   "pos": "TE",
+   "game": "CAR@PIT",
+   "espnId": "4361411",
+   "status": "Out",
+   "injury": "knee/hamstring"
+  },
+  {
    "name": "Case Keenum",
    "team": "CHI",
    "pos": "QB",
@@ -47448,6 +47135,15 @@
    "injury": "abdomen"
   },
   {
+   "name": "Camden Brown",
+   "team": "DAL",
+   "pos": "WR",
+   "game": "JAX@DAL",
+   "espnId": "4808759",
+   "status": "Injured Reserve",
+   "injury": null
+  },
+  {
    "name": "Jake Ferguson",
    "team": "DAL",
    "pos": "TE",
@@ -47455,6 +47151,24 @@
    "espnId": "4242355",
    "status": "Injured Reserve",
    "injury": "knee"
+  },
+  {
+   "name": "LeQuint Allen Jr.",
+   "team": "JAX",
+   "pos": "RB",
+   "game": "JAX@DAL",
+   "espnId": "4911851",
+   "status": "Out",
+   "injury": "shoulder"
+  },
+  {
+   "name": "Nick Mullens",
+   "team": "JAX",
+   "pos": "QB",
+   "game": "JAX@DAL",
+   "espnId": "3059989",
+   "status": "Out",
+   "injury": "coach's decision"
   },
   {
    "name": "Tre' Harris",
@@ -47895,5 +47609,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-26T16:46:32Z"
+ "statusUpdatedAt": "2026-12-26T20:10:48Z"
 }
