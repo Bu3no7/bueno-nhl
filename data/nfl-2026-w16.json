@@ -13195,123 +13195,6 @@
    }
   },
   {
-   "key": "p3917792",
-   "espnId": "3917792",
-   "name": "Daniel Jones",
-   "team": "IND",
-   "pos": "QB",
-   "game": "CIN@IND",
-   "td": {
-    "any": 0.1371,
-    "two": 0.0343,
-    "first": 0.0238,
-    "passTd": 0.6326
-   },
-   "status": null,
-   "injury": null,
-   "pass": {
-    "med": 189.8,
-    "q": [
-     97.6,
-     140.9,
-     189.8,
-     240.2,
-     281.3
-    ],
-    "p200": 0.4373,
-    "p300": 0.0462,
-    "p400": 0.0
-   },
-   "rush": {
-    "med": 9.4,
-    "q": [
-     0.0,
-     3.6,
-     9.4,
-     19.8,
-     29.6
-    ],
-    "p50": 0.0215,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 10.8,
-    "q": [
-     0.0,
-     4.2,
-     10.8,
-     24.3,
-     36.3
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "98%",
-     "Snap share (last 3)"
-    ],
-    [
-     "31.3",
-     "Pass attempts per game"
-    ],
-    [
-     "0.97",
-     "Pass TDs per game"
-    ],
-    [
-     "0.8",
-     "Red-zone touches per game"
-    ],
-    [
-     "9%",
-     "Share of team TDs"
-    ],
-    [
-     "0.80x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.975,
-    "games": [
-     {
-      "wk": 7,
-      "opp": "MIN",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 8,
-      "opp": "JAX",
-      "snap": 0.79,
-      "role": null
-     },
-     {
-      "wk": 9,
-      "opp": "DAL",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 10,
-      "opp": "MIA",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 11,
-      "opp": "HOU",
-      "snap": 0.94,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
    "key": "p4722908",
    "espnId": "4722908",
    "name": "Drew Ogletree",
@@ -13533,43 +13416,6 @@
    }
   },
   {
-   "key": "p5153650",
-   "espnId": "5153650",
-   "name": "Davon Booth",
-   "team": "IND",
-   "pos": "RB",
-   "game": "CIN@IND",
-   "td": {
-    "any": 0.0956,
-    "two": 0.0159,
-    "first": 0.0166
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "2%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.0",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.0",
-     "Touches per game"
-    ],
-    [
-     "1.00x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ]
-  },
-  {
    "key": "p2971281",
    "espnId": "2971281",
    "name": "Pharaoh Brown",
@@ -13743,82 +13589,6 @@
       "opp": "TEN",
       "snap": 0.05,
       "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p3929785",
-   "espnId": "3929785",
-   "name": "Nick Westbrook-Ikhine",
-   "team": "IND",
-   "pos": "WR",
-   "game": "CIN@IND",
-   "td": {
-    "any": 0.0698,
-    "two": 0.0054,
-    "first": 0.0121
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "12%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.4",
-     "Touches per game"
-    ],
-    [
-     "11%",
-     "Share of team TDs"
-    ],
-    [
-     "0.00x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.095,
-    "games": [
-     {
-      "wk": 4,
-      "opp": "WSH",
-      "snap": 0.17,
-      "role": null
-     },
-     {
-      "wk": 5,
-      "opp": "PIT",
-      "snap": 0.1,
-      "role": 0.023
-     },
-     {
-      "wk": 10,
-      "opp": "MIA",
-      "snap": 0.19,
-      "role": 0.048
-     },
-     {
-      "wk": 11,
-      "opp": "HOU",
-      "snap": 0.04,
-      "role": null
-     },
-     {
-      "wk": 12,
-      "opp": "NYG",
-      "snap": 0.06,
-      "role": 0.04
      }
     ]
    }
@@ -14599,67 +14369,6 @@
      }
     ]
    }
-  },
-  {
-   "key": "p4421446",
-   "espnId": "4421446",
-   "name": "Craig Reynolds",
-   "team": "WSH",
-   "pos": "RB",
-   "game": "WSH@MIN",
-   "td": {
-    "any": 0.1424,
-    "two": 0.0237,
-    "first": 0.0267
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": {
-    "med": 4.6,
-    "q": [
-     0.0,
-     0.0,
-     4.6,
-     6.4,
-     6.4
-    ],
-    "p50": 0.0,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 6.4,
-    "q": [
-     3.1,
-     4.1,
-     6.4,
-     6.4,
-     8.3
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "16%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.2",
-     "Red-zone touches per game"
-    ],
-    [
-     "3.8",
-     "Touches per game"
-    ],
-    [
-     "1.13x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ]
   },
   {
    "key": "p4048228",
@@ -48186,5 +47895,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-25T23:55:28Z"
+ "statusUpdatedAt": "2026-12-26T16:46:32Z"
 }
