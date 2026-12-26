@@ -399,8 +399,9 @@
     '<span class="word">Bueno•Sports</span></a>';
   var bar = document.querySelector('.page-topbar');
   if (bar && !bar.querySelector('.bueno-logo')) {
-    var first = bar.querySelector('.top-nav-btn, [data-sports-menu]');
-    if (first) first.insertAdjacentHTML('afterend', logo); else bar.insertAdjacentHTML('afterbegin', logo);
+    /* Hamburger removed 2026-12-26: logo starts the bar. sports-menu.js
+       normally injects it first; this is the guarded fallback. */
+    bar.insertAdjacentHTML('afterbegin', logo);
   }
   /* Sub-page top tabs (option C): move the sport's subnav under the
      header; lift the rolling score ticker out into its fitted glass
