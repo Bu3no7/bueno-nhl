@@ -2171,3 +2171,10 @@ select,#socSearch{min-height:44px}
 .bnav-btn,.liquid-top-tabs .bnav-btn,.liquid-top-tabs a{min-height:44px!important}
 .bov-tgbtn,.wn-pill,.wn-gotit,.mkt,.parlay-btn{min-height:44px}
 .bueno-logo{min-height:44px}
+
+/* Design polish (2026-12-27, 17-tips checklist): tabular numbers so odds
+   don't jitter, gold focus ring kept for keyboard users, buttons never
+   wrap to two lines, svh so full-height layouts track the phone chrome. */
+body{font-variant-numeric:tabular-nums;min-height:100svh}
+button:not([class*='labs-']):not(.tab){white-space:nowrap}
+:focus-visible{outline:2px solid #F5B942;outline-offset:2px}
