@@ -11186,118 +11186,6 @@
    }
   },
   {
-   "key": "p4362238",
-   "espnId": "4362238",
-   "name": "Chase Brown",
-   "team": "CIN",
-   "pos": "WR",
-   "game": "CIN@IND",
-   "td": {
-    "any": 0.3222,
-    "two": 0.0517,
-    "first": 0.0559
-   },
-   "status": "Questionable",
-   "injury": "ankle",
-   "pass": null,
-   "rush": {
-    "med": 56.9,
-    "q": [
-     10.7,
-     39.7,
-     56.9,
-     83.7,
-     106.3
-    ],
-    "p50": 0.5435,
-    "p75": 0.3116,
-    "p100": 0.1159
-   },
-   "rec": {
-    "med": 26.5,
-    "q": [
-     2.9,
-     12.5,
-     26.5,
-     46.4,
-     67.0
-    ],
-    "p50": 0.2118,
-    "p75": 0.0808,
-    "p100": 0.0142
-   },
-   "scr": {
-    "med": 84.6,
-    "q": [
-     39.2,
-     56.9,
-     84.6,
-     118.5,
-     146.7
-    ],
-    "p75": 0.5872,
-    "p100": 0.3938,
-    "p125": 0.1853
-   },
-   "metrics": [
-    [
-     "72%",
-     "Snap share (last 3)"
-    ],
-    [
-     "2.5",
-     "Red-zone touches per game"
-    ],
-    [
-     "17.1",
-     "Touches per game"
-    ],
-    [
-     "16%",
-     "Share of team TDs"
-    ],
-    [
-     "0.86x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 0.69,
-    "games": [
-     {
-      "wk": 11,
-      "opp": "WSH",
-      "snap": 0.59,
-      "role": 0.2
-     },
-     {
-      "wk": 12,
-      "opp": "NO",
-      "snap": 0.59,
-      "role": 0.111
-     },
-     {
-      "wk": 13,
-      "opp": "CLE",
-      "snap": 0.64,
-      "role": 0.109
-     },
-     {
-      "wk": 14,
-      "opp": "KC",
-      "snap": 0.82,
-      "role": 0.185
-     },
-     {
-      "wk": 15,
-      "opp": "CAR",
-      "snap": 0.71,
-      "role": 0.075
-     }
-    ]
-   }
-  },
-  {
    "key": "p3127310",
    "espnId": "3127310",
    "name": "Drew Sample",
@@ -11828,106 +11716,6 @@
       "wk": 15,
       "opp": "CAR",
       "snap": 0.24,
-      "role": 0.025
-     }
-    ]
-   }
-  },
-  {
-   "key": "p5092508",
-   "espnId": "5092508",
-   "name": "Colbie Young",
-   "team": "CIN",
-   "pos": "WR",
-   "game": "CIN@IND",
-   "td": {
-    "any": 0.1367,
-    "two": 0.0105,
-    "first": 0.0237
-   },
-   "status": "Questionable",
-   "injury": "ribs",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 6.4,
-    "q": [
-     0.0,
-     1.6,
-     6.4,
-     16.6,
-     30.6
-    ],
-    "p50": 0.0,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": null,
-   "metrics": [
-    [
-     "50%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.1",
-     "Touches per game"
-    ],
-    [
-     "14%",
-     "Share of team TDs"
-    ],
-    [
-     "1.17x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.042,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.2791,
-     "3": 0.0924,
-     "4": 0.0248,
-     "5": 0.0057,
-     "6": 0.0011
-    }
-   },
-   "usage": {
-    "avg": 0.301,
-    "games": [
-     {
-      "wk": 11,
-      "opp": "WSH",
-      "snap": 0.38,
-      "role": 0.05
-     },
-     {
-      "wk": 12,
-      "opp": "NO",
-      "snap": 0.63,
-      "role": 0.056
-     },
-     {
-      "wk": 13,
-      "opp": "CLE",
-      "snap": 0.43,
-      "role": 0.065
-     },
-     {
-      "wk": 14,
-      "opp": "KC",
-      "snap": 0.41,
-      "role": 0.037
-     },
-     {
-      "wk": 15,
-      "opp": "CAR",
-      "snap": 0.32,
       "role": 0.025
      }
     ]
@@ -42744,118 +42532,6 @@
    }
   },
   {
-   "key": "p4040655",
-   "espnId": "4040655",
-   "name": "Darnell Mooney",
-   "team": "NYG",
-   "pos": "WR",
-   "game": "NYG@DET",
-   "td": {
-    "any": 0.1481,
-    "two": 0.0114,
-    "first": 0.0211
-   },
-   "status": "Questionable",
-   "injury": "knee",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 14.1,
-    "q": [
-     0.0,
-     5.8,
-     14.1,
-     25.4,
-     42.2
-    ],
-    "p50": 0.0476,
-    "p75": 0.0204,
-    "p100": 0.0045
-   },
-   "scr": {
-    "med": 14.3,
-    "q": [
-     0.0,
-     5.4,
-     14.3,
-     26.4,
-     47.8
-    ],
-    "p75": 0.0205,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "53%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.3",
-     "Red-zone touches per game"
-    ],
-    [
-     "2.3",
-     "Touches per game"
-    ],
-    [
-     "4%",
-     "Share of team TDs"
-    ],
-    [
-     "0.72x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.236,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.348,
-     "3": 0.1332,
-     "4": 0.0416,
-     "5": 0.0111,
-     "6": 0.0026
-    }
-   },
-   "usage": {
-    "avg": 0.566,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "WSH",
-      "snap": 0.71,
-      "role": 0.147
-     },
-     {
-      "wk": 11,
-      "opp": "JAX",
-      "snap": 0.69,
-      "role": 0.132
-     },
-     {
-      "wk": 12,
-      "opp": "IND",
-      "snap": 0.5,
-      "role": 0.045
-     },
-     {
-      "wk": 13,
-      "opp": "SF",
-      "snap": 0.57,
-      "role": 0.147
-     },
-     {
-      "wk": 14,
-      "opp": "SEA",
-      "snap": 0.5,
-      "role": 0.033
-     }
-    ]
-   }
-  },
-  {
    "key": "p2975417",
    "espnId": "2975417",
    "name": "Patrick Ricard",
@@ -43401,7 +43077,7 @@
     "two": 0.0039,
     "first": 0.0085
    },
-   "status": "Questionable",
+   "status": null,
    "injury": null,
    "pass": null,
    "rush": null,
@@ -47045,6 +46721,24 @@
    "injury": "knee/hamstring"
   },
   {
+   "name": "Chase Brown",
+   "team": "CIN",
+   "pos": "WR",
+   "game": "CIN@IND",
+   "espnId": "4362238",
+   "status": "Out",
+   "injury": "ankle"
+  },
+  {
+   "name": "Colbie Young",
+   "team": "CIN",
+   "pos": "WR",
+   "game": "CIN@IND",
+   "espnId": "5092508",
+   "status": "Out",
+   "injury": "ribs"
+  },
+  {
    "name": "Case Keenum",
    "team": "CHI",
    "pos": "QB",
@@ -47205,6 +46899,15 @@
    "espnId": "4039505",
    "status": "Doubtful",
    "injury": "wrist"
+  },
+  {
+   "name": "Darnell Mooney",
+   "team": "NYG",
+   "pos": "WR",
+   "game": "NYG@DET",
+   "espnId": "4040655",
+   "status": "Out",
+   "injury": "knee"
   },
   {
    "name": "Deebo Samuel Sr.",
@@ -47609,5 +47312,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-26T20:10:48Z"
+ "statusUpdatedAt": "2026-12-26T23:40:55Z"
 }
