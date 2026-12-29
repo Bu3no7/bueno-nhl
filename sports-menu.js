@@ -18,10 +18,8 @@
    dots (Market Odds), gold liquid blob springs between tabs. Drag the
    pill to any edge (snaps; vertical on sides), chevron collapses it to
    the current page's icon (tap that icon to bring it back), gear opens
-   Dock settings with the bring-it-back explainer. Edge/collapsed/help/
-   snow persist in localStorage. Nav snow pile (liquid.js Christmas)
-   only runs on the full dock at the bottom — state is exposed as
-   window.__buenoDock + 'bueno-dock-state' events for that gate.
+   Dock settings with the bring-it-back explainer. Edge/collapsed/help    persist in localStorage. State is exposed as window.__buenoDock
+   + 'bueno-dock-state' events.
    Opened player cards/sheets sit above it (dock z 240). */
 (function () {
   if (document.querySelector('.bueno-dock')) return;
@@ -40,14 +38,13 @@
   var cur = TABS.findIndex(function (t) { return t[0] === here; });
   if (cur < 0) cur = 7; /* alerts etc: blob rests on dots */
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var state = { edge: 'bottom', collapsed: false, help: true, snow: true };
+  var state = { edge: 'bottom', collapsed: false, help: true };
   try {
     var saved = JSON.parse(localStorage.getItem('bueno-dock-v2') || 'null');
     if (saved) {
       if (['bottom','top','left','right'].indexOf(saved.edge) >= 0) state.edge = saved.edge;
       state.collapsed = !!saved.collapsed;
       state.help = saved.help !== false;
-      state.snow = saved.snow !== false;
     }
   } catch (e) {}
   function save() {
@@ -87,7 +84,6 @@
     '.bueno-dock.dock-collapsed a{display:none}' +
     '.bueno-dock.dock-collapsed a.on{display:flex;flex:0 0 44px;width:44px;height:44px;padding:0;background:linear-gradient(145deg,rgba(45,212,191,.45),rgba(232,193,90,.4));color:#fff}' +
     '.bueno-dock.dock-collapsed a.on::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#2dd4bf;border:2px solid #0a1c33}' +
-    '.bueno-dock:not(.dock-full-bottom) #xmasNavPile{display:none!important}' +
     '.bueno-dock-ghost{position:fixed;z-index:239;border:2px dashed rgba(45,212,191,.8);border-radius:999px;pointer-events:none;display:none;background:rgba(45,212,191,.08)}' +
     '.bueno-dock-toast{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:610;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:999px;background:rgba(10,28,51,.92);border:1px solid rgba(45,212,191,.6);color:#c9f5ee;font-size:13.5px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(14px)}' +
     '.bueno-dock-toast.show{opacity:1;transform:translate(-50%,0)}' +
@@ -136,8 +132,6 @@
     '<button type="button" class="bueno-dock-switch" data-sw="collapsed" role="switch" aria-label="Collapse dock"></button></div>' +
     '<div class="bueno-dock-setrow"><div><b>Help tips</b><small>Shows a short hint when you collapse or move the dock.</small></div>' +
     '<button type="button" class="bueno-dock-switch" data-sw="help" role="switch" aria-label="Help tips"></button></div>' +
-    '<div class="bueno-dock-setrow"><div><b>Nav snow</b><small>Snow pile collects only on the full dock at the bottom — none when collapsed or moved to another edge.</small></div>' +
-    '<button type="button" class="bueno-dock-switch" data-sw="snow" role="switch" aria-label="Nav snow"></button></div>' +
     '<div class="bueno-dock-howto"><b>Bring the dock back:</b> tap the single icon — that is your current page — and the full dock expands where it sits.<br>' +
     '<b>Move it:</b> press and drag the dock (or the collapsed icon) to any edge; it snaps and turns vertical on the sides.<br>' +
     '<b>Collapse it:</b> tap the chevron at the end of the pill, or flip Collapse dock above.</div>' +
@@ -299,7 +293,7 @@
     if (wasMoved) {
       state.edge = nearestEdge(r.left + r.width / 2, r.top + r.height / 2);
       apply(true);
-      showToast('Dock: ' + state.edge + (state.edge === 'bottom' && !state.collapsed ? '' : ' — snow pile only collects on the full dock at the bottom'));
+      showToast('Dock: ' + state.edge);
       setTimeout(function () { moved = false; }, 80);
     }
   }

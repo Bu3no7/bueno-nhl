@@ -2088,79 +2088,7 @@ body.liquid.nfl-field .fieldbg{display:none!important}
 .lf-mid::before{top:-29px}.lf-mid::after{bottom:-29px}
 @media(max-width:360px){.lf-ez{font-size:17px}.lf-num{font-size:23px}.lf-mid{width:104px;height:104px;font-size:32px}}
 
-/* Home center pulsing rings background (Alex picked A, 2026-12-23):
-   concentric teal/gold rings expanding from screen center behind the
-   glass, gold core glow, no field lines. liquid.js injects
-   .liquid-rings-bg on index.html only. */
-body.liquid.home-rings{background:#051426}
-.liquid-rings-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#143d6b 0%,#0a2547 45%,#051426 100%)}
-.lr-rings{position:absolute;left:50%;top:46%;width:0;height:0}
-.lr-ring{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid rgba(45,212,191,.95);box-shadow:0 0 14px rgba(45,212,191,.45);animation:lr-expand 4.2s ease-out infinite;will-change:transform,opacity}
-.lr-ring.gold{border-color:rgba(242,193,78,.95);border-width:3.5px;box-shadow:0 0 16px rgba(242,193,78,.5)}
-.lr-ring.thin{border-width:1px}
-.lr-base{position:absolute;left:0;top:0;border-radius:50%;border:1.5px solid rgba(45,212,191,.28)}
-.lr-base.gold{border-color:rgba(242,193,78,.3)}
-.lr-core{position:absolute;left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.34) 0%,rgba(45,212,191,.16) 45%,transparent 70%);animation:lr-core 4.2s ease-in-out infinite}
-.lr-dot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#f2c14e;box-shadow:0 0 18px 6px rgba(242,193,78,.55);animation:lr-core 4.2s ease-in-out infinite}
-@keyframes lr-expand{0%{transform:scale(.35);opacity:.95}65%{opacity:.28}100%{transform:scale(5.2);opacity:0}}
-@keyframes lr-core{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.18);opacity:1}}
-@media(prefers-reduced-motion:reduce){.lr-ring,.lr-core,.lr-dot{animation:none}.lr-ring{opacity:.35}}
 
-/* CHRISTMAS-WREATH-START temporary skin (Alex picked Wreath Rings D, 2026-12-23;
-   remove day after Christmas, Dec 26): rotating wreath + ring pulses behind
-   the glass on every page, snowfall + twinkling lights above content, mini tree behind
-   the glass (small, corner above nav, never covering cards), pointer-events none. liquid.js injects .xmas-back/.xmas-front.
-   Removal = delete this block + the liquid.js Christmas section. */
-.xmas-back{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.xmas-front{position:fixed;inset:0;z-index:1040;overflow:hidden;pointer-events:none}
-.xmas-wreath{position:absolute;left:50%;top:46%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:26px solid rgba(22,101,52,.5);box-shadow:inset 0 0 0 3px rgba(242,193,78,.5),0 0 44px rgba(45,212,191,.25);animation:xmas-spin 46s linear infinite}
-.xmas-wreath i{position:absolute;width:15px;height:15px;margin:-7px 0 0 -7px;border-radius:50%}
-@keyframes xmas-spin{to{transform:rotate(360deg)}}
-.xmas-ringpulse{position:absolute;left:50%;top:46%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid rgba(242,193,78,.8);animation:xmas-expand 4.2s ease-out infinite}
-@keyframes xmas-expand{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
-.xmas-snow i{position:absolute;top:-12px;background:#fff;border-radius:50%;opacity:.85;animation:xmas-fall linear infinite}
-@keyframes xmas-fall{to{transform:translateY(110vh) translateX(24px)}}
-.xmas-lights{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:space-around}
-.xmas-lights i{width:9px;height:9px;border-radius:50%;animation:xmas-tw 1.6s ease-in-out infinite alternate}
-.xmas-lights i:nth-child(3n){background:#ef4444;box-shadow:0 0 12px #ef4444}
-.xmas-lights i:nth-child(3n+1){background:#f2c14e;box-shadow:0 0 12px #f2c14e}
-.xmas-lights i:nth-child(3n+2){background:#2dd4bf;box-shadow:0 0 12px #2dd4bf}
-@keyframes xmas-tw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
-.xmas-tree{position:absolute;left:4px;bottom:76px;width:54px;text-align:center;transform:scale(.62);transform-origin:bottom left;opacity:.92;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
-.xmas-tree .xt-star{color:#f2c14e;font-size:18px;line-height:1;animation:xmas-tw 1.4s ease-in-out infinite alternate}
-.xmas-tree .xt-pine{margin:-4px auto 0;width:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:34px solid #14532d}
-.xmas-tree .xt-pine2{margin:-16px auto 0;width:0;border-left:29px solid transparent;border-right:29px solid transparent;border-bottom:38px solid #166534}
-.xmas-tree .xt-trunk{width:9px;height:10px;background:#7c4a21;margin:0 auto}
-.xmas-tree .xt-gift{width:18px;height:14px;margin:2px auto 0;background:linear-gradient(90deg,#991b1b 42%,#f2c14e 42%,#f2c14e 58%,#991b1b 58%);border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.5)}
-@media(prefers-reduced-motion:reduce){.xmas-back *,.xmas-front *{animation:none!important}}
-
-/* Nav snow (Alex's idea, 2026-12-25, mock v4 approved): falling snow
-   collects on top of the bottom dock. Swipe the pile to brush it off,
-   swirl to roll a snowball, stack 3 to build a snowman at the dock's
-   left end. Canvas flakes in liquid.js replace the CSS .xmas-snow
-   flakes so the same snowfall lands and piles (pile fills fast).
-   Ticker pill shifts right so the snowman spot stays clear. Part of
-   the Christmas skin: Dec 26 removal deletes this with the block. */
-.xmas-snow{display:none}
-#xmasNavPile{position:absolute;left:-8px;width:calc(100% + 16px);bottom:calc(100% - 7px);height:52px;z-index:55;touch-action:none;cursor:grab}
-#xmasNavPile:active{cursor:grabbing}
-#xmasFall{position:fixed;inset:0;width:100%;height:100%;z-index:245;pointer-events:none}
-#xmasSnowmanTap{position:fixed;z-index:246;width:76px;height:104px;border:0;background:transparent;cursor:pointer;padding:0;pointer-events:none}
-body.liquid .stk-ticker.liquid-ticker-pill{left:max(102px,calc(50% - 88px))}
-
-/* Ticker below the nav (Alex, 2026-12-25, temporary for Christmas):
-   the rolling score banner drops to the very bottom edge and the dock
-   lifts above it, so the snow pile + snowman sit clear on top of the
-   dock with nothing crossing them. Ticker goes full width again (the
-   snowman no longer shares its row). Only on pages that actually have
-   a ticker; Home/Market Odds dock stays put. Inside this block, so
-   the Dec 26 removal restores ticker-above-nav automatically. */
-body.liquid .stk-ticker.liquid-ticker-pill{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom))}
-/* dock lifts only while the ticker is actually showing (page scripts
-   set inline display:none when there is nothing to scroll) */
-body.liquid:has(.stk-ticker.liquid-ticker-pill:not([style*="display: none"])) .bueno-dock{bottom:calc(50px + env(safe-area-inset-bottom))}
-body.liquid:has(.stk-ticker.liquid-ticker-pill:not([style*="display: none"])){padding-bottom:calc(142px + env(safe-area-inset-bottom))}
-/* CHRISTMAS-WREATH-END */
 /* LIQUID-GLASS-END */
 
 /* Mobile tap/zoom fixes (2026-12-25 audit): inputs >=16px so iOS doesn't
