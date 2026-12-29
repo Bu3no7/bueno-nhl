@@ -341,8 +341,12 @@ body.liquid .contact-line a{display:inline-block;padding:.45rem .8rem;border-rad
 /* Sub-page top tabs (Alex picked option C, 2026-12-23): text tabs under
    the header, teal-to-gold underline on active, scroll sideways. liquid.js
    moves each sport's old bottom subnav up under the top bar. The rolling
-   score banner keeps its fitted glass-pill look, fixed clean above the
-   sports nav (liquid.js lifts the ticker out of the subnav into it). */
+   score banner keeps its fitted glass-pill look (liquid.js lifts the
+   ticker out of the subnav into it). Ticker sits low (Alex, 2026-12-29):
+   the banner drops to the very bottom edge below the dock, like it sat
+   during Christmas, and the dock lifts above it only while the ticker
+   is actually showing (page scripts set inline display:none when there
+   is nothing to scroll). Pages with no ticker keep the dock put. */
 body.liquid:has(.bottom-nav),body.liquid:has(nav.bottom){padding-bottom:calc(134px + env(safe-area-inset-bottom))}
 body.liquid .liquid-top-tabs{position:static;left:auto;right:auto;transform:none;width:auto;max-width:none;box-sizing:border-box;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:22px;padding:0 16px;margin:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border:0;border-bottom:1px solid rgba(165,195,255,.18);border-radius:0;background:linear-gradient(165deg,rgba(20,36,70,.45),rgba(7,11,18,.45));backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);box-shadow:none}
 body.liquid .liquid-top-tabs::-webkit-scrollbar{display:none}
@@ -351,8 +355,10 @@ body.liquid .liquid-top-tabs .bnav-ico,body.liquid .liquid-top-tabs .ic{display:
 body.liquid .liquid-top-tabs .bnav-btn.active,body.liquid .liquid-top-tabs a.on{color:#fff}
 body.liquid .liquid-top-tabs .bnav-btn.active::after,body.liquid .liquid-top-tabs a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#2dd4bf,#f0c35c)}
 body.liquid .liquid-top-tabs .bnav-live-badge{top:3px;right:-16px}
-body.liquid .stk-ticker.liquid-ticker-pill{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:1095;height:34px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-radius:999px;border:1px solid rgba(165,195,255,.22);background:linear-gradient(165deg,rgba(20,36,70,.78),rgba(7,11,18,.85));backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.4);box-sizing:border-box}
+body.liquid .stk-ticker.liquid-ticker-pill{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:1095;height:34px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-radius:999px;border:1px solid rgba(165,195,255,.22);background:linear-gradient(165deg,rgba(20,36,70,.78),rgba(7,11,18,.85));backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.4);box-sizing:border-box;margin:0}
 body.liquid .stk-ticker.liquid-ticker-pill .stk-track{padding:0}
+body.liquid:has(.stk-ticker.liquid-ticker-pill:not([style*="display: none"])) .bueno-dock.dock-edge-bottom{bottom:calc(50px + env(safe-area-inset-bottom))}
+body.liquid:has(.stk-ticker.liquid-ticker-pill:not([style*="display: none"])){padding-bottom:calc(142px + env(safe-area-inset-bottom))}
 @media(max-width:360px){body.liquid .liquid-top-tabs{gap:18px;padding:0 12px}body.liquid .liquid-top-tabs .bnav-btn,body.liquid .liquid-top-tabs a{font-size:.8rem;padding:10px 2px 12px}}
 body.liquid:has(.bottom-nav) .wn-pill,body.liquid:has(nav.bottom) .wn-pill{bottom:calc(146px + env(safe-area-inset-bottom))!important}
 
