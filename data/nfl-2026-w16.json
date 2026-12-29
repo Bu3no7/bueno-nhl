@@ -5789,7 +5789,7 @@
     "first": 0.0534
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "knee",
    "pass": null,
    "rush": null,
    "rec": {
@@ -6130,7 +6130,7 @@
     "first": 0.0411
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "hip",
    "pass": null,
    "rush": null,
    "rec": {
@@ -8773,7 +8773,7 @@
     "two": 0.0495,
     "first": 0.06
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": null,
@@ -20327,123 +20327,6 @@
    }
   },
   {
-   "key": "p4242512",
-   "espnId": "4242512",
-   "name": "Malik Willis",
-   "team": "MIA",
-   "pos": "QB",
-   "game": "LAC@MIA",
-   "td": {
-    "any": 0.1923,
-    "two": 0.0481,
-    "first": 0.0325,
-    "passTd": 0.7706
-   },
-   "status": null,
-   "injury": null,
-   "pass": {
-    "med": 133.8,
-    "q": [
-     5.9,
-     69.5,
-     133.8,
-     206.1,
-     278.5
-    ],
-    "p200": 0.3382,
-    "p300": 0.0619,
-    "p400": 0.0115
-   },
-   "rush": {
-    "med": 18.7,
-    "q": [
-     0.9,
-     4.3,
-     18.7,
-     28.7,
-     39.2
-    ],
-    "p50": 0.0455,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "rec": null,
-   "scr": {
-    "med": 19.7,
-    "q": [
-     1.3,
-     4.8,
-     19.7,
-     31.4,
-     43.3
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "100%",
-     "Snap share (last 3)"
-    ],
-    [
-     "19.3",
-     "Pass attempts per game"
-    ],
-    [
-     "0.73",
-     "Pass TDs per game"
-    ],
-    [
-     "0.7",
-     "Red-zone touches per game"
-    ],
-    [
-     "18%",
-     "Share of team TDs"
-    ],
-    [
-     "0.57x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "usage": {
-    "avg": 1.0,
-    "games": [
-     {
-      "wk": 5,
-      "opp": "CIN",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 7,
-      "opp": "NYJ",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 8,
-      "opp": "NE",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 9,
-      "opp": "DET",
-      "snap": 1.0,
-      "role": null
-     },
-     {
-      "wk": 15,
-      "opp": "GB",
-      "snap": 1.0,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
    "key": "p4685116",
    "espnId": "4685116",
    "name": "DJ Herman",
@@ -26300,7 +26183,7 @@
     "passTd": 0.7488
    },
    "status": "Questionable",
-   "injury": null,
+   "injury": "knee",
    "pass": {
     "med": 211.5,
     "q": [
@@ -33454,7 +33337,7 @@
     "two": 0.0874,
     "first": 0.0525
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": {
@@ -34263,8 +34146,8 @@
     "two": 0.0064,
     "first": 0.0161
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "head",
    "pass": null,
    "rush": null,
    "rec": {
@@ -38092,8 +37975,8 @@
     "two": 0.0416,
     "first": 0.034
    },
-   "status": null,
-   "injury": null,
+   "status": "Questionable",
+   "injury": "head",
    "pass": null,
    "rush": null,
    "rec": {
@@ -38403,7 +38286,7 @@
     "two": 0.0143,
     "first": 0.0243
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": null,
@@ -38771,118 +38654,6 @@
       "opp": "HOU",
       "snap": 0.2,
       "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4685415",
-   "espnId": "4685415",
-   "name": "Travis Hunter",
-   "team": "JAX",
-   "pos": "WR",
-   "game": "JAX@DAL",
-   "td": {
-    "any": 0.0858,
-    "two": 0.0066,
-    "first": 0.0112
-   },
-   "status": "Questionable",
-   "injury": "thumb",
-   "pass": null,
-   "rush": null,
-   "rec": {
-    "med": 11.1,
-    "q": [
-     0.0,
-     2.1,
-     11.1,
-     22.9,
-     40.9
-    ],
-    "p50": 0.0615,
-    "p75": 0.0,
-    "p100": 0.0
-   },
-   "scr": {
-    "med": 13.3,
-    "q": [
-     0.0,
-     6.3,
-     13.3,
-     28.1,
-     42.8
-    ],
-    "p75": 0.0,
-    "p100": 0.0,
-    "p125": 0.0
-   },
-   "metrics": [
-    [
-     "18%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.4",
-     "Red-zone touches per game"
-    ],
-    [
-     "2.5",
-     "Touches per game"
-    ],
-    [
-     "4%",
-     "Share of team TDs"
-    ],
-    [
-     "0.52x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.345,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.3852,
-     "3": 0.1579,
-     "4": 0.0531,
-     "5": 0.0152,
-     "6": 0.0038
-    }
-   },
-   "usage": {
-    "avg": 0.117,
-    "games": [
-     {
-      "wk": 11,
-      "opp": "NYG",
-      "snap": 0.08,
-      "role": 0.022
-     },
-     {
-      "wk": 12,
-      "opp": "TEN",
-      "snap": 0.19,
-      "role": 0.067
-     },
-     {
-      "wk": 13,
-      "opp": "CHI",
-      "snap": 0.29,
-      "role": 0.081
-     },
-     {
-      "wk": 14,
-      "opp": "PIT",
-      "snap": 0.16,
-      "role": null
-     },
-     {
-      "wk": 15,
-      "opp": "HOU",
-      "snap": 0.04,
-      "role": 0.0
      }
     ]
    }
@@ -39260,7 +39031,7 @@
     "two": 0.062,
     "first": 0.0507
    },
-   "status": null,
+   "status": "Questionable",
    "injury": null,
    "pass": null,
    "rush": null,
@@ -40286,94 +40057,6 @@
       "wk": 15,
       "opp": "LAR",
       "snap": 0.17,
-      "role": null
-     }
-    ]
-   }
-  },
-  {
-   "key": "p4372096",
-   "espnId": "4372096",
-   "name": "Luke Schoonmaker",
-   "team": "DAL",
-   "pos": "TE",
-   "game": "JAX@DAL",
-   "td": {
-    "any": 0.0926,
-    "two": 0.006,
-    "first": 0.0121
-   },
-   "status": null,
-   "injury": null,
-   "pass": null,
-   "rush": null,
-   "rec": null,
-   "scr": null,
-   "metrics": [
-    [
-     "31%",
-     "Snap share (last 3)"
-    ],
-    [
-     "0.1",
-     "Red-zone touches per game"
-    ],
-    [
-     "1.3",
-     "Touches per game"
-    ],
-    [
-     "1%",
-     "Share of team TDs"
-    ],
-    [
-     "0.77x",
-     "Touch trend (last 3 vs overall)"
-    ]
-   ],
-   "recC": {
-    "lam": 1.154,
-    "med": 1,
-    "line": 0.5,
-    "p": {
-     "2": 0.3201,
-     "3": 0.1124,
-     "4": 0.0313,
-     "5": 0.0073,
-     "6": 0.0014
-    }
-   },
-   "usage": {
-    "avg": 0.206,
-    "games": [
-     {
-      "wk": 10,
-      "opp": "SF",
-      "snap": 0.34,
-      "role": 0.041
-     },
-     {
-      "wk": 11,
-      "opp": "TEN",
-      "snap": 0.38,
-      "role": 0.03
-     },
-     {
-      "wk": 12,
-      "opp": "PHI",
-      "snap": 0.21,
-      "role": null
-     },
-     {
-      "wk": 13,
-      "opp": "SEA",
-      "snap": 0.18,
-      "role": 0.037
-     },
-     {
-      "wk": 15,
-      "opp": "LAR",
-      "snap": 0.19,
       "role": null
      }
     ]
@@ -45640,6 +45323,15 @@
    "injury": "knee"
   },
   {
+   "name": "Luke Schoonmaker",
+   "team": "DAL",
+   "pos": "TE",
+   "game": "JAX@DAL",
+   "espnId": "4372096",
+   "status": "Out",
+   "injury": null
+  },
+  {
    "name": "LeQuint Allen Jr.",
    "team": "JAX",
    "pos": "RB",
@@ -45656,6 +45348,15 @@
    "espnId": "3059989",
    "status": "Out",
    "injury": "coach's decision"
+  },
+  {
+   "name": "Travis Hunter",
+   "team": "JAX",
+   "pos": "WR",
+   "game": "JAX@DAL",
+   "espnId": "4685415",
+   "status": "Out",
+   "injury": "thumb"
   },
   {
    "name": "Tre' Harris",
@@ -45683,6 +45384,15 @@
    "espnId": "4241802",
    "status": "Doubtful",
    "injury": "groin"
+  },
+  {
+   "name": "Malik Willis",
+   "team": "MIA",
+   "pos": "QB",
+   "game": "LAC@MIA",
+   "espnId": "4242512",
+   "status": "Out",
+   "injury": null
   },
   {
    "name": "Zach Charbonnet",
@@ -46204,5 +45914,5 @@
   }
  ],
  "byes": [],
- "statusUpdatedAt": "2026-12-27T19:35:35Z"
+ "statusUpdatedAt": "2026-12-28T23:55:32Z"
 }
