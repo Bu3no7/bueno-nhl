@@ -2082,13 +2082,12 @@ function sheetScorersHtml(g) {
 function sheetGoalieCardsHtml(g) {
   return `<div class="gs-goalies">${[g.away, g.home].map((t) => {
     const pg = panelGoalie(g, t);
-    if (!pg.id) return `<div class="gs-gcard"><strong>${esc(pg.name)}</strong><span class="muted small">${esc(t)} · TBD</span></div>`;
+    if (!pg.id) return `<div class="gs-gcard"><span class="gs-ginfo"><strong>${esc(pg.name)}</strong><span class="muted small">${esc(t)} · TBD</span></span></div>`;
     const sv = goalieSvCache[pg.id];
     const svTxt = sv ? ` · Save % ${(sv * 100).toFixed(1)}%` : '';
     return `<button class="gs-gcard goalie-open" data-goalie="${pg.id}" data-team="${esc(t)}" data-game="${g.id}" title="Open ${esc(pg.name)} card">
       <img class="gs-hs" src="${esc(headshotUrl(t, pg.id))}" alt="" ${imgFallback}>
-      <span class="gs-ginfo"><strong>${esc(pg.name)}</strong><span class="muted small">${esc(t)} · ${esc(pg.tag || '')}${svTxt}</span></span>
-      <span class="gs-tap">Goalie card ▸</span>
+      <span class="gs-ginfo"><strong>${esc(pg.name)}</strong><span class="muted small">${esc(t)} · ${esc(pg.tag || '')}${svTxt}</span><span class="gs-tap">Goalie card ▸</span></span>
     </button>`;
   }).join('')}</div>`;
 }

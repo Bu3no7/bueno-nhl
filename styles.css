@@ -1118,11 +1118,13 @@ tr.team-row:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px
 .gs-score { display: block; font-size: .95rem; font-weight: 750; color: var(--text); font-variant-numeric: tabular-nums; }
 .gs-tap { display: block; font-size: .68rem; color: var(--teal); }
 .gs-goalies { display: flex; gap: .6rem; }
-.gs-gcard { flex: 1; display: flex; align-items: center; gap: .55rem; background: rgba(255,255,255,.04); border: 1px solid transparent; border-radius: 12px; padding: .6rem; color: var(--text); font: inherit; cursor: pointer; text-align: left; min-width: 0; }
+.gs-sec-body .gs-goalies > .gs-gcard { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; background: rgba(255,255,255,.04); border: 1px solid transparent; border-radius: 12px; padding: .6rem; color: var(--text); font: inherit; cursor: pointer; text-align: left; min-width: 0; overflow: hidden; white-space: normal; }
 .gs-gcard:active { border-color: var(--gold); }
 .gs-hs { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: #22314f; }
-.gs-ginfo { display: flex; flex-direction: column; min-width: 0; }
-.gs-ginfo strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gs-ginfo { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.gs-ginfo strong { line-height: 1.2; overflow-wrap: break-word; }
+.gs-ginfo .muted { line-height: 1.3; overflow-wrap: break-word; }
+.gs-ginfo .gs-tap { margin-top: .3rem; }
 .gs-stat { margin-bottom: .65rem; }
 .gs-stat label { display: flex; justify-content: space-between; font-size: .82rem; margin-bottom: .25rem; color: var(--muted); }
 .gs-bar { height: 8px; border-radius: 99px; background: var(--panel3); overflow: hidden; display: flex; }
