@@ -579,11 +579,47 @@ async function main() {
     };
   });
 
-  // 7. standings
-  try {
-    const st = await counted(fetchRetry(`${API}/standings/${dateStr}`, 'standings'));
-    out.standings = slimStandings(st);
-  } catch (e) { out.standings = {}; }
+  // 7. standings — dedicated hardened fetch (2026-12-29 failure: the
+  // health gate killed three Actions attempts on "standings empty" while
+  // every other section loaded; the old code swallowed the error, so the
+  // log never said whether the API errored or returned an empty array).
+  // Browser-style headers (the NHL API intermittently 403s bare
+  // datacenter requests), a timeout, longer backoff, an explicit
+  // non-empty check (a 200 with standings:[] is a failure, not data),
+  // and a same-day fallback to /standings/now. Errors are logged.
+  // The health gate still fails the build if standings end up empty —
+  // no stale or fabricated standings are ever substituted.
+  out.standings = {};
+  {
+    const fetchStandingsOnce = async (url) => {
+      const r = await fetch(url, {
+        headers: {
+          'Accept': 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+        },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!r.ok) throw new Error(`NHL API ${r.status} for ${url}`);
+      const d = await r.json();
+      const slim = slimStandings(d);
+      if (!Object.keys(slim).length) throw new Error(`empty standings array from ${url}`);
+      return slim;
+    };
+    const urls = [`${API}/standings/${dateStr}`, `${API}/standings/now`];
+    for (const url of urls) {
+      for (let n = 0; n < 5 && !Object.keys(out.standings).length; n++) {
+        try {
+          out.standings = await counted(fetchStandingsOnce(url));
+          console.log(`[data-builder] standings: ${Object.keys(out.standings).length} teams from ${url}`);
+        } catch (e) {
+          console.error(`[data-builder] standings attempt ${n + 1}/5 failed (${url}): ${e && e.message}`);
+          if (n < 4) await sleep(Math.min(30000, 2000 * Math.pow(2, n)));
+        }
+      }
+      if (Object.keys(out.standings).length) break;
+    }
+    if (!Object.keys(out.standings).length) failCounts.standings++;
+  }
 
   // 7b. first-month blend inputs (best effort, never gated): season start,
   // league lambda from standings, and per-team season-to-date GP/GF/SOG
