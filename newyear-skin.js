@@ -29,6 +29,46 @@
   }
   tickCd(); setInterval(tickCd, 1000);
 
+
+  /* New Year's popup card (Alex approved mock v5) — once per visitor. */
+  try {
+    var NY_KEY = 'bueno-ny-popup-2027-v1';
+    if (!localStorage.getItem(NY_KEY)) {
+      setTimeout(function () {
+        if (document.querySelector('.ny-scrim')) return;
+        var scrim = document.createElement('div');
+        scrim.className = 'ny-scrim';
+        scrim.innerHTML =
+          '<div class="ny-pop" role="dialog" aria-modal="true" aria-label="Happy New Years from Bueno Sports">' +
+          '<button class="ny-close" aria-label="Close">&#10005;</button>' +
+          '<div class="ny-mark"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nyBgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a160c"/><stop offset="1" stop-color="#000000"/></linearGradient><linearGradient id="nyLnA" gradientUnits="userSpaceOnUse" x1="110" y1="383" x2="414" y2="142"><stop offset="0" stop-color="#8a6d1f"/><stop offset="1" stop-color="#f0d48a"/></linearGradient></defs><rect width="512" height="512" fill="url(#nyBgA)"/><polyline points="110,383 180,330 229,346 299,252 370,198 414,142" fill="none" stroke="url(#nyLnA)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="414" cy="142" r="30" fill="#e9c766"/></svg></div>' +
+          '<h2>Happy New Years<br>from <span class="ny-gold">Bueno Sports</span></h2>' +
+          '<div class="ny-year-row">' +
+          '<div class="ny-vector" aria-hidden="true"><svg viewBox="0 0 64 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="34" r="3.2" fill="currentColor" stroke="none"/><path d="M32 8v12M32 48v12M6 34h12M46 34h12M13.6 15.6l8.5 8.5M41.9 43.9l8.5 8.5M50.4 15.6l-8.5 8.5M22.1 43.9l-8.5 8.5"/><path d="M20 12l3.5 7M44 12l-3.5 7M20 56l3.5-7M44 56l-3.5-7M8 22l7 3.5M56 22l-7 3.5M8 46l7-3.5M56 46l-7-3.5" stroke-width="1.8" opacity=".75"/><circle cx="32" cy="4" r="1.8" fill="currentColor" stroke="none"/><circle cx="32" cy="64" r="1.8" fill="currentColor" stroke="none"/><circle cx="2" cy="34" r="1.8" fill="currentColor" stroke="none"/><circle cx="62" cy="34" r="1.8" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.6" fill="currentColor" stroke="none"/><circle cx="54" cy="10" r="1.6" fill="currentColor" stroke="none"/><circle cx="10" cy="58" r="1.6" fill="currentColor" stroke="none"/><circle cx="54" cy="58" r="1.6" fill="currentColor" stroke="none"/><path d="M24 72c3-3 5-3 8 0M36 76c2.4-2.4 4-2.4 6.4 0" stroke-width="1.6" opacity=".6"/></svg></div>' +
+          '<div class="ny-bigyear">2027</div>' +
+          '<div class="ny-vector ny-pair" aria-hidden="true"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(34 42) rotate(-28)"><path d="M-10 -30h20c0 15-3 28-10 28S-10 -15-10 -30Z"/><path d="M-8 -22c2.7 1.8 5.3-1.8 8 0s5.3 1.8 8 0" stroke-width="1.7" opacity=".85"/><path d="M0 -2v24M-9 28h18M-5 22h10"/><circle cx="-3.5" cy="-12" r="1.5" fill="currentColor" stroke="none"/><circle cx="3" cy="-16" r="1.2" fill="currentColor" stroke="none"/><circle cx="0" cy="-7" r="1" fill="currentColor" stroke="none"/></g><g transform="translate(46 42) rotate(28)"><path d="M-10 -30h20c0 15-3 28-10 28S-10 -15-10 -30Z"/><path d="M-8 -22c2.7 1.8 5.3-1.8 8 0s5.3 1.8 8 0" stroke-width="1.7" opacity=".85"/><path d="M0 -2v24M-9 28h18M-5 22h10"/><circle cx="3.5" cy="-12" r="1.5" fill="currentColor" stroke="none"/><circle cx="-3" cy="-16" r="1.2" fill="currentColor" stroke="none"/><circle cx="0" cy="-7" r="1" fill="currentColor" stroke="none"/></g><circle cx="40" cy="55" r="1.8" fill="currentColor" stroke="none"/><path d="M8 14v6M5 17h6M72 14v6M69 17h6" stroke-width="1.8"/></svg></div>' +
+          '</div>' +
+          '<p>Thank you for riding with us this year. The board keeps posting every morning, and we keep grading it every night.</p>' +
+          '<button class="ny-cta">See tonight\'s board</button>' +
+          '<button class="ny-ghost">Close</button></div>';
+        document.body.appendChild(scrim);
+        requestAnimationFrame(function () { scrim.classList.add('on'); });
+        function dismiss() {
+          try { localStorage.setItem(NY_KEY, '1'); } catch (e) {}
+          scrim.classList.remove('on');
+          setTimeout(function () { scrim.remove(); }, 350);
+        }
+        scrim.querySelector('.ny-close').addEventListener('click', dismiss);
+        scrim.querySelector('.ny-ghost').addEventListener('click', dismiss);
+        scrim.addEventListener('click', function (e) { if (e.target === scrim) dismiss(); });
+        scrim.querySelector('.ny-cta').addEventListener('click', function () {
+          dismiss();
+          if (!/nhl\.html$/.test(location.pathname)) location.href = 'nhl.html';
+        });
+      }, 900);
+    }
+  } catch (e) {}
+
   /* Fireworks (Subtle default, as mocked). Paused when tab hidden. */
   var ctx = cv.getContext('2d');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
