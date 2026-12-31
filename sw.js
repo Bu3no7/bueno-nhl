@@ -5,7 +5,7 @@
  * Keep this file minimal and robust: if it throws, nothing pings.
  */
 
-var BUENO_SW_VERSION = 'liquid-v10-2026-12-30-white-frost-maps';
+var BUENO_SW_VERSION = 'liquid-v11-2026-12-30-maps-1for1';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (event) {
