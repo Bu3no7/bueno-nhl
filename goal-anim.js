@@ -135,8 +135,8 @@ function animateGoalRink(gl, onDone) {
 
   function drawRink() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0a1e33'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(120,180,230,0.05)';
+    ctx.fillStyle = '#eef6fb'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(2,132,199,0.06)';
     ctx.beginPath(); ctx.ellipse(W / 2, H * 0.3, W * 0.48, H * 0.28, 0, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#c23b3b'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(mapX(89), 0); ctx.lineTo(mapX(89), H); ctx.stroke();
@@ -154,12 +154,12 @@ function animateGoalRink(gl, onDone) {
       ctx.beginPath(); ctx.arc(mapX(fx), mapY(fy), 2, 0, Math.PI * 2); ctx.fill();
     }
     ctx.beginPath(); ctx.arc(mapX(0), mapY(0), 13, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = '#d7e3f4'; ctx.lineWidth = 2;
+    ctx.strokeStyle = '#164e63'; ctx.lineWidth = 2;
     ctx.strokeRect(mapX(89) - 4, mapY(0) - 9, 6, 18);
     ctx.strokeRect(mapX(-89) - 2, mapY(0) - 9, 6, 18);
     // buzzer-red goal light housing behind the attacking net (lit at GOAL_AT)
     ctx.beginPath(); ctx.arc(mapX(89) - 14, mapY(0), 7, 0, Math.PI * 2);
-    ctx.fillStyle = '#2a0d0d'; ctx.fill();
+    ctx.fillStyle = '#fff1f2'; ctx.fill();
     ctx.strokeStyle = '#5a2020'; ctx.lineWidth = 1.5; ctx.stroke();
     // faint gold slot wash
     ctx.fillStyle = 'rgba(255,215,106,0.07)';

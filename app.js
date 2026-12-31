@@ -1015,16 +1015,16 @@ function egRinkSvg() {
   const Y = (fy) => (42.5 - fy).toFixed(1);
   let s = '<svg class="eg-rink" viewBox="0 0 115 85" role="img" aria-label="Map of tonight\'s goals">';
   s += '<defs><linearGradient id="egIce" x1="0" y1="0" x2="0" y2="1">'
-    + '<stop offset="0" stop-color="#172941"/><stop offset="1" stop-color="#0c1626"/></linearGradient></defs>';
-  s += '<rect x="0.4" y="0.4" width="114.2" height="84.2" rx="4" fill="url(#egIce)" stroke="rgba(165,195,255,.35)" stroke-width="0.5"/>';
-  s += `<line x1="${X(0)}" y1="1" x2="${X(0)}" y2="84" stroke="rgba(255,110,110,.45)" stroke-width="0.8"/>`;
-  s += `<line x1="${X(25)}" y1="1" x2="${X(25)}" y2="84" stroke="rgba(110,160,255,.5)" stroke-width="1.4"/>`;
-  s += `<line x1="${X(89)}" y1="1" x2="${X(89)}" y2="84" stroke="rgba(255,110,110,.5)" stroke-width="0.5"/>`;
+    + '<stop offset="0" stop-color="#fbfdff"/><stop offset="1" stop-color="#dceef7"/></linearGradient></defs>';
+  s += '<rect x="0.4" y="0.4" width="114.2" height="84.2" rx="4" fill="url(#egIce)" stroke="rgba(22,78,99,.55)" stroke-width="0.5"/>';
+  s += `<line x1="${X(0)}" y1="1" x2="${X(0)}" y2="84" stroke="rgba(225,29,72,.55)" stroke-width="0.8"/>`;
+  s += `<line x1="${X(25)}" y1="1" x2="${X(25)}" y2="84" stroke="rgba(2,132,199,.65)" stroke-width="1.4"/>`;
+  s += `<line x1="${X(89)}" y1="1" x2="${X(89)}" y2="84" stroke="rgba(225,29,72,.6)" stroke-width="0.5"/>`;
   for (const fy of [22, -22]) {
-    s += `<circle cx="${X(69)}" cy="${Y(fy)}" r="15" fill="none" stroke="rgba(160,200,255,.4)" stroke-width="0.5"/>`;
+    s += `<circle cx="${X(69)}" cy="${Y(fy)}" r="15" fill="none" stroke="rgba(22,78,99,.55)" stroke-width="0.5"/>`;
     s += `<circle cx="${X(69)}" cy="${Y(fy)}" r="1.1" fill="rgba(255,110,110,.85)"/>`;
   }
-  s += `<path d="M ${X(89)} ${Y(6)} A 6 6 0 0 0 ${X(89)} ${Y(-6)} Z" fill="rgba(110,170,255,.30)" stroke="rgba(255,110,110,.7)" stroke-width="0.4"/>`;
+  s += `<path d="M ${X(89)} ${Y(6)} A 6 6 0 0 0 ${X(89)} ${Y(-6)} Z" fill="rgba(2,132,199,.22)" stroke="rgba(225,29,72,.75)" stroke-width="0.4"/>`;
   s += `<rect x="${X(88.2)}" y="${Y(3)}" width="2.4" height="6" fill="rgba(255,80,80,.18)" stroke="#ff5050" stroke-width="0.6"/>`;
   const spot = goals[idx];
   if (spot && spot.x != null && spot.y != null) {
@@ -4884,23 +4884,23 @@ function bubbleMapSvg(att, opts) {
     const sx = (y) => 20 + ((Math.max(-42.5, Math.min(42.5, y)) + 42.5) / 85) * 360;
     const sy = (x) => 16 + ((100 - Math.max(-3, Math.min(100, x))) / 103) * 398;
     let h = '<svg viewBox="0 0 400 430" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shot map">';
-    h += '<path d="M20 414 L20 118 Q20 16 108 16 L292 16 Q380 16 380 118 L380 414 Z" fill="#0d1830" stroke="rgba(165,195,255,.4)" stroke-width="2"/>';
-    h += '<line x1="24" y1="58" x2="376" y2="58" stroke="rgba(240,102,94,.45)" stroke-width="3"/>';
-    h += '<path d="M174.5 58 A25.5 23 0 0 0 225.5 58 Z" fill="rgba(94,168,255,.20)" stroke="rgba(165,195,255,.45)"/>';
-    h += '<rect x="187" y="42" width="26" height="17" rx="2" fill="none" stroke="rgba(232,238,247,.75)" stroke-width="1.6"/>';
+    h += '<path d="M20 414 L20 118 Q20 16 108 16 L292 16 Q380 16 380 118 L380 414 Z" fill="#fbfdff" fill-opacity=".94" stroke="#164e63" stroke-width="2"/>';
+    h += '<line x1="24" y1="58" x2="376" y2="58" stroke="rgba(225,29,72,.55)" stroke-width="3"/>';
+    h += '<path d="M174.5 58 A25.5 23 0 0 0 225.5 58 Z" fill="rgba(2,132,199,.18)" stroke="rgba(22,78,99,.6)"/>';
+    h += '<rect x="187" y="42" width="26" height="17" rx="2" fill="none" stroke="#164e63" stroke-width="1.6"/>';
     for (const cx of [107, 293]) {
-      h += `<ellipse cx="${cx}" cy="136" rx="64" ry="58" fill="none" stroke="rgba(165,195,255,.35)" stroke-width="2"/><circle cx="${cx}" cy="136" r="4" fill="rgba(165,195,255,.5)"/>`;
+      h += `<ellipse cx="${cx}" cy="136" rx="64" ry="58" fill="none" stroke="rgba(22,78,99,.55)" stroke-width="2"/><circle cx="${cx}" cy="136" r="4" fill="rgba(225,29,72,.7)"/>`;
     }
-    h += '<polygon points="107,194 180,58 220,58 293,194" fill="none" stroke="rgba(245,185,66,.55)" stroke-width="1.6" stroke-dasharray="6 5"/>';
+    h += '<polygon points="107,194 180,58 220,58 293,194" fill="none" stroke="rgba(217,119,6,.65)" stroke-width="1.6" stroke-dasharray="6 5"/>';
     pts.forEach((p, i) => {
       const r = 7.5 + ((i * 37) % 10) / 10 * 3.6;
       const cx = sx(p.y).toFixed(0), cy = sy(p.x).toFixed(0);
       h += p.goal
-        ? `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="#f5b942" stroke="#ffd97a" stroke-width="1.4"/>`
-        : `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="rgba(58,219,227,.13)" stroke="rgba(58,219,227,.75)" stroke-width="1.5"/>`;
+        ? `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>`
+        : `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="rgba(2,132,199,.85)" stroke="#ffffff" stroke-width="1.5"/>`;
     });
     if (!pts.length && opts && opts.emptyText) {
-      h += `<text x="200" y="228" text-anchor="middle" fill="#8b98ab" font-size="15">${esc(opts.emptyText)}</text>`;
+      h += `<text x="200" y="228" text-anchor="middle" fill="#33566e" font-size="15">${esc(opts.emptyText)}</text>`;
     }
     return h + '</svg>';
   }
@@ -4909,20 +4909,20 @@ function bubbleMapSvg(att, opts) {
   const sx = (y) => 170 + (y / 42.5) * 150;
   const sy = (x) => Math.max(26, Math.min(H - 8, 52 + (89 - x) * ((H - 60) / 64)));
   let h = `<svg viewBox="0 0 340 ${H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shot map, last games">`;
-  h += `<rect x="10" y="8" width="320" height="${H - 16}" rx="46" fill="rgba(130,170,255,.05)" stroke="rgba(165,195,255,.4)" stroke-width="1.6"/>`;
-  h += '<line x1="14" y1="52" x2="326" y2="52" stroke="rgba(240,102,94,.45)" stroke-width="2"/>';
-  h += '<path d="M146 52 a24 15 0 0 0 48 0 z" fill="rgba(94,168,255,.20)" stroke="rgba(165,195,255,.45)"/>';
-  h += '<rect x="158" y="34" width="24" height="13" rx="2" fill="none" stroke="rgba(232,238,247,.75)" stroke-width="1.6"/>';
+  h += `<rect x="10" y="8" width="320" height="${H - 16}" rx="46" fill="#fbfdff" fill-opacity=".94" stroke="#164e63" stroke-width="1.6"/>`;
+  h += '<line x1="14" y1="52" x2="326" y2="52" stroke="rgba(225,29,72,.55)" stroke-width="2"/>';
+  h += '<path d="M146 52 a24 15 0 0 0 48 0 z" fill="rgba(2,132,199,.18)" stroke="rgba(22,78,99,.6)"/>';
+  h += '<rect x="158" y="34" width="24" height="13" rx="2" fill="none" stroke="#164e63" stroke-width="1.6"/>';
   for (const cx of [95, 245]) {
-    h += `<circle cx="${cx}" cy="120" r="44" fill="none" stroke="rgba(165,195,255,.35)" stroke-width="1.4"/><circle cx="${cx}" cy="120" r="4" fill="rgba(165,195,255,.5)"/>`;
+    h += `<circle cx="${cx}" cy="120" r="44" fill="none" stroke="rgba(22,78,99,.55)" stroke-width="1.4"/><circle cx="${cx}" cy="120" r="4" fill="rgba(225,29,72,.7)"/>`;
   }
-  h += '<polygon points="95,164 148,60 192,60 245,164" fill="none" stroke="rgba(245,185,66,.55)" stroke-width="1.3" stroke-dasharray="5 4"/>';
+  h += '<polygon points="95,164 148,60 192,60 245,164" fill="none" stroke="rgba(217,119,6,.65)" stroke-width="1.3" stroke-dasharray="5 4"/>';
   pts.forEach((p, i) => {
     const r = (mini ? 5.4 : 6.5) + ((i * 37) % 10) / 10 * 4;
     const cx = sx(p.y).toFixed(0), cy = sy(p.x).toFixed(0);
     h += p.goal
-      ? `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="#f5b942" stroke="#ffd97a" stroke-width="1.2"/>`
-      : `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="rgba(58,219,227,.13)" stroke="rgba(58,219,227,.75)" stroke-width="1.3"/>`;
+      ? `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="#e11d48" stroke="#ffffff" stroke-width="1.2"/>`
+      : `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="rgba(2,132,199,.85)" stroke="#ffffff" stroke-width="1.3"/>`;
   });
   return h + '</svg>';
 }

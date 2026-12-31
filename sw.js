@@ -5,7 +5,7 @@
  * Keep this file minimal and robust: if it throws, nothing pings.
  */
 
-var BUENO_SW_VERSION = 'liquid-v9-2026-12-29-goalie-matchup-fix';
+var BUENO_SW_VERSION = 'liquid-v10-2026-12-30-white-frost-maps';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (event) {

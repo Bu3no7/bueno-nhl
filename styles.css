@@ -2114,3 +2114,46 @@ select,#socSearch{min-height:44px}
 body{font-variant-numeric:tabular-nums;min-height:100svh}
 button:not([class*='labs-']):not(.tab){white-space:nowrap}
 :focus-visible{outline:2px solid #F5B942;outline-offset:2px}
+
+/* ===== White frosted-glass maps (2026-12-30, Alex approved mock v4) =====
+   Every map surface: crisp map content inside a tilted white frosted-glass
+   panel. Frost is the panel frame + top-edge highlight, never a veil over
+   the content. Player dots stay sharp, hot zone = contained soft glow. */
+.rink-svg,.grink-bubble,.eg-rink,.gf-court,.zn-court,.shotmap,
+.min-map svg,.mn-map svg,.l10-block>svg,#rinkAnim{
+  background:linear-gradient(165deg,#dff0e4,#cfe8dd 38%,#c3dfee 72%,#e3eef5)!important;
+  border:6px solid rgba(255,255,255,.92)!important;border-radius:24px!important;
+  box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(51,86,110,.18),
+    0 34px 44px rgba(2,12,24,.5),0 8px 0 rgba(255,255,255,.35)!important;
+  transform:perspective(900px) rotateX(14deg);transform-origin:50% 88%;
+  margin-top:18px;margin-bottom:30px;overflow:hidden;position:relative}
+.rink-svg svg,.grink-bubble svg{background:transparent!important;border:none!important;
+  border-radius:18px;box-shadow:none!important;margin-top:0}
+.eg-rink{margin-left:0;margin-right:0}
+.gf-court,.zn-court{padding:.3rem .15rem .05rem}
+.shotmap{padding:0}
+.min-map svg,.mn-map svg{display:block;width:100%;height:auto}
+.l10-card svg{border:4px solid rgba(255,255,255,.92);border-radius:18px;
+  background:linear-gradient(165deg,#dff0e4,#c3dfee 72%,#e3eef5);
+  box-shadow:inset 0 2px 0 #fff,0 18px 26px rgba(2,12,24,.45)}
+#rinkAnim{display:block;margin-left:auto;margin-right:auto}
+/* NBA courts: crisp dark lines on the light surface, dots keep team colors */
+.gf-court svg>rect,.zn-court svg>rect,.gf-court svg>circle,.zn-court svg>circle,
+.gf-court svg>path,.zn-court svg>path{stroke:#164e63;stroke-opacity:.75}
+.gf-court svg>rect:nth-of-type(2),.zn-court svg>rect:nth-of-type(2){fill:rgba(244,63,94,.10)}
+.gf-court svg text,.zn-court svg text{fill:#0b2233}
+.gf-court svg circle[stroke="#fff"]{stroke:#0b2233}
+/* Soccer shotmaps + momentum: light pitch, crisp lines, readable dots */
+.shotmap svg>rect:first-of-type{fill:rgba(251,253,255,.55)}
+.shotmap svg g[stroke="#BEDCFF"]{stroke:#164e63;stroke-opacity:.6}
+.shotmap svg g[stroke="#8B96AB"]{stroke:#64748b}
+.shotmap svg g[stroke="#B9E356"]{stroke:#65a30d}
+.shotmap svg g[fill="#F5B942"]{fill:#d97706}
+.shotmap svg circle[fill="#F5B942"]{fill:#d97706}
+.shotmap svg circle[stroke="#B9E356"]{stroke:#65a30d}
+.shotmap svg circle[stroke="#3adbe3"]{stroke:#0284c7}
+.shotmap svg rect[fill="#B9E356"]{fill:#65a30d}
+.shotmap svg rect[fill="#3adbe3"]{fill:#0284c7}
+@media(prefers-reduced-motion:reduce){
+  .rink-svg,.grink-bubble,.eg-rink,.gf-court,.zn-court,.shotmap,
+  .min-map svg,.mn-map svg,.l10-block>svg,#rinkAnim{transform:none}}
