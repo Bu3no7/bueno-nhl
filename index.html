@@ -91,33 +91,6 @@ a.labs-pill{text-decoration:none;color:inherit}
 
 <main>
   <section id="view-landing" class="view active">
-    <!-- ATD-GIVEAWAY-HOME-CARD (2027-01-01, remove after Sun Jan 3 giveaway) -->
-    <style id="atd-giveaway-home-css">
-      .atd-giveaway-card{display:flex;align-items:center;gap:14px;text-decoration:none;color:#f5ecd7;
-        background:linear-gradient(160deg,#1a1408,#0a0a0a 65%);border:1px solid rgba(212,175,55,.6);
-        border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 0 32px rgba(212,175,55,.18);
-        -webkit-tap-highlight-color:transparent}
-      .atd-giveaway-card:active{transform:scale(.99)}
-      .atd-giveaway-prize{font-size:34px;font-weight:800;color:#e8c766;line-height:1;flex:none}
-      .atd-giveaway-text{flex:1;min-width:0}
-      .atd-giveaway-kick{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#d4af37}
-      .atd-giveaway-title{font-size:17px;font-weight:800;color:#fff;line-height:1.2;margin:2px 0}
-      .atd-giveaway-sub{font-size:12.5px;color:#cbbf9f;line-height:1.4}
-      .atd-giveaway-cta{flex:none;background:linear-gradient(180deg,#e8c766,#b8912e);color:#171106;
-        font-weight:800;font-size:13.5px;border-radius:999px;padding:11px 14px;white-space:nowrap}
-      @media(max-width:360px){.atd-giveaway-card{gap:10px;padding:14px 12px}.atd-giveaway-prize{font-size:27px}
-        .atd-giveaway-title{font-size:15px}.atd-giveaway-cta{padding:10px 11px;font-size:12.5px}}
-    </style>
-    <a class="atd-giveaway-card" href="giveaway.html" aria-label="Enter the $100 ATD giveaway">
-      <span class="atd-giveaway-prize">$100</span>
-      <span class="atd-giveaway-text">
-        <span class="atd-giveaway-kick">Bueno Giveaway · Sunday</span>
-        <span class="atd-giveaway-title" style="display:block">Pick the Touchdowns</span>
-        <span class="atd-giveaway-sub" style="display:block">Up to 24 anytime-TD picks, most correct wins. Entries lock Sunday 10:30 AM MST.</span>
-      </span>
-      <span class="atd-giveaway-cta">Enter&nbsp;›</span>
-    </a>
-    <!-- /ATD-GIVEAWAY-HOME-CARD -->
     <div class="home-card about-card gold-edge" id="aboutCard">
       <h3>About Bueno Sports</h3>
       <p>Bueno Sports is a model shop, not a tip sheet. Every price here comes from a statistical model we built ourselves — fair, no-vig odds from live data.</p>
@@ -234,7 +207,6 @@ a.labs-pill{text-decoration:none;color:inherit}
 /* Odds mode: hide the landing blocks, show the odds grid. The button
    itself stays visible so one more tap always returns home. */
 #view-landing.mo-mode #aboutCard,
-#view-landing.mo-mode .atd-giveaway-card,
 #view-landing.mo-mode .labs-wrap,
 #view-landing.mo-mode .quicklinks-card,
 #view-landing.mo-mode #contactCard,
@@ -242,6 +214,26 @@ a.labs-pill{text-decoration:none;color:inherit}
 #view-landing.mo-mode #moHome{display:block}
 </style>
     <section class="liquid-board" aria-label="The board"><h2>The board — top player per sport</h2><div id="liquidBoardRows"><p class="muted">Loading the board…</p></div><p class="muted small">Top priced look from each sport we price. UFC is fight data only, so it does not get a priced spot.</p></section>
+<!-- ATD-GIVEAWAY-PILL (2027-01-01, remove after Sun Jan 3 giveaway) -->
+<style id="atd-giveaway-pill-css">
+  .atd-giveaway-pill{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    text-decoration:none;color:#f5ecd7;background:linear-gradient(160deg,#1a1408,#0a0a0a 65%);
+    border:1.5px solid rgba(212,175,55,.65);border-radius:999px;padding:11px 16px;margin:0 0 12px;
+    box-shadow:0 0 22px rgba(212,175,55,.16);-webkit-tap-highlight-color:transparent}
+  .atd-giveaway-pill:active{transform:scale(.99)}
+  .atd-giveaway-pill-main{font-size:14.5px;font-weight:800;letter-spacing:.04em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .atd-giveaway-pill-main b{color:#e8c766}
+  .atd-giveaway-pill-sub{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:#cbbf9f;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .atd-giveaway-pill-cta{flex:none;background:linear-gradient(180deg,#e8c766,#b8912e);color:#171106;
+    font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 12px;white-space:nowrap}
+  @media(max-width:360px){.atd-giveaway-pill{padding:10px 12px;gap:8px}.atd-giveaway-pill-main{font-size:13px}.atd-giveaway-pill-sub{font-size:10.5px}.atd-giveaway-pill-cta{padding:6px 10px;font-size:12px}}
+</style>
+<a class="atd-giveaway-pill" id="atdGiveawayPill" href="giveaway.html" aria-label="Enter the $100 ATD giveaway">
+  <span class="atd-giveaway-pill-main"><b>$100 GIVEAWAY</b> · Pick the TDs
+    <span class="atd-giveaway-pill-sub">24 touchdown picks · locks Sun 10:30 AM</span></span>
+  <span class="atd-giveaway-pill-cta">Enter&nbsp;›</span>
+</a>
+<!-- /ATD-GIVEAWAY-PILL -->
 <button class="mo-home-pill" id="moHomeBtn" type="button" aria-expanded="false" aria-controls="moHome">MARKET ODDS</button>
     <a class="mo-home-pill" href="live-odds.html" style="text-decoration:none">LIVE ODDS</a>
     <section class="mo-wrap" id="moHome" hidden>
@@ -944,6 +936,7 @@ var WHATS_NEW_BATCHES = [
     id: '2027-01-01-atd-giveaway',
     date: 'Jan 1, 2027',
     entries: [
+      { tag: 'FOOTBALL', text: 'Giveaway entry is now a smaller pill right above Market Odds on Home — and it stays put on refresh' },
       { tag: 'FOOTBALL', text: 'Giveaway card on Home fixed — it no longer disappears on refresh if your phone was holding an older copy of the page' },
       { tag: 'FOOTBALL', text: 'Giveaway entry page now saves your draft — picks, Discord name, and nickname stay put if you refresh or close the page' },
       { tag: 'FOOTBALL', text: '$100 ATD giveaway is live — pick up to 24 anytime-touchdown scorers from Sunday\'s 12 games from the new giveaway card on Home, most correct wins, entries lock Sunday 10:30 AM MST' }
@@ -977,7 +970,7 @@ var WN_SEEN_KEY = 'bueno-whatsnew-seen';
 </script>
 <!-- ================= /WHAT'S NEW POPUP ================= -->
 <script src="assets/thanksgiving.js"></script>
-<script src="liquid.js"></script>
+<script src="liquid.js?v=20270101-giveaway-pill"></script>
 <script src="bueno-maps.js"></script>
 <script src="newyear-skin.js"></script>
 </body>

@@ -60,3 +60,10 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Same stale-copy trap for scripts: a cached old liquid.js meant the
+# giveaway pill self-heal never reached Alex's phone (2027-01-01).
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
