@@ -110,11 +110,11 @@ label.opt{display:block;padding:9px 10px;border:1px solid rgba(255,255,255,.14);
 <label class="flabel" for="nick">Nickname <span style="color:#a99a72;text-transform:none;letter-spacing:0">(optional)</span></label>
 <input class="name" id="nick" placeholder="e.g. Touchdown King" autocomplete="off" maxlength="24">
 <div class="helper">Display nickname, optional — shows next to your Discord name.</div>
-<div class="sub" id="entryHint" style="margin-top:8px">Tap players below, then hit Submit entry to build your entry text. Your picks and names save automatically on this device, so refreshing or closing the page will not lose your card.</div>
+<div class="sub" id="entryHint" style="margin-top:8px">Tap players below, then hit Submit entry — your entry is saved right here on the site, no copy-paste needed. Your picks and names save automatically on this device, so refreshing or closing the page will not lose your card.</div>
 <ol class="steps">
-<li>Pick up to 24 players and hit <b>Submit entry</b>.</li>
-<li>Tap <b>Copy entry</b>.</li>
-<li>Paste it in the giveaway entries thread in Discord before the <b>Sunday 10:30 AM MST</b> lock. That paste is your entry.</li>
+<li>Pick up to 24 players and hit <b>Submit entry</b>. That is your entry — it saves on the site with a timestamp.</li>
+<li>Want to change picks? Edit your card and submit again before the <b>Sunday 10:30 AM MST / 12:30 PM ET</b> lock. Your latest entry counts.</li>
+<li>Optional: tap <b>Copy entry</b> to keep a copy of your card for yourself.</li>
 </ol>
 <div class="msg" id="msg"></div>
 <div class="entrytext" id="entryText"></div>
@@ -191,14 +191,26 @@ function render(){
  h.textContent='Must match your Discord name so we can track your card. One entry per Discord name.';
  render()}));
 document.getElementById('clear').onclick=()=>{sel.clear();document.querySelectorAll('.p.sel').forEach(b=>b.classList.remove('sel'));render()};
-document.getElementById('submit').onclick=()=>{
+document.getElementById('submit').onclick=async()=>{
  const d=cleanDiscord(dnameEl.value);
  if(!d){dnameEl.classList.add('err');const h=document.getElementById('dnameHelp');
   h.classList.add('bad');h.textContent='Discord name is required — it must match your Discord name so we can track your card.';
   dnameEl.scrollIntoView({behavior:'smooth',block:'center'});dnameEl.focus();return}
  const nick=nickEl.value.trim();
  const m=document.getElementById('msg');m.style.display='block';
- m.textContent='Entry built for '+displayName()+' with '+sel.size+' picks. Copy it below and paste it in the giveaway entries thread in Discord before Sunday 10:30 AM MST — that paste is your entry. You can rebuild and re-paste to edit until the lock.';
+ const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='Submitting...';
+ m.textContent='Saving your entry...';
+ try{
+  const r=await fetch('/.netlify/functions/giveaway-entry',{method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({discord:d,nickname:nick,picks:[...sel.values()]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(j.error||'submit failed');
+  m.textContent='You are in, '+displayName()+'! Your '+sel.size+' picks are saved on the site. Want to change anything? Edit your card and submit again before Sunday 10:30 AM MST / 12:30 PM ET — your latest entry counts.';
+ }catch(e){
+  m.textContent='That did not save ('+e.message+'). Check your connection and hit Submit entry again — your picks are still on this device.';
+ }
+ btn.textContent='Submit entry';render();
  const et=document.getElementById('entryText');et.style.display='block';
  et.textContent='BUENO $100 ATD GIVEAWAY ENTRY\nDiscord name: '+d+'\nNickname: '+(nick||'(none)')+'\nPicks ('+sel.size+'/24):\n'+[...sel.values()].map((p,i)=>(i+1)+'. '+p).join('\n');
  document.getElementById('copyRow').classList.add('show');document.getElementById('copyMsg').textContent='';et.scrollIntoView({behavior:'smooth',block:'center'})};
@@ -215,9 +227,9 @@ render();
 document.getElementById('copyBtn').onclick=async()=>{
  const t=document.getElementById('entryText').textContent;
  const cm=document.getElementById('copyMsg');
- try{await navigator.clipboard.writeText(t);cm.textContent='Copied. Paste it in the giveaway entries thread in Discord.'}
+ try{await navigator.clipboard.writeText(t);cm.textContent='Copied — that is your copy of your card.'}
  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');cm.textContent='Copied. Paste it in the giveaway entries thread in Discord.'}
+  try{document.execCommand('copy');cm.textContent='Copied — that is your copy of your card.'}
   catch(e2){cm.textContent='Copy failed — long-press the entry text above to copy it manually.'}
   ta.remove()}};
 </script>
