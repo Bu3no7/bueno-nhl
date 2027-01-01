@@ -5,7 +5,7 @@
  * Keep this file minimal and robust: if it throws, nothing pings.
  */
 
-var BUENO_SW_VERSION = 'liquid-v15-2027-01-01-giveaway-draft-save';
+var BUENO_SW_VERSION = 'liquid-v16-2027-01-01-giveaway-card-persist';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (event) {

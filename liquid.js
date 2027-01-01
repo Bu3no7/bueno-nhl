@@ -97,6 +97,54 @@
     q.insertBefore(btn, q.firstChild);
   }
 
+  /* $100 ATD giveaway Home card self-heal (2027-01-01): Alex's phone kept
+     serving a cached pre-giveaway index.html on refresh, so the card
+     vanished. liquid.js revalidates (must-revalidate), so if the HTML is
+     stale and the card is missing, inject it here. No-op when the card is
+     already in the page; stops after the Sunday Jan 3 giveaway. */
+  (function () {
+    var landing = document.getElementById('view-landing');
+    if (!landing || landing.querySelector('.atd-giveaway-card')) return;
+    if (Date.now() > new Date('2027-01-04T00:00:00-07:00').getTime()) return;
+    var st = document.createElement('style');
+    st.id = 'atd-giveaway-home-css';
+    st.textContent =
+      '.atd-giveaway-card{display:flex;align-items:center;gap:14px;text-decoration:none;color:#f5ecd7;' +
+      'background:linear-gradient(160deg,#1a1408,#0a0a0a 65%);border:1px solid rgba(212,175,55,.6);' +
+      'border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 0 32px rgba(212,175,55,.18);' +
+      '-webkit-tap-highlight-color:transparent}' +
+      '.atd-giveaway-card:active{transform:scale(.99)}' +
+      '.atd-giveaway-prize{font-size:34px;font-weight:800;color:#e8c766;line-height:1;flex:none}' +
+      '.atd-giveaway-text{flex:1;min-width:0}' +
+      '.atd-giveaway-kick{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#d4af37}' +
+      '.atd-giveaway-title{font-size:17px;font-weight:800;color:#fff;line-height:1.2;margin:2px 0}' +
+      '.atd-giveaway-sub{font-size:12.5px;color:#cbbf9f;line-height:1.4}' +
+      '.atd-giveaway-cta{flex:none;background:linear-gradient(180deg,#e8c766,#b8912e);color:#171106;' +
+      'font-weight:800;font-size:13.5px;border-radius:999px;padding:11px 14px;white-space:nowrap}' +
+      '@media(max-width:360px){.atd-giveaway-card{gap:10px;padding:14px 12px}.atd-giveaway-prize{font-size:27px}' +
+      '.atd-giveaway-title{font-size:15px}.atd-giveaway-cta{padding:10px 11px;font-size:12.5px}}';
+    var a = document.createElement('a');
+    a.className = 'atd-giveaway-card';
+    a.href = 'giveaway.html';
+    a.setAttribute('aria-label', 'Enter the $100 ATD giveaway');
+    a.innerHTML =
+      '<span class="atd-giveaway-prize">$100</span>' +
+      '<span class="atd-giveaway-text">' +
+      '<span class="atd-giveaway-kick">Bueno Giveaway · Sunday</span>' +
+      '<span class="atd-giveaway-title" style="display:block">Pick the Touchdowns</span>' +
+      '<span class="atd-giveaway-sub" style="display:block">Up to 24 anytime-TD picks, most correct wins. Entries lock Sunday 10:30 AM MST.</span>' +
+      '</span>' +
+      '<span class="atd-giveaway-cta">Enter&nbsp;›</span>';
+    var about = document.getElementById('aboutCard');
+    if (about && about.parentNode === landing) {
+      landing.insertBefore(st, about);
+      landing.insertBefore(a, about);
+    } else {
+      landing.insertBefore(a, landing.firstChild);
+      landing.insertBefore(st, a);
+    }
+  })();
+
   var board = document.getElementById('liquidBoardRows');
   if (!board) return;
   var fetchJson = function (p) {
